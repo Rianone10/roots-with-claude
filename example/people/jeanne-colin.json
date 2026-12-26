@@ -1,0 +1,13 @@
+{
+  "name": "Jeanne",
+  "surname": "Colin",
+  "sex": "F",
+  "birth": {
+    "date": "1871",
+    "place": "Mâcon, Saône-et-Loire, France"
+  },
+  "death": {
+    "date": "1940",
+    "place": "Mâcon, Saône-et-Loire, France"
+  }
+}

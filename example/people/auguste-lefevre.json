@@ -1,0 +1,23 @@
+{
+  "name": "Auguste",
+  "surname": "Lefèvre",
+  "sex": "M",
+  "birth": {
+    "date": "1866-11-18",
+    "place": "Mâcon, Saône-et-Loire, France"
+  },
+  "death": {
+    "date": "1931",
+    "place": "Mâcon, Saône-et-Loire, France"
+  },
+  "father": "claude-lefevre",
+  "mother": "anne-moreau",
+  "parents": "family",
+  "work": "Cooper",
+  "partners": [
+    {
+      "id": "jeanne-colin",
+      "date": "1894"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Remedios",
+  "surname": "Climent",
+  "sex": "F",
+  "birth": {
+    "date": "1907",
+    "place": "Alcoy, Alicante, Spain"
+  },
+  "death": {
+    "date": "1990",
+    "place": "Valencia, Valencia, Spain"
+  }
+}

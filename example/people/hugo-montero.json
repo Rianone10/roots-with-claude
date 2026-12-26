@@ -1,0 +1,13 @@
+{
+  "name": "Hugo",
+  "surname": "Montero Lefèvre",
+  "sex": "M",
+  "birth": {
+    "date": "1995-09-02",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "andres-montero",
+  "mother": "helene-lefevre",
+  "living": true,
+  "parents": "family"
+}

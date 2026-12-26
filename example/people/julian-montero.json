@@ -1,0 +1,41 @@
+{
+  "name": "Julián",
+  "surname": "Montero Gil",
+  "sex": "M",
+  "birth": {
+    "date": "1931-03-19",
+    "place": "Teruel, Teruel, Spain"
+  },
+  "death": {
+    "date": "2004-10-08",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "ramon-montero",
+  "mother": "josefa-gil",
+  "parents": "proven",
+  "work": "Railway worker",
+  "partners": [
+    {
+      "id": "amparo-soler",
+      "date": "1956-09-29",
+      "place": "Valencia, Valencia, Spain"
+    }
+  ],
+  "sources": [
+    "birth-julian-montero"
+  ],
+  "life": [
+    {
+      "text": "Moved to Valencia in 1950 to work on the railway.",
+      "sources": [
+        "interview-pilar"
+      ]
+    },
+    {
+      "text": "Played the clarinet in the neighbourhood band for thirty years.",
+      "sources": [
+        "interview-pilar"
+      ]
+    }
+  ]
+}

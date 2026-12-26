@@ -1,0 +1,9 @@
+{
+  "name": "Vicente",
+  "surname": "Soler",
+  "sex": "M",
+  "birth": {
+    "date": "~1875",
+    "place": "Alcoy, Alicante, Spain"
+  }
+}

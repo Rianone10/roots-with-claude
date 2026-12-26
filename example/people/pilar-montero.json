@@ -1,0 +1,13 @@
+{
+  "name": "Pilar",
+  "surname": "Montero Soler",
+  "sex": "F",
+  "birth": {
+    "date": "1958",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "julian-montero",
+  "mother": "amparo-soler",
+  "living": true,
+  "parents": "family"
+}

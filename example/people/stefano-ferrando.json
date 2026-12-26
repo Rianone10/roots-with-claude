@@ -1,0 +1,27 @@
+{
+  "name": "Stefano",
+  "surname": "Ferrando",
+  "sex": "M",
+  "birth": {
+    "date": "1901",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "1960",
+    "place": "Buenos Aires, Buenos Aires, Argentina"
+  },
+  "father": "giovanni-ferrando",
+  "mother": "margherita-allasia",
+  "parents": "proven",
+  "sources": [
+    "ship-stefano-ferrando"
+  ],
+  "life": [
+    {
+      "text": "Sailed from Genoa to Buenos Aires in 1923 and never came back.",
+      "sources": [
+        "ship-stefano-ferrando"
+      ]
+    }
+  ]
+}

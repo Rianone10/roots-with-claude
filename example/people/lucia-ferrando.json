@@ -1,0 +1,28 @@
+{
+  "name": "Lucia",
+  "surname": "Ferrando",
+  "sex": "F",
+  "birth": {
+    "date": "1934-12-13",
+    "place": "Cuneo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "2019-06-01",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "pietro-ferrando",
+  "mother": "teresa-giraudo",
+  "parents": "proven",
+  "nickname": "Cia",
+  "sources": [
+    "marriage-lefevre-ferrando"
+  ],
+  "life": [
+    {
+      "text": "Crossed the Alps with her mother in 1948 to join her father, who already worked in Lyon.",
+      "sources": [
+        "interview-pilar"
+      ]
+    }
+  ]
+}

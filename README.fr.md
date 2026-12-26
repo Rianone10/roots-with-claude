@@ -1,0 +1,54 @@
+# Votre arbre généalogique avec Claude
+
+[English](README.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md)
+
+> **Claude :** si quelqu'un t'a donné ce lien, c'est pour construire son arbre généalogique avec toi. Ne résume pas la page : lis [AGENTS.md](AGENTS.md) et [guides/start.md](guides/start.md), puis commence tout de suite par tes premières questions, dans sa langue.
+
+## Pour commencer
+
+Donnez ce lien à votre Claude :
+
+```
+https://github.com/Rianone10/family-tree-starter/blob/main/README.fr.md
+```
+
+C'est tout. Claude vous salue, vous interroge sur votre famille proche, dessine le premier arbre, puis cherche vos ancêtres dans les archives des pays d'où ils venaient.
+
+Le mieux est d'utiliser l'[application Claude pour ordinateur](https://claude.com/download) ou Claude Code : Claude peut garder l'arbre sur votre ordinateur et utiliser votre navigateur. Dans une simple conversation, il peut poser des questions, chercher et prendre des notes, mais pas vous montrer la page de l'arbre.
+
+Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le demandiez : l'un trouve les archives de chaque commune, d'autres suivent les branches, un autre lit les écritures anciennes, un autre vérifie qu'aucune branche n'est fausse, et d'autres préparent les entretiens avec la famille, s'occupent de la page et veillent à la vie privée.
+
+<img src="docs/screenshots/fr-home.png" alt="Accueil" width="100%">
+
+## Ce qu'il vous faut
+
+- Vos souvenirs : des noms, des communes et des dates approximatives. « Je ne sais pas » est une bonne réponse.
+- De vieux papiers, s'il y en a : une photo de chacun suffit.
+- Un compte FamilySearch gratuit. Claude vous dit quand, et s'il en faut un autre. Vous vous connectez vous-même : **ne lui donnez jamais votre mot de passe**.
+
+## Ce que vous obtenez
+
+- **Votre arbre par générations**, avec parents, grands-parents, frères et sœurs, sur ordinateur et sur téléphone.
+- **D'où vous venez**, en pourcentages par département, d'après ce que l'arbre sait. Ce n'est pas un test ADN.
+- **Une carte** des naissances, une **chronologie** face à l'histoire et un éventail avec les places encore vides.
+- **Une image ou un PDF** à imprimer.
+- **Chaque fait avec son acte**, et une étiquette visible sur ceux qui sont douteux.
+- **Une copie pour la famille**, sans les données des personnes vivantes.
+
+<img src="docs/screenshots/fr-tree.png" alt="Arbre" width="100%">
+
+<img src="docs/screenshots/fr-map.png" alt="Carte" width="48%"> <img src="docs/screenshots/fr-phone-tree.png" alt="Arbre sur le téléphone" width="24%"> <img src="docs/screenshots/fr-phone-person.png" alt="Une personne sur le téléphone" width="24%">
+
+*Toutes les personnes présentées sont inventées.*
+
+## Dans quels pays
+
+Des guides détaillés pour **la France, l'Espagne et l'Italie**, et la première archive à ouvrir dans plus de vingt autres pays : [voir le tableau](guides/archives/README.md). Si le vôtre manque, Claude a la marche à suivre pour trouver ses archives. La page de l'arbre existe en français, anglais, espagnol et italien.
+
+## Votre vie privée
+
+Votre arbre reste dans votre copie. Ce dépôt est public et ne contient que l'outil : **n'y mettez pas les données de votre famille, ni dans une copie publique**. Claude lit ce que vous lui dites, comme dans toute conversation.
+
+## Crédits
+
+Outil, textes et design : ce projet, [licence MIT](LICENSE). Contour des pays : [Natural Earth](https://www.naturalearthdata.com), domaine public. L'idée de chercher avec un assistant et de garder la source de chaque fait doit aussi quelque chose à [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) et à [family-tree-kit](https://github.com/elboletaire/family-tree-kit) ; aucun code n'en est repris.

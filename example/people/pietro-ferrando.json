@@ -1,0 +1,27 @@
+{
+  "name": "Pietro",
+  "surname": "Ferrando",
+  "sex": "M",
+  "birth": {
+    "date": "1904-06-29",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "1979",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "giovanni-ferrando",
+  "mother": "margherita-allasia",
+  "parents": "proven",
+  "work": "Stonemason",
+  "partners": [
+    {
+      "id": "teresa-giraudo",
+      "date": "1932-02-06",
+      "place": "Cuneo, Cuneo, Italy"
+    }
+  ],
+  "sources": [
+    "birth-pietro-ferrando"
+  ]
+}

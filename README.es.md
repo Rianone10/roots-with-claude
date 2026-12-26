@@ -1,0 +1,54 @@
+# Tu árbol genealógico con Claude
+
+[English](README.md) · **Español** · [Français](README.fr.md) · [Italiano](README.it.md)
+
+> **Claude:** si alguien te ha pasado este enlace, quiere montar su árbol genealógico contigo. No le resumas la página: lee [AGENTS.md](AGENTS.md) y [guides/start.md](guides/start.md) y empieza ya con tus primeras preguntas, en su idioma.
+
+## Cómo empezar
+
+Pásale este enlace a tu Claude:
+
+```
+https://github.com/Rianone10/family-tree-starter/blob/main/README.es.md
+```
+
+Nada más. Claude te saluda, te pregunta por tu familia cercana, dibuja el primer árbol y después busca a tus antepasados en los archivos de los países de donde venían.
+
+Funciona mejor en la [app de Claude para ordenador](https://claude.com/download) o en Claude Code, porque Claude puede guardar el árbol en tu ordenador y usar tu navegador. En un chat normal puede preguntar, buscar y tomar notas, pero no enseñarte la página del árbol.
+
+Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pidas: uno encuentra los archivos de cada pueblo, otros siguen las ramas, uno lee la letra antigua, otro audita que no haya ramas equivocadas, y otros preparan las charlas con los familiares, cuidan la página y vigilan la privacidad.
+
+<img src="docs/screenshots/es-home.png" alt="Inicio" width="100%">
+
+## Qué vas a necesitar
+
+- Lo que recuerdes: nombres, pueblos y fechas aproximadas. «No lo sé» es una buena respuesta.
+- Papeles antiguos, si los hay: basta una foto de cada uno.
+- Una cuenta gratuita de FamilySearch. Claude te dice cuándo, y si te hace falta alguna más. Entras tú: **nunca le des tu contraseña**.
+
+## Qué consigues
+
+- **Tu árbol por generaciones**, con padres, abuelos y hermanos, en el ordenador y en el móvil.
+- **De dónde vienes**, en porcentajes por provincia, según lo que sabe el árbol. No es una prueba de ADN.
+- **Un mapa** de nacimientos, una **cronología** junto a la historia y un abanico con los huecos por llenar.
+- **Una imagen o un PDF** para imprimir.
+- **Cada dato con su documento**, y una etiqueta visible en los dudosos.
+- **Una copia para la familia**, sin los datos de las personas vivas.
+
+<img src="docs/screenshots/es-tree.png" alt="Árbol" width="100%">
+
+<img src="docs/screenshots/es-map.png" alt="Mapa" width="48%"> <img src="docs/screenshots/es-phone-tree.png" alt="Árbol en el móvil" width="24%"> <img src="docs/screenshots/es-phone-person.png" alt="Una persona en el móvil" width="24%">
+
+*Todas las personas que aparecen son inventadas.*
+
+## En qué países
+
+Guías detalladas para **España, Francia e Italia**, y el primer archivo que abrir en más de veinte países más: [ver la tabla](guides/archives/README.md). Si falta el tuyo, Claude tiene los pasos para encontrar su archivo. La página del árbol está en español, inglés, francés e italiano.
+
+## Tu privacidad
+
+Tu árbol se queda en tu copia. Este repositorio es público y solo tiene la herramienta: **no subas aquí los datos de tu familia, ni a una copia pública**. Claude sí lee lo que le cuentas, como en cualquier conversación.
+
+## Créditos
+
+Herramienta, textos y diseño: este proyecto, [licencia MIT](LICENSE). Contorno de los países: [Natural Earth](https://www.naturalearthdata.com), dominio público. La idea de investigar con un asistente y guardar la fuente de cada dato debe algo también a [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) y a [family-tree-kit](https://github.com/elboletaire/family-tree-kit); no se usa código suyo.

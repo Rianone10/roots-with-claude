@@ -1,0 +1,13 @@
+{
+  "name": "Hélène",
+  "surname": "Lefèvre",
+  "sex": "F",
+  "birth": {
+    "date": "1963-11-05",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "etienne-lefevre",
+  "mother": "lucia-ferrando",
+  "living": true,
+  "parents": "family"
+}

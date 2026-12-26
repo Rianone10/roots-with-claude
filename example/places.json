@@ -1,0 +1,62 @@
+{
+  "Valencia, Valencia, Spain": {
+    "lat": 39.47,
+    "lon": -0.376,
+    "region": "Valencia",
+    "name": "Valencia"
+  },
+  "Alcoy, Alicante, Spain": {
+    "lat": 38.698,
+    "lon": -0.474,
+    "region": "Alicante",
+    "name": "Alcoy"
+  },
+  "Teruel, Teruel, Spain": {
+    "lat": 40.344,
+    "lon": -1.107,
+    "region": "Teruel",
+    "name": "Teruel"
+  },
+  "Albarracín, Teruel, Spain": {
+    "lat": 40.408,
+    "lon": -1.444,
+    "region": "Teruel",
+    "name": "Albarracín"
+  },
+  "Lyon, Rhône, France": {
+    "lat": 45.76,
+    "lon": 4.835,
+    "region": "Rhône",
+    "name": "Lyon"
+  },
+  "Grenoble, Isère, France": {
+    "lat": 45.188,
+    "lon": 5.724,
+    "region": "Isère",
+    "name": "Grenoble"
+  },
+  "Mâcon, Saône-et-Loire, France": {
+    "lat": 46.307,
+    "lon": 4.832,
+    "region": "Saône-et-Loire",
+    "name": "Mâcon"
+  },
+  "Cuneo, Cuneo, Italy": {
+    "lat": 44.39,
+    "lon": 7.548,
+    "region": "Cuneo",
+    "name": "Cuneo"
+  },
+  "Saluzzo, Cuneo, Italy": {
+    "lat": 44.645,
+    "lon": 7.49,
+    "region": "Cuneo",
+    "name": "Saluzzo"
+  },
+  "Buenos Aires, Buenos Aires, Argentina": {
+    "lat": -34.603,
+    "lon": -58.382,
+    "region": "Buenos Aires",
+    "name": "Buenos Aires"
+  }
+}

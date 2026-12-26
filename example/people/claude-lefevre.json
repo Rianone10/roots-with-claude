@@ -1,0 +1,20 @@
+{
+  "name": "Claude",
+  "surname": "Lefèvre",
+  "sex": "M",
+  "birth": {
+    "date": "1838",
+    "place": "Mâcon, Saône-et-Loire, France"
+  },
+  "death": {
+    "date": "1901",
+    "place": "Mâcon, Saône-et-Loire, France"
+  },
+  "work": "Winegrower",
+  "partners": [
+    {
+      "id": "anne-moreau",
+      "date": "1862"
+    }
+  ]
+}

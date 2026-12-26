@@ -1,0 +1,9 @@
+{
+  "name": "Matteo",
+  "surname": "Giraudo",
+  "sex": "M",
+  "birth": {
+    "date": "~1880",
+    "place": "Cuneo, Cuneo, Italy"
+  }
+}

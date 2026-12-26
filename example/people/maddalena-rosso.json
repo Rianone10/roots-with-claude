@@ -1,0 +1,9 @@
+{
+  "name": "Maddalena",
+  "surname": "Rosso",
+  "sex": "F",
+  "birth": {
+    "date": "~1845",
+    "place": "Saluzzo, Cuneo, Italy"
+  }
+}

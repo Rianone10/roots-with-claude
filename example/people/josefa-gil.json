@@ -1,0 +1,19 @@
+{
+  "name": "Josefa",
+  "surname": "Gil Navarro",
+  "sex": "F",
+  "birth": {
+    "date": "~1903",
+    "place": "Teruel, Teruel, Spain"
+  },
+  "death": {
+    "date": "1971-02-11",
+    "place": "Teruel, Teruel, Spain"
+  },
+  "sources": [
+    "birth-julian-montero"
+  ],
+  "doubts": {
+    "date": "The year comes from the age given in her son's birth record; her own record has not been found."
+  }
+}

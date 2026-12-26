@@ -1,0 +1,16 @@
+{
+  "name": "Milagros",
+  "surname": "Montero Gil",
+  "sex": "F",
+  "birth": {
+    "date": "1928",
+    "place": "Teruel, Teruel, Spain"
+  },
+  "death": {
+    "date": "1999",
+    "place": "Teruel, Teruel, Spain"
+  },
+  "father": "ramon-montero",
+  "mother": "josefa-gil",
+  "parents": "family"
+}

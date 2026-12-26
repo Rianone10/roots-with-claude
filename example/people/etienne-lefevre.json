@@ -1,0 +1,27 @@
+{
+  "name": "Étienne",
+  "surname": "Lefèvre",
+  "sex": "M",
+  "birth": {
+    "date": "1930-07-30",
+    "place": "Lyon, Rhône, France"
+  },
+  "death": {
+    "date": "2011-12-03",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "gaston-lefevre",
+  "mother": "marguerite-perrin",
+  "parents": "proven",
+  "work": "Printer",
+  "partners": [
+    {
+      "id": "lucia-ferrando",
+      "date": "1960-04-23",
+      "place": "Lyon, Rhône, France"
+    }
+  ],
+  "sources": [
+    "marriage-lefevre-ferrando"
+  ]
+}

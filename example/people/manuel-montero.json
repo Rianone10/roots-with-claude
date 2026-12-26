@@ -1,0 +1,12 @@
+{
+  "name": "Manuel",
+  "surname": "Montero",
+  "sex": "M",
+  "birth": {
+    "date": "~1835",
+    "place": "Albarracín, Teruel, Spain"
+  },
+  "doubts": {
+    "place": "Deduced from where his son was born."
+  }
+}

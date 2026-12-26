@@ -1,0 +1,14 @@
+{
+  "name": "Carlo",
+  "surname": "Ferrando",
+  "sex": "M",
+  "birth": {
+    "date": "~1840",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "partners": [
+    {
+      "id": "maddalena-rosso"
+    }
+  ]
+}

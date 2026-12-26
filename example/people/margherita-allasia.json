@@ -1,0 +1,16 @@
+{
+  "name": "Margherita",
+  "surname": "Allasia",
+  "sex": "F",
+  "birth": {
+    "date": "1876",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "1951",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "sources": [
+    "birth-pietro-ferrando"
+  ]
+}

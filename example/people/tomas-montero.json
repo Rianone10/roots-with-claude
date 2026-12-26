@@ -1,0 +1,24 @@
+{
+  "name": "Tomás",
+  "surname": "Montero",
+  "sex": "M",
+  "birth": {
+    "date": "~1868",
+    "place": "Albarracín, Teruel, Spain"
+  },
+  "death": {
+    "date": "1931",
+    "place": "Albarracín, Teruel, Spain"
+  },
+  "father": "manuel-montero",
+  "parents": "probable",
+  "work": "Shepherd",
+  "sources": [
+    "birth-ramon-montero"
+  ],
+  "partners": [
+    {
+      "id": "isabel-lazaro"
+    }
+  ]
+}

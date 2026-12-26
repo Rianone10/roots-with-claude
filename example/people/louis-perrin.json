@@ -1,0 +1,18 @@
+{
+  "name": "Louis",
+  "surname": "Perrin",
+  "sex": "M",
+  "birth": {
+    "date": "1874",
+    "place": "Grenoble, Isère, France"
+  },
+  "death": {
+    "date": "1916"
+  },
+  "work": "Glove maker",
+  "partners": [
+    {
+      "id": "claudine-blanchet"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "Enrique",
+  "surname": "Soler Peris",
+  "sex": "M",
+  "birth": {
+    "date": "1902-01-07",
+    "place": "Alcoy, Alicante, Spain"
+  },
+  "death": {
+    "date": "1938"
+  },
+  "father": "vicente-soler",
+  "parents": "probable",
+  "work": "Textile worker",
+  "partners": [
+    {
+      "id": "remedios-climent",
+      "date": "1930"
+    }
+  ],
+  "doubts": {
+    "link": "Two men called Vicente Soler lived in Alcoy at the time. The parents are named only in an index."
+  }
+}

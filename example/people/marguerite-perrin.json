@@ -1,0 +1,16 @@
+{
+  "name": "Marguerite",
+  "surname": "Perrin",
+  "sex": "F",
+  "birth": {
+    "date": "1903-03-27",
+    "place": "Grenoble, Isère, France"
+  },
+  "death": {
+    "date": "1986",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "louis-perrin",
+  "mother": "claudine-blanchet",
+  "parents": "family"
+}

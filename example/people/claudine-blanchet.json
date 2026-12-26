@@ -1,0 +1,13 @@
+{
+  "name": "Claudine",
+  "surname": "Blanchet",
+  "sex": "F",
+  "birth": {
+    "date": "1879",
+    "place": "Grenoble, Isère, France"
+  },
+  "death": {
+    "date": "1950",
+    "place": "Grenoble, Isère, France"
+  }
+}

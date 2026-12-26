@@ -1,0 +1,13 @@
+{
+  "name": "Clara",
+  "surname": "Montero Lefèvre",
+  "sex": "F",
+  "birth": {
+    "date": "1992-04-11",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "andres-montero",
+  "mother": "helene-lefevre",
+  "living": true,
+  "parents": "family"
+}

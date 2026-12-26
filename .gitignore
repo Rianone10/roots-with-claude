@@ -1,0 +1,6 @@
+# The family's data are private: they never go to a public repository.
+# In a PRIVATE copy, delete the line of tree/ to keep its history.
+/tree/
+/out/
+__pycache__/
+.DS_Store

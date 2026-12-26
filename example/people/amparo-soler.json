@@ -1,0 +1,17 @@
+{
+  "name": "Amparo",
+  "surname": "Soler Climent",
+  "sex": "F",
+  "birth": {
+    "date": "1935-05-14",
+    "place": "Alcoy, Alicante, Spain"
+  },
+  "death": {
+    "date": "2015-01-22",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "enrique-soler",
+  "mother": "remedios-climent",
+  "parents": "family",
+  "work": "Seamstress"
+}

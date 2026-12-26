@@ -1,0 +1,27 @@
+# How the page is made
+
+One HTML file with everything inside, no libraries and no connection needed. `tools/tree.py` puts it together from `app/`:
+
+| File | What it has |
+|---|---|
+| `index.html`, `style.css` | the frame and the look |
+| `core.js` | data, words, dates, address |
+| `family.js` | who is what to whom, coverage, origins |
+| `drawing.js` | the tree as a drawing |
+| `export.js` | image and PDF |
+| `views.js` | home, tree, fan, timeline, map, records, cards |
+| `main.js` | bar, search, navigation |
+| `words/*.json` | the texts in each language |
+| `world.json` | outline of the countries |
+
+What was decided, and why:
+
+- It opens at the home page, with a large selector of the person. Everything else follows that person.
+- **Origins**: each parent counts for half. Each line counts for the oldest birthplace known in it. It is striped if a link is probable or the place is deduced. It is not DNA.
+- **Percentages by generation** count direct ancestors only. The probable ones go apart.
+- In the drawing, all the cards are the same size, brothers and sisters too. Couples are joined, and brothers and sisters hang from the same bar.
+- The **map** shows only births and the way from parents to children. Deaths and weddings are on the cards.
+- In the **timeline**, the years stay on top and no name covers another.
+- On the phone, the tree is a list by generations, which opens at the chosen person, and the card rises from the bottom.
+
+For a new language, copy `words/en.json`, translate it and add its code to `LANGUAGES` in `tools/tree.py`. After any change: `python3 -m unittest discover tests`, and look at the example on a wide screen and on a phone.

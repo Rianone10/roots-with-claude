@@ -1,0 +1,16 @@
+{
+  "name": "Bruno",
+  "surname": "Ferrando",
+  "sex": "M",
+  "birth": {
+    "date": "1937",
+    "place": "Cuneo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "2008",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "pietro-ferrando",
+  "mother": "teresa-giraudo",
+  "parents": "family"
+}

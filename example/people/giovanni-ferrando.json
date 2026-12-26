@@ -1,0 +1,26 @@
+{
+  "name": "Giovanni",
+  "surname": "Ferrando",
+  "sex": "M",
+  "birth": {
+    "date": "1870-02-03",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "1944",
+    "place": "Saluzzo, Cuneo, Italy"
+  },
+  "father": "carlo-ferrando",
+  "mother": "maddalena-rosso",
+  "parents": "proven",
+  "partners": [
+    {
+      "id": "margherita-allasia",
+      "date": "1899-01-21",
+      "place": "Saluzzo, Cuneo, Italy"
+    }
+  ],
+  "sources": [
+    "birth-pietro-ferrando"
+  ]
+}

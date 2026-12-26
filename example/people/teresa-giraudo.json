@@ -1,0 +1,15 @@
+{
+  "name": "Teresa",
+  "surname": "Giraudo",
+  "sex": "F",
+  "birth": {
+    "date": "1909",
+    "place": "Cuneo, Cuneo, Italy"
+  },
+  "death": {
+    "date": "1995-08-15",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "matteo-giraudo",
+  "parents": "probable"
+}

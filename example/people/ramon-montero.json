@@ -1,0 +1,28 @@
+{
+  "name": "Ramón",
+  "surname": "Montero Lázaro",
+  "sex": "M",
+  "birth": {
+    "date": "1899-08-31",
+    "place": "Albarracín, Teruel, Spain"
+  },
+  "death": {
+    "date": "1967",
+    "place": "Teruel, Teruel, Spain"
+  },
+  "father": "tomas-montero",
+  "mother": "isabel-lazaro",
+  "parents": "proven",
+  "work": "Carpenter",
+  "partners": [
+    {
+      "id": "josefa-gil",
+      "date": "1925",
+      "place": "Teruel, Teruel, Spain"
+    }
+  ],
+  "sources": [
+    "birth-julian-montero",
+    "birth-ramon-montero"
+  ]
+}

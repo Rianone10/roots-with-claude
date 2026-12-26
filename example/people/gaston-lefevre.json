@@ -1,0 +1,35 @@
+{
+  "name": "Gaston",
+  "surname": "Lefèvre",
+  "sex": "M",
+  "birth": {
+    "date": "1898-10-02",
+    "place": "Mâcon, Saône-et-Loire, France"
+  },
+  "death": {
+    "date": "1972",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "auguste-lefevre",
+  "mother": "jeanne-colin",
+  "parents": "proven",
+  "work": "Bookbinder",
+  "partners": [
+    {
+      "id": "marguerite-perrin",
+      "date": "1926-05-08",
+      "place": "Lyon, Rhône, France"
+    }
+  ],
+  "sources": [
+    "military-gaston-lefevre"
+  ],
+  "life": [
+    {
+      "text": "Called up in April 1917 and sent home in 1919 with the Croix de guerre.",
+      "sources": [
+        "military-gaston-lefevre"
+      ]
+    }
+  ]
+}

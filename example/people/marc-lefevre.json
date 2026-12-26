@@ -1,0 +1,13 @@
+{
+  "name": "Marc",
+  "surname": "Lefèvre",
+  "sex": "M",
+  "birth": {
+    "date": "1966",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "etienne-lefevre",
+  "mother": "lucia-ferrando",
+  "living": true,
+  "parents": "family"
+}

@@ -1,0 +1,9 @@
+{
+  "name": "Anne",
+  "surname": "Moreau",
+  "sex": "F",
+  "birth": {
+    "date": "1842",
+    "place": "Mâcon, Saône-et-Loire, France"
+  }
+}

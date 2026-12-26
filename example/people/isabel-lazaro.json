@@ -1,0 +1,12 @@
+{
+  "name": "Isabel",
+  "surname": "Lázaro",
+  "sex": "F",
+  "birth": {
+    "date": "~1872",
+    "place": "Albarracín, Teruel, Spain"
+  },
+  "sources": [
+    "birth-ramon-montero"
+  ]
+}
