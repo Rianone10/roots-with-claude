@@ -199,5 +199,15 @@
  ],
  "kin.siblingNamed.f": "sœur de {name}",
  "kin.siblingNamed.m": "frère de {name}",
- "kin.siblingNamed.x": "frère ou sœur de {name}"
+ "kin.siblingNamed.x": "frère ou sœur de {name}",
+ "lifespan": "Combien de temps ils ont vécu",
+ "lifeYears": "{n} ans en moyenne*",
+ "lifeCount": "{a} ancêtres comptés sur {b} connus : ceux dont on a l’année de naissance et de décès. La vie la plus longue : {name}, {age}.",
+ "lifeNone": "Aucun ancêtre n’a encore une année de naissance et de décès.",
+ "lifeRough": "Certains âges viennent de dates approximatives ou incomplètes.",
+ "lifeBias": "* Tous ont eu des enfants, donc ceux qui sont morts jeunes manquent : ce n’est pas l’espérance de vie de l’époque.",
+ "lifeOut": "Hors de la moyenne, car morts dans une catastrophe (avec eux, {n} ans) :",
+ "lifeSure": "{name}, {age} ({year}) : {what}, d’après l’arbre.",
+ "lifeMaybe": "{name}, {age} ({year}) : {what}. Seule la date coïncide ; la cause n’est pas connue.",
+ "flu": "grippe de 1918"
 }

@@ -30,6 +30,7 @@ Dietro Claude c'è una squadra che chiama quando serve, senza che tu lo chieda: 
 
 - **Il tuo albero per generazioni**, con genitori, nonni, fratelli e sorelle, al computer e sul telefono.
 - **Da dove vieni**, in percentuali per provincia, secondo quello che l'albero sa. Non è un test del DNA.
+- **Quanti anni hanno vissuto i tuoi antenati**, in media.
 - **Una mappa** delle nascite, una **cronologia** accanto alla storia e un ventaglio con i vuoti da riempire.
 - **Un'immagine o un PDF** da stampare.
 - **Ogni dato con il suo documento**, e un'etichetta visibile su quelli dubbi.

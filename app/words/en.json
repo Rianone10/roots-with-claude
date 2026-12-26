@@ -199,5 +199,15 @@
  ],
  "kin.siblingNamed.f": "sister of {name}",
  "kin.siblingNamed.m": "brother of {name}",
- "kin.siblingNamed.x": "sibling of {name}"
+ "kin.siblingNamed.x": "sibling of {name}",
+ "lifespan": "How long they lived",
+ "lifeYears": "{n} years on average*",
+ "lifeCount": "{a} of the {b} known ancestors are counted: those with a year of birth and of death. The longest life: {name}, {age}.",
+ "lifeNone": "There is no ancestor yet with a year of birth and of death.",
+ "lifeRough": "Some ages come from approximate or incomplete dates.",
+ "lifeBias": "* Everybody here had children, so those who died young are missing: it is not the life expectancy of the time.",
+ "lifeOut": "Left out, because they died in a disaster (with them, {n} years):",
+ "lifeSure": "{name}, {age} ({year}): {what}, according to the tree.",
+ "lifeMaybe": "{name}, {age} ({year}): {what}. Only the date coincides; the cause is not known.",
+ "flu": "1918 flu"
 }

@@ -69,6 +69,18 @@ function originsBox(id) {
     el('ul', {}, shares.map(s => el('li', {}, el('i.dot', { style: { '--c': regionColor(s.region) } }),
       el('span', {}, label(s), s.probable > 0.0005 && el('small', {}, t('ofItProbable', { share: percent(s.probable) }))), el('strong', {}, percent(s.share))))));
 }
+function lifespanBox(id) {
+  const { all, counted, out } = lifespans(id), mean = list => number(Math.round(list.reduce((sum, x) => sum + x.age, 0) / list.length));
+  const longest = [...counted, ...out].sort((a, b) => b.age - a.age)[0];
+  if (!longest) return el('p.note', {}, t('lifeNone'));
+  return [
+    counted.length > 0 && el('p.figure', {}, t('lifeYears', { n: mean(counted) })),
+    el('p', {}, t('lifeCount', { a: counted.length, b: all.length, name: fullName(longest.id), age: longest.age })),
+    out.length > 0 && el('div.note', {}, el('p', {}, t('lifeOut', { n: mean([...counted, ...out]) })),
+      el('ul', {}, out.map(x => el('li', {}, t(x.sure ? 'lifeSure' : 'lifeMaybe', { name: fullName(x.id), age: x.age, year: deathYear(x.id), what: x.what }))))),
+    el('p.note', {}, [...counted, ...out].some(x => !x.exact) && t('lifeRough') + ' ', t('lifeBias')),
+  ];
+}
 function picker() {
   const main = DATA.settings.main, close = new Set([main, ...partnersOf(main), ...childrenOf(main), ...siblingsOf(main)]);
   for (const p of parentsOf(main)) { [p, ...siblingsOf(p)].forEach(x => close.add(x)); parentsOf(p).forEach(g => close.add(g)); }
@@ -91,6 +103,7 @@ function homePage() {
         el('ol.progress', {}, rows.map(r => el('li', {}, el('span', {}, capital(generationName(r.up, id))),
           el('div.meter', { 'aria-hidden': 'true' }, el('i', { style: { width: r.known / r.total * 100 + '%' } }), el('b', { style: { width: r.probable / r.total * 100 + '%' } })),
           el('small', {}, coverageText(r).replace('\n', ' · '))))), el('p.note', {}, t('progressNote'))),
+      known.length > 0 && el('section.panel', {}, el('h2', {}, t('lifespan')), lifespanBox(id)),
       el('section.panel', {}, el('h2', {}, t('toConfirm')), doubtful.length
         ? el('ul.people', {}, doubtful.slice(0, 8).map(x => el('li', {}, personLink(x), doubtsOf(x).map(doubtTag))), doubtful.length > 8 && el('li', {}, t('andMore', { n: doubtful.length - 8 })))
         : el('p.note', {}, t('allSure')))));

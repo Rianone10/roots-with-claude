@@ -199,5 +199,15 @@
  ],
  "kin.siblingNamed.f": "sorella di {name}",
  "kin.siblingNamed.m": "fratello di {name}",
- "kin.siblingNamed.x": "fratello o sorella di {name}"
+ "kin.siblingNamed.x": "fratello o sorella di {name}",
+ "lifespan": "Quanto hanno vissuto",
+ "lifeYears": "{n} anni in media*",
+ "lifeCount": "Si contano {a} dei {b} antenati conosciuti: quelli con anno di nascita e di morte. La vita più lunga: {name}, {age}.",
+ "lifeNone": "Non c’è ancora nessun antenato con anno di nascita e di morte.",
+ "lifeRough": "Alcune età vengono da date approssimative o incomplete.",
+ "lifeBias": "* Tutti hanno avuto figli, quindi mancano quelli morti giovani: non è la speranza di vita dell’epoca.",
+ "lifeOut": "Fuori dalla media, perché morti in una catastrofe (con loro, {n} anni):",
+ "lifeSure": "{name}, {age} ({year}): {what}, secondo l’albero.",
+ "lifeMaybe": "{name}, {age} ({year}): {what}. Coincide solo la data; la causa non risulta.",
+ "flu": "influenza del 1918"
 }

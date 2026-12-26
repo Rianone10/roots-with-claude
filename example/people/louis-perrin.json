@@ -7,7 +7,8 @@
     "place": "Grenoble, Isère, France"
   },
   "death": {
-    "date": "1916"
+    "date": "1916",
+    "disaster": "First World War"
   },
   "work": "Glove maker",
   "partners": [

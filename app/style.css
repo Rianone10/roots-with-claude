@@ -47,6 +47,7 @@ body[data-view=home] #page { max-width: 1180px; }
 .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--c); flex: none; display: inline-block; }
 .progress li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 6px 0; } .progress small { text-align: right; }
 .meter { grid-column: 1 / -1; height: 9px; background: #e1e8e2; border-radius: 5px; overflow: hidden; display: flex; } .meter i { background: var(--main); } .meter b { background: repeating-linear-gradient(-45deg, var(--main) 0 2px, #b9d3ca 2px 5px); }
+.figure { font: 700 1.7rem/1.2 Georgia, "Times New Roman", serif; margin: 0 0 .4em; }
 .people li { padding: 6px 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; } .who { display: inline-flex; gap: 9px; align-items: baseline; color: var(--ink); text-decoration: none; } .who:hover > span { text-decoration: underline; }
 .doubt { background: var(--warn-bg); color: var(--warn); border: 1px solid #c98a12; border-radius: 999px; font-size: .78rem; font-weight: 700; padding: 1px 9px; white-space: nowrap; }
 

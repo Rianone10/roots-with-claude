@@ -30,6 +30,7 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 
 - **Your tree by generations**, with parents, grandparents, brothers and sisters, on the computer and on the phone.
 - **Where you come from**, in percentages by province, from what the tree knows. It is not a DNA test.
+- **How long your ancestors lived**, on average.
 - **A map** of births, a **timeline** next to history, and a fan with the gaps still to fill.
 - **An image or a PDF** ready to print.
 - **Every fact with its record**, and a visible tag on the doubtful ones.
