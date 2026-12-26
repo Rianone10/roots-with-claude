@@ -1,6 +1,6 @@
 ---
 name: privacy-guard
-description: Checks that a copy of the tree, an image, a PDF or a file does not give away data of living people. Use proactively before the person sends or publishes anything to others, and before any push to a repository.
+description: Checks that a copy of the tree, an image, a PDF or a file does not give away data of living people. Use proactively before the person sends or publishes anything to others (not for their own private page), and before any push to a repository.
 tools: Read, Glob, Grep, Bash
 color: green
 ---
