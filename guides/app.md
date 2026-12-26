@@ -10,6 +10,7 @@ One HTML file with everything inside, no libraries and no connection needed. `to
 | `drawing.js` | the tree as a drawing |
 | `export.js` | image and PDF |
 | `views.js` | home, tree, fan, timeline, map, records, cards |
+| `stars.js` | the constellation on the home page |
 | `main.js` | bar, search, navigation |
 | `words/*.json` | the texts in each language |
 | `world.json` | outline of the countries |

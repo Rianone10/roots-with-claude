@@ -20,7 +20,7 @@ Le mieux est d'utiliser l'[application Claude pour ordinateur](https://claude.co
 
 Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le demandiez : l'un trouve les archives de chaque commune, d'autres suivent les branches, un autre lit les écritures anciennes, un autre vérifie qu'aucune branche n'est fausse, et d'autres préparent les entretiens avec la famille, s'occupent de la page et veillent à la vie privée.
 
-<img src="docs/screenshots/fr-home.png" alt="Accueil" width="100%">
+<img src="docs/screenshots/fr-home.webp" alt="Accueil" width="100%">
 
 ## Ce qu'il vous faut
 
@@ -38,9 +38,30 @@ Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le d
 - **Chaque fait avec son acte**, et une étiquette visible sur ceux qui sont douteux.
 - **Une copie pour la famille**, sans les données des personnes vivantes.
 
-<img src="docs/screenshots/fr-tree.png" alt="Arbre" width="100%">
+## À quoi cela ressemble
 
-<img src="docs/screenshots/fr-map.png" alt="Carte" width="48%"> <img src="docs/screenshots/fr-phone-tree.png" alt="Arbre sur le téléphone" width="24%"> <img src="docs/screenshots/fr-phone-person.png" alt="Une personne sur le téléphone" width="24%">
+**L'arbre par générations**
+
+<img src="docs/screenshots/fr-tree.webp" alt="L'arbre par générations" width="100%">
+
+**La constellation de la famille**
+
+<img src="docs/screenshots/fr-stars.webp" alt="La constellation de la famille" width="100%">
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/fr-fan.webp" alt="L'éventail, avec les places encore vides" width="100%"><br><b>L'éventail, avec les places encore vides</b></td>
+<td width="50%"><img src="docs/screenshots/fr-time.webp" alt="La chronologie, face à l'histoire" width="100%"><br><b>La chronologie, face à l'histoire</b></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/fr-map.webp" alt="La carte des naissances" width="100%"><br><b>La carte des naissances</b></td>
+<td width="50%"><img src="docs/screenshots/fr-record.webp" alt="Chaque acte, avec son image" width="100%"><br><b>Chaque acte, avec son image</b></td></tr>
+</table>
+
+**L'affiche, à imprimer ou à garder en PDF**
+
+<img src="docs/screenshots/fr-poster.webp" alt="L'affiche, à imprimer ou à garder en PDF" width="100%">
+
+**Et sur le téléphone**
+
+<p><img src="docs/screenshots/fr-phone-home.webp" alt="Accueil" width="24%"> <img src="docs/screenshots/fr-phone-tree.webp" alt="Générations" width="24%"> <img src="docs/screenshots/fr-phone-person.webp" alt="Une personne" width="24%"> <img src="docs/screenshots/fr-phone-stars.webp" alt="Constellation" width="24%"></p>
 
 *Toutes les personnes présentées sont inventées.*
 

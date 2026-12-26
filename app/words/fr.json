@@ -209,5 +209,8 @@
  "lifeOut": "Hors de la moyenne, car morts dans une catastrophe (avec eux, {n} ans) :",
  "lifeSure": "{name}, {age} ({year}) : {what}, d’après l’arbre.",
  "lifeMaybe": "{name}, {age} ({year}) : {what}. Seule la date coïncide ; la cause n’est pas connue.",
- "flu": "grippe de 1918"
+ "flu": "grippe de 1918",
+ "stars": "La constellation de la famille",
+ "enlarge": "Agrandir",
+ "starsNote": "Chaque étoile est une personne : les plus brillantes sont des ancêtres et chaque couleur est une branche. Les pointillés relient les couples. Touchez-en une pour l’ouvrir."
 }

@@ -20,7 +20,7 @@ It works best in the [Claude desktop app](https://claude.com/download) or in Cla
 
 Behind Claude there is a team that it calls when needed, without you asking: one finds the archives of each town, others follow the branches, one reads old handwriting, one checks that no branch is wrong, and others prepare the talks with relatives, look after the page and watch over privacy.
 
-<img src="docs/screenshots/en-home.png" alt="Home" width="100%">
+<img src="docs/screenshots/en-home.webp" alt="Home" width="100%">
 
 ## What you will need
 
@@ -38,9 +38,30 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 - **Every fact with its record**, and a visible tag on the doubtful ones.
 - **A copy for relatives**, without the data of the living.
 
-<img src="docs/screenshots/en-tree.png" alt="Tree" width="100%">
+## What it looks like
 
-<img src="docs/screenshots/en-map.png" alt="Map" width="48%"> <img src="docs/screenshots/en-phone-tree.png" alt="Tree on the phone" width="24%"> <img src="docs/screenshots/en-phone-person.png" alt="A person on the phone" width="24%">
+**The tree by generations**
+
+<img src="docs/screenshots/en-tree.webp" alt="The tree by generations" width="100%">
+
+**The family constellation**
+
+<img src="docs/screenshots/en-stars.webp" alt="The family constellation" width="100%">
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/en-fan.webp" alt="The fan, with the gaps still to fill" width="100%"><br><b>The fan, with the gaps still to fill</b></td>
+<td width="50%"><img src="docs/screenshots/en-time.webp" alt="The timeline, next to history" width="100%"><br><b>The timeline, next to history</b></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/en-map.webp" alt="The map of births" width="100%"><br><b>The map of births</b></td>
+<td width="50%"><img src="docs/screenshots/en-record.webp" alt="Each record, with its image" width="100%"><br><b>Each record, with its image</b></td></tr>
+</table>
+
+**The poster, to print or save as a PDF**
+
+<img src="docs/screenshots/en-poster.webp" alt="The poster, to print or save as a PDF" width="100%">
+
+**And on the phone**
+
+<p><img src="docs/screenshots/en-phone-home.webp" alt="Home" width="24%"> <img src="docs/screenshots/en-phone-tree.webp" alt="Generations" width="24%"> <img src="docs/screenshots/en-phone-person.webp" alt="A person" width="24%"> <img src="docs/screenshots/en-phone-stars.webp" alt="Constellation" width="24%"></p>
 
 *All the people here are invented.*
 

@@ -106,7 +106,8 @@ function homePage() {
       known.length > 0 && el('section.panel', {}, el('h2', {}, t('lifespan')), lifespanBox(id)),
       el('section.panel', {}, el('h2', {}, t('toConfirm')), doubtful.length
         ? el('ul.people', {}, doubtful.slice(0, 8).map(x => el('li', {}, personLink(x), doubtsOf(x).map(doubtTag))), doubtful.length > 8 && el('li', {}, t('andMore', { n: doubtful.length - 8 })))
-        : el('p.note', {}, t('allSure')))));
+        : el('p.note', {}, t('allSure')))),
+    PEOPLE.size > 1 && starsBox(id));
 }
 
 /* --- Tree */

@@ -20,7 +20,7 @@ Funziona meglio nell'[app di Claude per computer](https://claude.com/download) o
 
 Dietro Claude c'è una squadra che chiama quando serve, senza che tu lo chieda: uno trova gli archivi di ogni paese, altri seguono i rami, uno legge le grafie antiche, un altro controlla che nessun ramo sia sbagliato, e altri preparano le chiacchierate con i parenti, curano la pagina e proteggono la privacy.
 
-<img src="docs/screenshots/it-home.png" alt="Inizio" width="100%">
+<img src="docs/screenshots/it-home.webp" alt="Inizio" width="100%">
 
 ## Che cosa ti serve
 
@@ -38,9 +38,30 @@ Dietro Claude c'è una squadra che chiama quando serve, senza che tu lo chieda: 
 - **Ogni dato con il suo documento**, e un'etichetta visibile su quelli dubbi.
 - **Una copia per i parenti**, senza i dati delle persone viventi.
 
-<img src="docs/screenshots/it-tree.png" alt="Albero" width="100%">
+## Come si presenta
 
-<img src="docs/screenshots/it-map.png" alt="Mappa" width="48%"> <img src="docs/screenshots/it-phone-tree.png" alt="Albero sul telefono" width="24%"> <img src="docs/screenshots/it-phone-person.png" alt="Una persona sul telefono" width="24%">
+**L'albero per generazioni**
+
+<img src="docs/screenshots/it-tree.webp" alt="L'albero per generazioni" width="100%">
+
+**La costellazione della famiglia**
+
+<img src="docs/screenshots/it-stars.webp" alt="La costellazione della famiglia" width="100%">
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/it-fan.webp" alt="Il ventaglio, con i vuoti da riempire" width="100%"><br><b>Il ventaglio, con i vuoti da riempire</b></td>
+<td width="50%"><img src="docs/screenshots/it-time.webp" alt="La cronologia, accanto alla storia" width="100%"><br><b>La cronologia, accanto alla storia</b></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/it-map.webp" alt="La mappa delle nascite" width="100%"><br><b>La mappa delle nascite</b></td>
+<td width="50%"><img src="docs/screenshots/it-record.webp" alt="Ogni documento, con la sua immagine" width="100%"><br><b>Ogni documento, con la sua immagine</b></td></tr>
+</table>
+
+**Il poster, da stampare o salvare in PDF**
+
+<img src="docs/screenshots/it-poster.webp" alt="Il poster, da stampare o salvare in PDF" width="100%">
+
+**E sul telefono**
+
+<p><img src="docs/screenshots/it-phone-home.webp" alt="Inizio" width="24%"> <img src="docs/screenshots/it-phone-tree.webp" alt="Generazioni" width="24%"> <img src="docs/screenshots/it-phone-person.webp" alt="Una persona" width="24%"> <img src="docs/screenshots/it-phone-stars.webp" alt="Costellazione" width="24%"></p>
 
 *Tutte le persone mostrate sono inventate.*
 

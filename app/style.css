@@ -104,3 +104,7 @@ dl { margin: 18px 0 0; } dl div { display: grid; grid-template-columns: 96px 1fr
 }
 @media (prefers-reduced-motion: no-preference) { #card { animation: come .18s ease-out; } @keyframes come { from { opacity: 0; transform: translateY(14px); } } }
 @media print { #top, #dock, .zoom, .tools { display: none; } }
+
+.stars { margin-top: 18px; background: radial-gradient(ellipse at 50% 40%, #1d3a4a, #0c161f 75%); color: #fff; border-radius: 14px; overflow: hidden; } .stars svg { display: block; max-width: 100%; height: auto; } .stars text, .night text { font-family: "Avenir Next", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.starhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 20px 0; } .starhead h2 { margin: 0; } .starhead .chip { background: none; color: #fff; border-color: #ffffff66; } .stars p { margin: 0; padding: 0 20px 16px; color: #c5d3d9; font-size: .88rem; }
+.stars a:hover circle, .night a:hover circle { opacity: 1; } .viewer.night .stage { background: radial-gradient(ellipse at 50% 40%, #1d3a4a, #0c161f 75%); }

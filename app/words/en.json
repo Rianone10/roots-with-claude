@@ -209,5 +209,8 @@
  "lifeOut": "Left out, because they died in a disaster (with them, {n} years):",
  "lifeSure": "{name}, {age} ({year}): {what}, according to the tree.",
  "lifeMaybe": "{name}, {age} ({year}): {what}. Only the date coincides; the cause is not known.",
- "flu": "1918 flu"
+ "flu": "1918 flu",
+ "stars": "The family constellation",
+ "enlarge": "Enlarge",
+ "starsNote": "Each star is a person: the brightest are ancestors, and each colour is a branch. Dotted lines join couples. Touch one to open it."
 }

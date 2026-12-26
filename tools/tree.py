@@ -390,7 +390,7 @@ def page(data, file_url):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], html)
 
 
-SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "main.js")
+SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "stars.js", "main.js")
 
 
 def data_uri(path):

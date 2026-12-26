@@ -20,7 +20,7 @@ Funciona mejor en la [app de Claude para ordenador](https://claude.com/download)
 
 Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pidas: uno encuentra los archivos de cada pueblo, otros siguen las ramas, uno lee la letra antigua, otro audita que no haya ramas equivocadas, y otros preparan las charlas con los familiares, cuidan la página y vigilan la privacidad.
 
-<img src="docs/screenshots/es-home.png" alt="Inicio" width="100%">
+<img src="docs/screenshots/es-home.webp" alt="Inicio" width="100%">
 
 ## Qué vas a necesitar
 
@@ -38,9 +38,30 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 - **Cada dato con su documento**, y una etiqueta visible en los dudosos.
 - **Una copia para la familia**, sin los datos de las personas vivas.
 
-<img src="docs/screenshots/es-tree.png" alt="Árbol" width="100%">
+## Cómo se ve
 
-<img src="docs/screenshots/es-map.png" alt="Mapa" width="48%"> <img src="docs/screenshots/es-phone-tree.png" alt="Árbol en el móvil" width="24%"> <img src="docs/screenshots/es-phone-person.png" alt="Una persona en el móvil" width="24%">
+**El árbol por generaciones**
+
+<img src="docs/screenshots/es-tree.webp" alt="El árbol por generaciones" width="100%">
+
+**La constelación de la familia**
+
+<img src="docs/screenshots/es-stars.webp" alt="La constelación de la familia" width="100%">
+
+<table>
+<tr><td width="50%"><img src="docs/screenshots/es-fan.webp" alt="El abanico, con los huecos por llenar" width="100%"><br><b>El abanico, con los huecos por llenar</b></td>
+<td width="50%"><img src="docs/screenshots/es-time.webp" alt="La cronología, junto a la historia" width="100%"><br><b>La cronología, junto a la historia</b></td></tr>
+<tr><td width="50%"><img src="docs/screenshots/es-map.webp" alt="El mapa de nacimientos" width="100%"><br><b>El mapa de nacimientos</b></td>
+<td width="50%"><img src="docs/screenshots/es-record.webp" alt="Cada documento, con su imagen" width="100%"><br><b>Cada documento, con su imagen</b></td></tr>
+</table>
+
+**El póster, para imprimir o guardar en PDF**
+
+<img src="docs/screenshots/es-poster.webp" alt="El póster, para imprimir o guardar en PDF" width="100%">
+
+**Y en el móvil**
+
+<p><img src="docs/screenshots/es-phone-home.webp" alt="Inicio" width="24%"> <img src="docs/screenshots/es-phone-tree.webp" alt="Generaciones" width="24%"> <img src="docs/screenshots/es-phone-person.webp" alt="Una persona" width="24%"> <img src="docs/screenshots/es-phone-stars.webp" alt="Constelación" width="24%"></p>
 
 *Todas las personas que aparecen son inventadas.*
 
