@@ -30,7 +30,7 @@ Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le d
 
 ## Ce que vous obtenez
 
-- **Votre arbre par générations**, avec parents, grands-parents, frères et sœurs, sur ordinateur et sur téléphone.
+- **Votre arbre par générations**, des ancêtres les plus lointains jusqu'à aujourd'hui, avec conjoints, frères, sœurs et cousins. Chacun peut se mettre au centre, sur ordinateur et sur téléphone.
 - **D'où vous venez**, en pourcentages par département, d'après ce que l'arbre sait. Ce n'est pas un test ADN.
 - **Combien de temps vos ancêtres ont vécu**, en moyenne.
 - **Une carte** des naissances, une **chronologie** face à l'histoire et un éventail avec les places encore vides.

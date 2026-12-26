@@ -72,8 +72,10 @@ function relationText(id, from) {
   if (!up) return down <= 3 ? say('down' + down) : t('kin.downMany', { n: down });
   if (up === 1 && down === 1) return say(isHalf(id, from) ? 'half' : 'sibling');
   if (down === 1) return up <= 3 ? say('uncle' + up) : say('siblingNamed', { name: firstName(siblingsOf(id).find(x => ancestorsOf(from).has(x))) });
-  if (up === 1) return down === 2 ? say('nephew') : say('grandnephew');
-  return up === 2 && down === 2 ? say('cousin') : t('kin.relative');
+  if (up === 1 && down <= 3) return down === 2 ? say('nephew') : say('grandnephew');
+  if (up === 2 && down === 2) return say('cousin');
+  const parent = parentsOf(id).find(p => { const l = relativesOf(from).get(p); return l && !l.through && l.down === down - 1; });
+  return parent ? say('childNamed', { name: firstName(parent) }) : t('kin.relative');
 }
 
 /** For each generation above `id`: how many ancestors there were, how many are known and how many only probably */

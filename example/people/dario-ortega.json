@@ -1,0 +1,13 @@
+{
+  "name": "Darío",
+  "surname": "Ortega Montero",
+  "sex": "M",
+  "birth": {
+    "date": "1989",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "javier-ortega",
+  "mother": "pilar-montero",
+  "living": true,
+  "parents": "family"
+}

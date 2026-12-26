@@ -1,0 +1,13 @@
+{
+  "name": "Louise",
+  "surname": "Lefèvre",
+  "sex": "F",
+  "birth": {
+    "date": "1999",
+    "place": "Lyon, Rhône, France"
+  },
+  "father": "marc-lefevre",
+  "mother": "sophie-garnier",
+  "living": true,
+  "parents": "family"
+}

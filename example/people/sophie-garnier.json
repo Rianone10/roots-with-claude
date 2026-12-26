@@ -1,0 +1,17 @@
+{
+  "name": "Sophie",
+  "surname": "Garnier",
+  "sex": "F",
+  "birth": {
+    "date": "1968",
+    "place": "Lyon, Rhône, France"
+  },
+  "living": true,
+  "partners": [
+    {
+      "id": "marc-lefevre",
+      "date": "1996",
+      "place": "Lyon, Rhône, France"
+    }
+  ]
+}

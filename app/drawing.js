@@ -4,15 +4,17 @@
 /* Card sizes, in units of the drawing */
 const CARD = { w: 156, h: 122, gapX: 18, row: 196, margin: 28 };
 
-/* --- Positions. A block is a person with everybody above them: {items, reach}; reach[row] = [left, right] occupied */
+/* --- Positions. A block is a group of people already placed: {items, lines, reach}; reach[row] = [left, right] occupied.
+   `up` is the generation: 0 that of the person, 1 that of the parents, -1 that of the children. */
 function arrange(focus, { side, siblings = true } = {}) {
-  const move = (block, dx, up) => ({
+  const none = () => ({ items: [], lines: [], reach: new Map() });
+  const move = (block, dx, up = 0) => ({
     items: block.items.map(i => ({ ...i, x: i.x + dx, up: i.up + up })),
     lines: block.lines.map(l => ({ ...l, x: l.x + dx, up: l.up + up, to: l.to.map(x => x + dx), pair: l.pair?.map(x => x + dx) })),
     reach: new Map([...block.reach].map(([row, [a, b]]) => [row + up, [a + dx, b + dx]])),
   });
   const join = (...blocks) => {
-    const out = { items: [], lines: [], reach: new Map() };
+    const out = none();
     for (const b of blocks) {
       out.items.push(...b.items);
       out.lines.push(...b.lines);
@@ -20,57 +22,75 @@ function arrange(focus, { side, siblings = true } = {}) {
     }
     return out;
   };
+  const link = line => ({ ...none(), lines: [{ to: [], ...line }] });
   /** How far apart two blocks must be so that no row overlaps */
   const apart = (left, right) => {
     let d = -Infinity;
     left.reach.forEach(([, z], row) => { const r = right.reach.get(row); if (r) d = Math.max(d, z - r[0] + 1); });
     return d;
   };
-  const drawn = new Set();
-  const above = (id, hand, depth) => {
-    const again = drawn.has(id);
+  const direct = new Set([...ancestorsOf(focus).keys()]), drawn = new Set(), beside = new Set();
+
+  /** Someone with their partners beside and everybody who comes from them below, at x = 0 */
+  const down = (id, role) => {
+    const again = role !== 'focus' && (drawn.has(id) || direct.has(id));
     drawn.add(id);
-    const brothers = siblings && !again ? siblingsOf(id).filter(x => !drawn.has(x)) : [];
-    brothers.forEach(x => drawn.add(x));
-    // The brothers and sisters go on the outer side, so that a couple stays together
-    const row = hand === 'right' ? [id, ...brothers] : [...brothers, id], at = row.indexOf(id);
-    const items = row.map((x, i) => ({ id: x, x: i - at, up: 0, role: x === id ? (depth ? 'line' : 'focus') : 'side', again: x === id && again }));
-    const own = { items, lines: [], reach: new Map([[0, [items[0].x, items.at(-1).x]]]) };
+    let block = { items: [{ id, x: 0, up: 0, role, again }], lines: [], reach: new Map([[0, [0, 0]]]) };
+    if (again) return block;
+    // The first partner to the right, the second to the left, and the rest further to the right
+    const spots = [1, -1, 2, 3, 4, 5, 6, 7, 8, 9], partners = partnersOf(id).slice(0, spots.length), groups = [];
+    // Cousins who married: whoever was already there as a partner brings only the children not yet drawn
+    const kids = childrenOf(id).filter(k => !beside.has(id) || !drawn.has(k));
+    partners.forEach((other, i) => {
+      const x = spots[i], pair = x < 0 ? [x, 0] : [x - 1, x];
+      block = join(block, { items: [{ id: other, x, up: 0, role: role === 'side' ? 'side' : 'partner', again: drawn.has(other) || beside.has(other) || direct.has(other) }], lines: [{ x: (pair[0] + pair[1]) / 2, up: 0, to: [], pair }], reach: new Map([[0, [x, x]]]) });
+      beside.add(other);
+      groups.push({ x: (pair[0] + pair[1]) / 2, couple: true, kids: kids.filter(k => parentsOf(k).includes(other)) });
+    });
+    groups.push({ x: 0, couple: false, kids: kids.filter(k => !parentsOf(k).some(p => partners.includes(p))) });
+    let below = null;
+    groups.filter(g => g.kids.length).sort((a, b) => a.x - b.x).forEach((group, lane) => {
+      let row = null;
+      const heads = [];
+      for (const kid of group.kids) {
+        const one = down(kid, role === 'side' ? 'side' : 'down'), at = row ? Math.max(1, apart(row, one)) : 0;
+        row = row ? join(row, move(one, at)) : one;
+        heads.push(at);
+      }
+      const wanted = group.x - (heads[0] + heads.at(-1)) / 2, dx = below ? Math.max(wanted, apart(below, move(row, 0, -1))) : wanted;
+      const placed = join(move(row, dx, -1), link({ x: group.x, up: 0, to: heads.map(h => h + dx), couple: group.couple, lane }));
+      below = below ? join(below, placed) : placed;
+    });
+    return below ? join(block, below) : block;
+  };
+
+  /** Someone with their brothers and sisters on the outer side, so that a couple stays together, and everybody above */
+  const above = (id, hand, depth) => {
+    const again = depth > 0 && drawn.has(id);
+    let own = depth || side ? { items: [{ id, x: 0, up: 0, role: depth ? 'line' : 'focus', again }], lines: [], reach: new Map([[0, [0, 0]]]) } : down(id, 'focus');
+    drawn.add(id);
+    const heads = [0];
+    if (siblings && !again) for (const other of siblingsOf(id).filter(x => !drawn.has(x) && !direct.has(x))[hand === 'left' ? 'reverse' : 'slice']()) {
+      const one = down(other, 'side'), dx = hand === 'right' ? Math.max(1, apart(own, one)) : -Math.max(1, apart(one, own));
+      own = join(own, move(one, dx));
+      heads.push(dx);
+    }
     const wanted = depth || !side ? ['father', 'mother'] : [side];
     const [father, mother] = ['father', 'mother'].map(r => (wanted.includes(r) && PEOPLE.has(person(id)[r]) && !again && depth < 40 ? person(id)[r] : null));
     if (!father && !mother) return own;
-    const middle = (items[0].x + items.at(-1).x) / 2, to = items.map(i => i.x);
+    const middle = (Math.min(...heads) + Math.max(...heads)) / 2;
     if (!father || !mother) {
-      const one = move(above(father ?? mother, father ? 'left' : 'right', depth + 1), middle, 1);
-      return join(own, one, { items: [], lines: [{ x: middle, up: 1, to }], reach: new Map() });
+      // Only one is known: straight above, unless the family of their brothers and sisters needs the room below
+      const one = move(above(father ?? mother, father ? 'left' : 'right', depth + 1), 0, 1);
+      const x = father ? Math.min(middle, -apart(one, own)) : Math.max(middle, apart(own, one));
+      return join(own, move(one, x), link({ x, up: 1, to: heads }));
     }
-    const a = above(father, 'left', depth + 1), b = above(mother, 'right', depth + 1), d = Math.max(1, apart(a, b));
-    return join(own, move(a, middle - d / 2, 1), move(b, middle + d / 2, 1),
-      { items: [], lines: [{ x: middle, up: 1, to, pair: [middle - d / 2, middle + d / 2] }], reach: new Map() });
+    const a = move(above(father, 'left', depth + 1), 0, 1), b = move(above(mother, 'right', depth + 1), 0, 1);
+    // The children in the middle: neither side may come over them, nor over the other
+    const half = Math.max(0.5, apart(a, b) / 2, apart(a, own) + middle, apart(own, b) - middle);
+    return join(own, move(a, middle - half), move(b, middle + half), link({ x: middle, up: 1, to: heads, pair: [middle - half, middle + half], couple: true }));
   };
-  let all = above(focus, 'left', 0);
-  // Beside the person, their partners; below, children and grandchildren
-  if (!side) {
-    let x = 0;
-    for (const other of partnersOf(focus)) {
-      x += 1;
-      all = join(all, { items: [{ id: other, x, up: 0, role: 'partner' }], lines: [{ x: x - 0.5, up: 0, to: [], pair: [x - 1, x] }], reach: new Map([[0, [x, x]]]) });
-    }
-    const below = (id, depth) => {
-      const kids = depth < 2 ? childrenOf(id).map(k => below(k, depth + 1)) : [];
-      const own = { items: [{ id, x: 0, up: 0, role: 'down' }], lines: [], reach: new Map([[0, [0, 0]]]) };
-      return kids.length ? join(own, under(kids, 0)) : own;
-    };
-    const under = (kids, x0) => {
-      let row = kids[0], heads = [0];
-      for (const kid of kids.slice(1)) { const d = Math.max(1, apart(row, kid)); row = join(row, move(kid, d, 0)); heads.push(d); }
-      const dx = x0 - (heads[0] + heads.at(-1)) / 2;
-      return join(move(row, dx, -1), { items: [], lines: [{ x: x0, up: 0, to: heads.map(h => h + dx), down: true }], reach: new Map() });
-    };
-    const kids = childrenOf(focus).map(k => below(k, 0));
-    if (kids.length) all = join(all, under(kids, x ? 0.5 : 0));
-  }
-  const xs = all.items.map(i => i.x), ups = all.items.map(i => i.up);
+  const all = above(focus, 'left', 0), xs = all.items.map(i => i.x), ups = all.items.map(i => i.up);
   return { ...all, left: Math.min(...xs), right: Math.max(...xs), top: Math.max(...ups), bottom: Math.min(...ups) };
 }
 
@@ -94,7 +114,7 @@ const doubtLabel = d => t('doubt.' + d.kind) + (d.kind === 'record' ? '' : '?');
 
 function generationName(up, focus) {
   if (up === 0) return firstName(focus);
-  return up > 0 ? (up <= 4 ? t('gen.up' + up) : t('gen.upMany', { n: up })) : t('gen.down' + -up);
+  return up > 0 ? (up <= 4 ? t('gen.up' + up) : t('gen.upMany', { n: up })) : up >= -3 ? t('gen.down' + -up) : t('gen.downMany', { n: -up });
 }
 function coverageText(row) {
   return `${t('known', { a: row.known, b: number(row.total) })} · ${percent(row.known / row.total)}` + (row.probable ? '\n' + t('probably', { n: row.probable }) : '');
@@ -124,8 +144,8 @@ function compose(focus, { side, siblings, doubtsOnly, poster } = {}) {
     const y = Y(l.up);
     if (l.pair) for (const d of [-3, 3]) line([[X(l.pair[0]) + CARD.w, y + CARD.h / 2 + d], [X(l.pair[1]), y + CARD.h / 2 + d]]);
     if (!l.to.length) continue;
-    const top = Y(l.up - 1), bar = top - 22, x = mid(l.x);
-    line([[x, l.pair ? y + CARD.h / 2 + 3 : y + CARD.h], [x, bar]]);
+    const top = Y(l.up - 1), bar = top - 20 - Math.min(l.lane ?? 0, 4) * 8, x = mid(l.x);
+    line([[x, l.couple ? y + CARD.h / 2 + 3 : y + CARD.h], [x, bar]]);
     line([[mid(Math.min(l.x, ...l.to)), bar], [mid(Math.max(l.x, ...l.to)), bar]]);
     l.to.forEach(c => line([[mid(c), bar], [mid(c), top]]));
   }
@@ -140,8 +160,8 @@ function compose(focus, { side, siblings, doubtsOnly, poster } = {}) {
     const fill = scale => {
       content.length = 0;
       if (relation) put(capital(relation), { size: 11 * scale }, 2);
-      put(p.name || '?', { size: 15 * scale, bold: true }, 2);
-      if (p.surname) put(p.surname, { size: 14 * scale, bold: true }, 3);
+      put(p.name || '?', { size: 15 * scale, bold: true }, 5);
+      if (p.surname) put(p.surname, { size: 14 * scale, bold: true }, 4);
       if (poster) {
         const fact = (sign, e) => { const s = [dateText(e?.date), e?.place].filter(Boolean).join(', '); if (s) put(`${sign} ${s}`, { size: 10.5 * scale }, 3); };
         fact('✶', p.birth);
@@ -154,7 +174,7 @@ function compose(focus, { side, siblings, doubtsOnly, poster } = {}) {
     };
     const room = CARD.h - (doubts.length ? 26 : 12);
     let scale = 1;
-    while (fill(scale) > room && scale > 0.6) scale -= 0.06;
+    while (fill(scale) > room && scale > 0.5) scale -= 0.06;
     let cy = y + 6 + (room - content.reduce((sum, c) => sum + c.step, 0)) / 2;
     for (const c of content) {
       cy += c.step;

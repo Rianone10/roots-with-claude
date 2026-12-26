@@ -1,0 +1,17 @@
+{
+  "name": "Javier",
+  "surname": "Ortega Vidal",
+  "sex": "M",
+  "birth": {
+    "date": "1955",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "living": true,
+  "partners": [
+    {
+      "id": "pilar-montero",
+      "date": "1983",
+      "place": "Valencia, Valencia, Spain"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "Marta",
+  "surname": "Ferrando",
+  "sex": "F",
+  "birth": {
+    "date": "1964",
+    "place": "Buenos Aires, Buenos Aires, Argentina"
+  },
+  "father": "raul-ferrando",
+  "living": true,
+  "parents": "family"
+}

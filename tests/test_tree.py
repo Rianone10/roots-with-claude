@@ -136,7 +136,7 @@ class Work(Case):
         self.run_tool("gedcom-out")
         text = (self.folder / "out/tree.ged").read_text(encoding="utf-8")
         people = tool.import_gedcom(text)
-        self.assertEqual(len(people), 36)
+        self.assertEqual(len(people), 44)
         pietro = next(p for p in people.values() if p["name"] == "Pietro")
         self.assertEqual(pietro["birth"]["date"], "1904-06-29")
         self.assertEqual(pietro["parents"], "probable")

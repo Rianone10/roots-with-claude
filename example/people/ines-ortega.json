@@ -1,0 +1,13 @@
+{
+  "name": "Inés",
+  "surname": "Ortega Montero",
+  "sex": "F",
+  "birth": {
+    "date": "1986",
+    "place": "Valencia, Valencia, Spain"
+  },
+  "father": "javier-ortega",
+  "mother": "pilar-montero",
+  "living": true,
+  "parents": "family"
+}

@@ -1,0 +1,17 @@
+{
+  "name": "Raúl",
+  "surname": "Ferrando",
+  "sex": "M",
+  "birth": {
+    "date": "1933",
+    "place": "Buenos Aires, Buenos Aires, Argentina"
+  },
+  "death": {
+    "date": "2002",
+    "place": "Buenos Aires, Buenos Aires, Argentina"
+  },
+  "father": "stefano-ferrando",
+  "mother": "dolores-acosta",
+  "parents": "family",
+  "work": "Tango violinist"
+}

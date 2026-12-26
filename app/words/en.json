@@ -212,5 +212,12 @@
  "flu": "1918 flu",
  "stars": "The family constellation",
  "enlarge": "Enlarge",
- "starsNote": "Each star is a person: the brightest are ancestors, and each colour is a branch. Dotted lines join couples. Touch one to open it."
+ "starsNote": "Each star is a person: the brightest are ancestors, and each colour is a branch. Dotted lines join couples. Touch one to open it.",
+ "gen.down3": "great-grandchildren",
+ "gen.downMany": "{n} generations down",
+ "sides": "Side branches",
+ "kin.childNamed.f": "daughter of {name}",
+ "kin.childNamed.m": "son of {name}",
+ "kin.childNamed.x": "child of {name}",
+ "lifespanCard": "How long their ancestors lived"
 }

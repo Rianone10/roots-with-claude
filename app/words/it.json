@@ -212,5 +212,12 @@
  "flu": "influenza del 1918",
  "stars": "La costellazione della famiglia",
  "enlarge": "Ingrandisci",
- "starsNote": "Ogni stella è una persona: le più luminose sono antenati e ogni colore è un ramo. La linea a puntini unisce le coppie. Toccane una per aprirla."
+ "starsNote": "Ogni stella è una persona: le più luminose sono antenati e ogni colore è un ramo. La linea a puntini unisce le coppie. Toccane una per aprirla.",
+ "gen.down3": "pronipoti",
+ "gen.downMany": "{n} generazioni sotto",
+ "sides": "Rami laterali",
+ "kin.childNamed.f": "figlia di {name}",
+ "kin.childNamed.m": "figlio di {name}",
+ "kin.childNamed.x": "figlio o figlia di {name}",
+ "lifespanCard": "Quanto hanno vissuto i suoi antenati"
 }

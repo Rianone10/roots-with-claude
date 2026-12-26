@@ -212,5 +212,12 @@
  "flu": "grippe de 1918",
  "stars": "La constellation de la famille",
  "enlarge": "Agrandir",
- "starsNote": "Chaque étoile est une personne : les plus brillantes sont des ancêtres et chaque couleur est une branche. Les pointillés relient les couples. Touchez-en une pour l’ouvrir."
+ "starsNote": "Chaque étoile est une personne : les plus brillantes sont des ancêtres et chaque couleur est une branche. Les pointillés relient les couples. Touchez-en une pour l’ouvrir.",
+ "gen.down3": "arrière-petits-enfants",
+ "gen.downMany": "{n} générations plus bas",
+ "sides": "Branches collatérales",
+ "kin.childNamed.f": "fille de {name}",
+ "kin.childNamed.m": "fils de {name}",
+ "kin.childNamed.x": "enfant de {name}",
+ "lifespanCard": "Combien de temps ont vécu ses ancêtres"
 }

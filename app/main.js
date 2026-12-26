@@ -42,8 +42,11 @@ function card() {
 }
 function landscape() { frame(); render(); card(); }
 
-/** The phone's list has the oldest on top and opens at the bottom, where the chosen person is */
-function opening() { const list = document.querySelector('.bands'); scrollTo(0, list && isPhone() ? document.body.scrollHeight : 0); }
+/** The phone's list has the oldest on top and opens at the chosen person, with their parents above */
+function opening() {
+  const own = isPhone() && document.querySelector('.band.own');
+  scrollTo(0, own ? own.getBoundingClientRect().bottom + scrollY - innerHeight + at('dock').offsetHeight + 14 : 0);
+}
 
 addEventListener('hashchange', () => {
   const old = { ...state };

@@ -83,11 +83,14 @@ function lifespanBox(id) {
 }
 function picker() {
   const main = DATA.settings.main, close = new Set([main, ...partnersOf(main), ...childrenOf(main), ...siblingsOf(main)]);
-  for (const p of parentsOf(main)) { [p, ...siblingsOf(p)].forEach(x => close.add(x)); parentsOf(p).forEach(g => close.add(g)); }
+  for (const p of parentsOf(main)) {
+    for (const x of [p, ...siblingsOf(p)]) [x, ...partnersOf(x), ...childrenOf(x)].forEach(y => close.add(y));
+    parentsOf(p).forEach(g => close.add(g));
+  }
   const option = id => el('option', { value: id, selected: id === state.focus }, fullName(id) + (birthYear(id) ? ` (${birthYear(id)})` : ''));
   const rest = [...PEOPLE.keys()].filter(x => !close.has(x)).sort((a, b) => simple(person(a).surname || '').localeCompare(simple(person(b).surname || '')) || byAge(a, b));
-  return el('label.picker', {}, el('span', {}, t('pick')), el('select', { onchange: e => go({ focus: e.target.value }) },
-    el('optgroup', { label: t('pickNear') }, [...close].filter(x => PEOPLE.has(x)).map(option)), rest.length > 0 && el('optgroup', { label: t('pickRest') }, rest.map(option))));
+  return el('label.picker', {}, el('span', {}, t('pick')), el('div.chosen', {}, el('strong', { 'aria-hidden': 'true' }, fullName(state.focus)), el('select', { onchange: e => go({ focus: e.target.value }) },
+    el('optgroup', { label: t('pickNear') }, [...close].filter(x => PEOPLE.has(x)).map(option)), rest.length > 0 && el('optgroup', { label: t('pickRest') }, rest.map(option)))));
 }
 function homePage() {
   const id = state.focus, rows = coverage(id), known = [...ancestorsOf(id)].filter(([, a]) => a.up > 0);
@@ -142,6 +145,7 @@ function treeDrawing(id) {
 }
 /** Each generation in a band, couples side by side: made to be read with a thumb */
 function treeList(id) {
+  const plan = arrange(id, { side: tree.side, siblings: tree.siblings }), sidesOf = up => [...new Set(plan.items.filter(i => i.up === up && i.role === 'side').map(i => i.id))].filter(x => !ancestorsOf(id).has(x));
   const rows = [], known = new Map(coverage(id, tree.side).map(r => [r.up, r]));
   let pairs = [[person(id).father, person(id).mother].map((x, i) => (tree.side && tree.side !== ['father', 'mother'][i] ? null : PEOPLE.has(x) ? x : null))];
   const tile = x => {
@@ -151,20 +155,23 @@ function treeList(id) {
   };
   const band = (up, content, sides) => {
     const r = known.get(up), left = r ? r.total - r.known - r.probable : 0;
-    return el('section.band', {}, el('header', {}, el('h2', {}, capital(generationName(up, id))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), el('div.couples', {}, content),
-      tree.siblings && sides.length > 0 && el('details', {}, el('summary', {}, `${t('siblings')} (${sides.length})`), el('ul.people', {}, sides.map(x => el('li', {}, personLink(x, relationText(x, id)))))), left > 0 && el('p.note', {}, t('left', { n: number(left) })));
+    return el('section', { class: up ? 'band' : 'band own' }, el('header', {}, el('h2', {}, capital(generationName(up, id))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), el('div.couples', {}, content),
+      tree.siblings && sides.length > 0 && el('details', {}, el('summary', {}, `${t('sides')} (${sides.length})`), el('ul.people', {}, sides.map(x => el('li', {}, personLink(x, relationText(x, id)))))), left > 0 && el('p.note', {}, t('left', { n: number(left) })));
   };
   const seen = new Set([id]);
   for (let up = 1; pairs.length && up < 40; up++) {
     const people = pairs.flat().filter(Boolean).filter(x => !seen.has(x));
     if (!people.length) break;
     people.forEach(x => seen.add(x));
-    rows.unshift(band(up, pairs.map(pair => el('div.couple', {}, pair.map(tile))), [...new Set(people.flatMap(siblingsOf))].filter(x => !people.includes(x))));
+    rows.unshift(band(up, pairs.map(pair => el('div.couple', {}, pair.map(tile))), sidesOf(up)));
     pairs = people.map(x => [person(x).father, person(x).mother].map(y => (PEOPLE.has(y) ? y : null))).filter(p => p[0] || p[1]);
   }
   const own = [[id, ...partnersOf(id)]];
-  rows.push(band(0, own.map(pair => el('div.couple', {}, pair.map(tile))), siblingsOf(id)));
-  if (!tree.side && childrenOf(id).length) rows.push(band(-1, childrenOf(id).map(x => el('div.couple', {}, tile(x))), []));
+  rows.push(band(0, own.map(pair => el('div.couple', {}, pair.map(tile))), sidesOf(0)));
+  for (let up = -1; up >= plan.bottom; up--) {
+    const heirs = [...new Set(plan.items.filter(i => i.up === up && i.role === 'down').map(i => i.id))];
+    rows.push(band(up, heirs.map(x => el('div.couple', {}, [x, ...partnersOf(x)].map(tile))), sidesOf(up)));
+  }
   return el('div.bands', {}, rows);
 }
 
@@ -366,6 +373,7 @@ function personCard(id) {
     group(t('parents'), parentsOf(id)), parentsOf(id).length > 0 && p.parents && el('p.note', {}, t('parents.' + p.parents)),
     group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), group(t('children'), childrenOf(id), lifeText), group(t('siblings'), siblingsOf(id), lifeText),
     parentsOf(id).length > 0 && el('section', {}, el('h3', {}, t('originsShort')), originsBox(id)),
+    parentsOf(id).length > 0 && el('section', {}, el('h3', {}, t('lifespanCard')), lifespanBox(id)),
     p.sources?.length > 0 && el('section', {}, el('h3', {}, t('records')), el('ul.people', {}, p.sources.filter(x => SOURCES.has(x)).map(x => el('li', {}, el('a.who', { href: address({ card: 'record:' + x }) }, el('span', {}, SOURCES.get(x).title, el('small', {}, dateText(SOURCES.get(x).date)))))))),
     p.notes && el('section', {}, el('h3', {}, t('notes')), paragraphs(p.notes)),
     id !== state.focus && el('p', {}, el('a.button', { href: address({ focus: id }) }, t('centre'))),

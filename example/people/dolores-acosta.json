@@ -1,0 +1,20 @@
+{
+  "name": "Dolores",
+  "surname": "Acosta",
+  "sex": "F",
+  "birth": {
+    "date": "1908",
+    "place": "Buenos Aires, Buenos Aires, Argentina"
+  },
+  "death": {
+    "date": "1981",
+    "place": "Buenos Aires, Buenos Aires, Argentina"
+  },
+  "partners": [
+    {
+      "id": "stefano-ferrando",
+      "date": "1930",
+      "place": "Buenos Aires, Buenos Aires, Argentina"
+    }
+  ]
+}

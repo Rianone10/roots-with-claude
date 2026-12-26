@@ -30,7 +30,7 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 
 ## Qué consigues
 
-- **Tu árbol por generaciones**, con padres, abuelos y hermanos, en el ordenador y en el móvil.
+- **Tu árbol por generaciones**, desde los antepasados más lejanos hasta hoy, con parejas, hermanos y primos. Cualquiera de la familia puede ponerse en el centro, en el ordenador y en el móvil.
 - **De dónde vienes**, en porcentajes por provincia, según lo que sabe el árbol. No es una prueba de ADN.
 - **Cuántos años vivieron tus antepasados**, de media.
 - **Un mapa** de nacimientos, una **cronología** junto a la historia y un abanico con los huecos por llenar.
