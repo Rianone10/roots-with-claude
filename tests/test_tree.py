@@ -122,6 +122,11 @@ class Work(Case):
         family = [line for line in lines if line.startswith("family")]
         self.assertIn("29 above  Clara", family[0])
 
+    def test_a_new_link_waits_for_the_audit(self):
+        self.assertNotIn("not audited", self.run_tool("check")[1])
+        self.change("people/pietro-ferrando", audited=None)
+        self.assertIn("1 links not audited yet, call tree-auditor: pietro-ferrando", self.run_tool("check")[1])
+
     def test_find_does_not_mind_accents(self):
         self.assertIn("etienne-lefevre", self.run_tool("find", "etienne lefevre")[1])
 
@@ -138,6 +143,8 @@ class Work(Case):
         shutil.rmtree(self.folder / "tree")
         self.run_tool("start", "--language", "fr")
         self.assertIn("0 people", self.run_tool("check")[1])
+        self.assertIn("not published yet", self.run_tool("build", "--single")[1])
+        self.assertEqual(self.data("tree.html")["people"], {})
         with self.assertRaises(SystemExit):
             self.run_tool("start")
 

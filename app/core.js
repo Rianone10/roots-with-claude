@@ -63,7 +63,7 @@ const state = { view: 'home', focus: null, card: null };
 function readAddress() {
   const [view, focus, card] = decodeURIComponent(location.hash.slice(1)).split('/');
   const main = PEOPLE.has(DATA.settings.main) ? DATA.settings.main : PEOPLE.keys().next().value;
-  state.view = VIEWS.includes(view) && (view !== 'records' || SOURCES.size) ? view : 'home';
+  state.view = PEOPLE.size && VIEWS.includes(view) && (view !== 'records' || SOURCES.size) ? view : 'home';
   state.focus = PEOPLE.has(focus) ? focus : main;
   state.card = card && (PEOPLE.has(card) || (card.startsWith('record:') && SOURCES.has(card.slice(7)))) ? card : null;
 }

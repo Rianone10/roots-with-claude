@@ -17,6 +17,7 @@ One HTML file with everything inside, no libraries and no connection needed. `to
 
 What was decided, and why:
 
+- An empty tree has a page too, with the places that the answers will fill: the person has their link before the first question.
 - It opens at the home page, with a large selector of the person. Everything else follows that person.
 - **Origins**: each parent counts for half. Each line counts for the oldest birthplace known in it. It is striped if a link is probable or the place is deduced. It is not DNA.
 - **Percentages by generation** count direct ancestors only. The probable ones go apart.

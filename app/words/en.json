@@ -208,5 +208,9 @@
  "sides": "Side branches",
  "kin.childNamed.f": "daughter of {name}",
  "kin.childNamed.m": "son of {name}",
- "kin.childNamed.x": "child of {name}"
+ "kin.childNamed.x": "child of {name}",
+ "welcome": "Your tree will grow here",
+ "welcomeLead": "Everything Claude finds with you will appear on this page, always at this same link. It starts with what you remember.",
+ "you": "You",
+ "welcomeNext": "With your answers you will also have: the tree in one drawing, a fan with the gaps, a timeline, a map of where you come from, the constellation of the family and an image to print."
 }

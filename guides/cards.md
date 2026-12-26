@@ -16,7 +16,7 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
 
 ## settings.json
 
-`{"language": "es", "title": "La familia López", "main": "maria-lopez"}`. Languages: `es`, `en`, `fr`, `it`. Optional `events`: `[{"from": 1936, "to": 1939, "name": "Guerra civil"}]` replaces the history in the timeline with one that fits the family.
+`{"language": "es", "title": "La familia López", "main": "maria-lopez"}`. Languages: `es`, `en`, `fr`, `it`. `page`: the link where the tree is published ([`publish.md`](publish.md)). Optional `events`: `[{"from": 1936, "to": 1939, "name": "Guerra civil"}]` replaces the history in the timeline with one that fits the family.
 
 ## A person
 
@@ -46,6 +46,7 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
 - `surname`: the one of birth, never the married one. `sex`: `F`, `M` or `X`.
 - `living`: `true` for the living. Without a death, anybody born less than 100 years ago, or whose age is not known, is treated as living in the family copy. Put `"living": false` for those known to be dead without a date.
 - `parents` says how the link is known: `proven` (a record read says it), `family` (relatives say it about people they knew), `probable` (it fits, but nothing says it).
+- `audited`: the date when `tree-auditor` checked the link with the parents. Only after its report, never by whoever found the record. If the parents or their records change, delete it. `check` lists the links that lack it.
 - `partners` is written on one of the two cards. Brothers, sisters and children are worked out from `father` and `mother`.
 - `doubts`, each with its reason: `link` (the parents), `name`, `surname`, `date`, `place`, `record`. A `probable` link carries its tag by itself. An approximate year is not a doubt.
 - `life`: one fact each, with its record: trades, addresses, journeys, war, stories. It is what relatives read most. Fill it in with each find.

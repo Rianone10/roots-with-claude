@@ -208,5 +208,9 @@
  "sides": "Branches collatérales",
  "kin.childNamed.f": "fille de {name}",
  "kin.childNamed.m": "fils de {name}",
- "kin.childNamed.x": "enfant de {name}"
+ "kin.childNamed.x": "enfant de {name}",
+ "welcome": "Votre arbre va grandir ici",
+ "welcomeLead": "Tout ce que Claude trouvera avec vous apparaîtra sur cette page, toujours à ce même lien. On commence par ce dont vous vous souvenez.",
+ "you": "Vous",
+ "welcomeNext": "Avec vos réponses, vous aurez aussi l’arbre en un seul dessin, un éventail avec les trous, une chronologie, une carte de vos origines, la constellation de la famille et une image à imprimer."
 }

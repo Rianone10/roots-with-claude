@@ -6,7 +6,7 @@ let before = null;
 function showOver(content) { before = document.activeElement; at('over').replaceChildren(content); at('over').hidden = false; document.body.classList.add('covered'); content.querySelector('.close')?.focus(); }
 function closeOver() { at('over').hidden = true; at('over').replaceChildren(); document.body.classList.remove('covered'); before?.focus?.(); }
 
-const views = () => VIEWS.filter(v => v !== 'records' || SOURCES.size);
+const views = () => VIEWS.filter(v => (PEOPLE.size ? v !== 'records' || SOURCES.size : v === 'home'));
 const viewLink = v => el('a', { href: address({ view: v }), 'aria-current': state.view === v ? 'page' : undefined }, icon(v), el('span', {}, t(v)));
 function openSearch() {
   const list = el('ul.people');
@@ -24,7 +24,7 @@ function frame() {
   const title = DATA.settings.title || t('title');
   document.title = title;
   at('top').replaceChildren(el('a.brand', { href: address({ view: 'home' }) }, title), el('nav', {}, views().map(viewLink)),
-    el('button.round', { type: 'button', 'aria-label': t('search'), onclick: openSearch }, icon('search')),
+    ...(PEOPLE.size ? [el('button.round', { type: 'button', 'aria-label': t('search'), onclick: openSearch }, icon('search'))] : []),
     el('select.language', { 'aria-label': t('language'), onchange: e => { language = e.target.value; memory.set('language', language); landscape(); } }, Object.keys(WORDS).map(l => el('option', { value: l, selected: l === language }, l.toUpperCase()))));
   at('dock').replaceChildren(...views().map(viewLink));
 }

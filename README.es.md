@@ -17,7 +17,7 @@ Monta mi árbol genealógico conmigo con esta página pública. Solo tienes que 
 
 Nada más, y **no necesitas cuenta de GitHub**. Si aun así Claude te pide conectar una, dile que no: «es público, solo tienes que leerlo».
 
-Claude te saluda, te pregunta por tu familia cercana, dibuja el primer árbol y después busca a tus antepasados en los archivos de los países de donde venían.
+Lo primero que te da Claude es **tu página**, privada y siempre en el mismo enlace, y te explica cómo fijarla. Luego te pregunta, por orden, por tus hermanos, padres, abuelos y bisabuelos, y la página se va llenando con cada respuesta. Después busca a tus antepasados en los archivos de los países de donde venían.
 
 Funciona mejor en la [app de Claude para ordenador](https://claude.com/download) o en Claude Code, porque Claude puede guardar el árbol en tu ordenador y usar tu navegador. En un chat normal puede preguntar, buscar y tomar notas, pero no enseñarte la página del árbol.
 

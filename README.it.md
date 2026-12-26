@@ -17,7 +17,7 @@ Costruisci il mio albero genealogico con me usando questa pagina pubblica. Devi 
 
 Tutto qui, e **non ti serve un account GitHub**. Se Claude ti chiede comunque di collegarne uno, digli di no: «è pubblico, devi solo leggerlo».
 
-Claude ti saluta, ti chiede della tua famiglia più stretta, disegna il primo albero e poi cerca i tuoi antenati negli archivi dei paesi da cui venivano.
+Per prima cosa Claude ti dà **la tua pagina**, privata e sempre allo stesso link, e ti spiega come fissarla. Poi ti chiede, in ordine, di fratelli e sorelle, genitori, nonni e bisnonni, e la pagina si riempie a ogni risposta. Dopo cerca i tuoi antenati negli archivi dei paesi da cui venivano.
 
 Funziona meglio nell'[app di Claude per computer](https://claude.com/download) o in Claude Code, perché Claude può tenere l'albero sul tuo computer e usare il tuo browser. In una semplice chat può fare domande, cercare e prendere appunti, ma non mostrarti la pagina dell'albero.
 

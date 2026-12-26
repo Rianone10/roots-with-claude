@@ -208,5 +208,9 @@
  "sides": "Rami laterali",
  "kin.childNamed.f": "figlia di {name}",
  "kin.childNamed.m": "figlio di {name}",
- "kin.childNamed.x": "figlio o figlia di {name}"
+ "kin.childNamed.x": "figlio o figlia di {name}",
+ "welcome": "Qui crescerà il tuo albero",
+ "welcomeLead": "Tutto quello che Claude troverà con te comparirà in questa pagina, sempre a questo stesso link. Si comincia da quello che ricordi.",
+ "you": "Tu",
+ "welcomeNext": "Con le tue risposte avrai anche l’albero in un solo disegno, un ventaglio con i vuoti, una cronologia, una mappa delle origini, la costellazione della famiglia e un’immagine da stampare."
 }

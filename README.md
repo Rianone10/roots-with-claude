@@ -17,7 +17,7 @@ Build my family tree with me using this public page. You only need to read it: n
 
 That is all, and **you do not need a GitHub account**. If Claude still asks you to connect one, say no and tell it: "it is public, just read it".
 
-Claude greets you, asks you about your close family, draws the first tree and then looks for your ancestors in the archives of the countries they came from.
+First Claude gives you **your page**, private and always at the same link, and explains how to pin it. Then it asks you, in order, about your brothers and sisters, parents, grandparents and great-grandparents, and the page fills up with each answer. Afterwards it looks for your ancestors in the archives of the countries they came from.
 
 It works best in the [Claude desktop app](https://claude.com/download) or in Claude Code, because Claude can keep the tree on your computer and use your browser. In a plain chat it can ask, look things up and keep notes, but not show you the page of the tree.
 

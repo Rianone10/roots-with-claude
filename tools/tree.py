@@ -36,7 +36,7 @@ DOUBTS = ("link", "name", "surname", "date", "place", "record")
 KINDS = ("birth", "baptism", "marriage", "death", "census", "military", "travel", "press", "photo", "interview", "other")
 READINGS = ("sure", "doubtful", "index")
 PERSON_KEYS = {"name", "surname", "nickname", "sex", "birth", "death", "living", "father", "mother", "parents", "partners",
-               "work", "photo", "doubts", "life", "sources", "notes"}
+               "work", "photo", "doubts", "life", "sources", "notes", "audited"}
 SOURCE_KEYS = {"title", "kind", "date", "place", "archive", "link", "files", "text", "reading", "note"}
 DATE = re.compile(r"^([~<>]?)(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$")
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -172,6 +172,8 @@ def check(tree):
     settings = tree.settings
     if settings.get("language", "en") not in LANGUAGES:
         errors.append(f"settings.json: language must be one of {', '.join(LANGUAGES)}")
+    if settings.get("page") and not str(settings["page"]).startswith("https://"):
+        errors.append("settings.json: page is the link where the tree is published")
     if tree.people and settings.get("main") not in tree.people:
         errors.append("settings.json: main must be the id of a person")
 
@@ -202,6 +204,8 @@ def check(tree):
             errors.append(f"{where}: it needs a name or a surname")
         if card.get("sex", "X") not in SEXES:
             errors.append(f"{where}: sex is F, M or X")
+        if card.get("audited") and not good_date(card["audited"]):
+            errors.append(f"{where}: audited is the date of the check, such as 2026-05-31")
         event(f"{where} birth", card.get("birth"))
         event(f"{where} death", card.get("death"))
         for role in ("father", "mother"):
@@ -312,7 +316,7 @@ def family_data(tree, living_places=False):
     names = [plain(full_name(tree.people[p])) for p in living]
     dates = {d for p in living for k in ("birth",) for d in [(tree.people[p].get(k) or {}).get("date")] if d and len(d) == 10}
     for pid, card in data["people"].items():
-        for key in ("notes", "sources", "photo"):
+        for key in ("notes", "sources", "photo", "audited"):
             card.pop(key, None)
         if pid in living:
             place = (card.get("birth") or {}).get("place")
@@ -624,6 +628,12 @@ def start(folder, language):
                                         "| Date | Where | What | Result |\n|---|---|---|---|\n", encoding="utf-8")
 
 
+def unaudited(tree):
+    """The people whose parents were found by research and that nobody else has checked. What the family says is not counted."""
+    return [pid for pid, card in tree.people.items()
+            if tree.parents(pid) and card.get("parents") in ("proven", "probable") and not card.get("audited")]
+
+
 def report(tree):
     errors, warnings = check(tree)
     for text in warnings:
@@ -631,6 +641,9 @@ def report(tree):
     for text in errors:
         print("ERROR:", text)
     print(f"{len(tree.people)} people, {len(tree.sources)} records, {len(errors)} errors, {len(warnings)} warnings")
+    waiting = unaudited(tree)
+    if waiting:
+        print(f"{len(waiting)} links not audited yet, call tree-auditor: {', '.join(waiting)}")
     return not errors
 
 
@@ -671,10 +684,14 @@ def main(argv=None):
     if args.command in ("build", "family"):
         if not report(tree):
             return 1
-        if not tree.people:
+        if not tree.people and args.command == "family":
             raise SystemExit("There is nobody in the tree yet")
         if args.command == "build":
             print(build(tree, out, args.single))
+            if args.single:
+                where = tree.settings.get("page")
+                print(f"now publish this file again at {where}" if where else
+                      "not published yet: see guides/publish.md, and write its link as «page» in settings.json")
         else:
             target = out / "family.html"
             html = page(family_data(tree, args.living_places), lambda n: "")

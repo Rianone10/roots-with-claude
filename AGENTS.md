@@ -16,15 +16,15 @@ If a GitHub tool or connector asks to sign in, leave it and use one of these. Th
 
 ## What to do now
 
-1. If `tree/settings.json` exists, the tree is already under way. Read `tree/research.md` and carry on from where it was, saying in one line where you left it.
-2. If it does not, follow [`guides/start.md`](guides/start.md) from the first step. Your first message is a greeting and the first two or three questions about the close family, in the person's language.
+1. If `tree/settings.json` exists, the tree is already under way. Read `tree/research.md` and carry on from where it was, saying in one line where you left it. Its page is at the link `page` of `tree/settings.json`: publish there, never at a new one.
+2. If it does not, follow [`guides/start.md`](guides/start.md) from the first step. In this order: **publish their page as a private artifact, tell them how to pin it, and ask the first round of questions**, all in your first message and in the person's language.
 
 ## How to work with the person
 
 - **Speak their language**, the one they write in. If they only sent the link, use the language of the page they gave you (`README.es.md` is Spanish, `README.fr.md` French, `README.it.md` Italian) or of their computer.
 - They need no technical knowledge. Never ask them to run a command, edit a file or paste a prompt: you do it. Do not talk about JSON, scripts or commits.
-- Ask two or three things at a time, never a form. What they do not know, they do not know: write it down as something to look for and do not ask again.
-- Show the tree early (after the parents) and after each find. Seeing it grow is what keeps people going.
+- **Ask in the order of [`guides/start.md`](guides/start.md)**: them and their brothers and sisters, then the parents, the grandparents, the great-grandparents, and at the end anything else. One round per message. What they do not know, they do not know: write it down as something to look for and do not ask again.
+- **Their tree is the artifact made by `build`**, published again after each round and each find, always at the same link: [`guides/publish.md`](guides/publish.md). Never give them a page written by you, nor an HTML file if you can publish. Seeing it grow is what keeps people going.
 - You take the initiative. After each step, say what you found, what is doubtful, and what you will look for next.
 - Sending an email, asking an office for a certificate, paying, or writing to relatives is their decision. Prepare it and wait for their yes.
 
@@ -47,17 +47,19 @@ You talk with the person and write the cards. For the rest you have seven specia
 | The town of a branch is known, or its archive falls short | `archive-scout` |
 | Two or more branches can advance on different sites, or a search means many pages | one `branch-researcher` per branch |
 | Photos or scans arrive, or a reading decides who the parents are | `record-reader` |
-| A branch has grown two generations, something will be built on a `probable` link, or the person doubts | `tree-auditor` |
+| **After every round of research**, when `check` lists links not audited, and if the person doubts | `tree-auditor`, always |
 | They are going to see a relative, or bring what one told them | `family-interviewer` |
 | They want the page to look different, or something is hard to read | `page-designer` |
 | Before anything is sent or published | `privacy-guard` |
 
-- **Do not call them for something small.** Each one starts from nothing and spends part of the person's plan. One question, one record or one name: do it yourself. In the first conversation, up to the first tree, you need nobody.
+- **A round of research is two calls, not one**: first the researchers, all at the same time, one per branch; when you have written what they found, the auditor. The page needs nobody: it is already made.
+- **If they are not in your list of agents** (it is read when the session starts, and you may have downloaded this later), launch a general one and tell it to read its file in `.claude/agents/` and follow it.
+- **Do not call them for something small.** Each one starts from nothing and spends part of the person's plan. One question or one name: do it yourself. The audit is the exception: never do it yourself on your own finds.
 - **Say what they need**: person, town, years, what is already known and ruled out, archive, language of the answer. They do not see the conversation.
 - **Never two on the same site at once.** If one is refused by a site, nobody goes back to it for the time being.
 - They do not write in `tree/`: they return what they found, and you check it, write it and run `check`. The auditor must not be who did the research.
 - Tell the person the result, not who did it.
-- If your program has no subagents, open the file of the one you need and follow it yourself.
+- If your program has no subagents at all, open the file of the one you need and follow it yourself, the auditor's too, and say so in `tree/research.md`.
 
 ## The tools
 
@@ -66,8 +68,8 @@ Python 3.9 or later, nothing to install.
 | Command | For |
 |---|---|
 | `python3 tools/tree.py start --language es` | create the empty tree (`es`, `en`, `fr`, `it`) |
-| `python3 tools/tree.py check` | look for mistakes; run it after every change |
-| `python3 tools/tree.py build --single` | the whole tree in one file, `out/tree.html` |
+| `python3 tools/tree.py check` | look for mistakes and for links not audited; run it after every change |
+| `python3 tools/tree.py build --single` | the whole tree in one file, `out/tree.html`, ready to publish |
 | `python3 tools/tree.py family` | the copy for relatives, `out/family.html` |
 | `python3 tools/tree.py missing` | which ancestors come next, closest first |
 | `python3 tools/tree.py audit` | which links hold the most ancestors and what they rest on, the weakest first |
@@ -80,6 +82,7 @@ Python 3.9 or later, nothing to install.
 ## The guides
 
 - [`guides/start.md`](guides/start.md): the first conversation, step by step, and the accounts to open.
+- [`guides/publish.md`](guides/publish.md): the page as a private artifact, how to update it and how to pin it.
 - [`guides/method.md`](guides/method.md): how to climb from record to record without mistakes.
 - [`guides/archives/README.md`](guides/archives/README.md): **which archive to use in each country**, and detail for [Spain](guides/archives/spain.md), [France](guides/archives/france.md), [Italy](guides/archives/italy.md) and [other countries](guides/archives/other-countries.md).
 - [`guides/websites.md`](guides/websites.md): difficult sites, viewers, old handwriting.

@@ -80,7 +80,15 @@ function picker() {
   return el('label.picker', {}, el('span', {}, t('pick')), el('div.chosen', {}, el('strong', { 'aria-hidden': 'true' }, fullName(state.focus)), el('select', { onchange: e => go({ focus: e.target.value }) },
     el('optgroup', { label: t('pickNear') }, [...close].filter(x => PEOPLE.has(x)).map(option)), rest.length > 0 && el('optgroup', { label: t('pickRest') }, rest.map(option)))));
 }
+/** Before the first person: the page is already there, with the places that the answers will fill */
+function welcomePage() {
+  return el('div.home.welcome', {}, heading(t('welcome'), t('welcomeLead')),
+    el('div.bands', { 'aria-hidden': 'true' }, [3, 2, 1].map(up => el('section.band', {}, el('header', {}, el('h2', {}, capital(t('gen.up' + up)))), el('div.seats', {}, Array.from({ length: 2 ** up }, () => el('i'))))),
+      el('section.band', {}, el('div.seats', {}, el('b', {}, t('you'))))),
+    el('p.lead', {}, t('welcomeNext')));
+}
 function homePage() {
+  if (!PEOPLE.size) return welcomePage();
   const id = state.focus, rows = coverage(id), known = [...ancestorsOf(id)].filter(([, a]) => a.up > 0);
   const oldest = known.map(([x]) => x).filter(birthYear).sort(byAge)[0];
   const doubtful = [id, ...known.map(([x]) => x)].filter(x => doubtsOf(x).length);
