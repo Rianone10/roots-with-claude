@@ -50,7 +50,6 @@ class Check(Case):
             ({"parents": None}, "parents must say"),
             ({"doubts": {"date": ""}}, "needs its reason"),
             ({"sources": ["lost"]}, "lost"),
-            ({"birth": {"date": "1992", "disaster": "War"}}, "expected"),
         ]:
             with self.subTest(message):
                 before = (self.folder / "tree/people/clara-montero.json").read_text(encoding="utf-8")
@@ -59,12 +58,6 @@ class Check(Case):
                 self.assertTrue(code)
                 self.assertIn(message, said)
                 (self.folder / "tree/people/clara-montero.json").write_text(before, encoding="utf-8")
-
-    def test_disasters_need_months(self):
-        self.change("settings", disasters=[{"from": "1836", "to": "1837", "name": "Cholera"}])
-        self.assertIn("a disaster is", self.run_tool("check")[1])
-        self.change("settings", disasters=[{"from": "1836-09", "to": "1837-09", "name": "Cholera"}])
-        self.assertFalse(self.run_tool("check")[0])
 
     def test_nobody_is_their_own_ancestor(self):
         self.change("people/manuel-montero", father="clara-montero", parents="family")

@@ -137,20 +137,3 @@ function origins(id) {
 }
 
 /* --- How long the ancestors lived */
-/** Months in which many people died, everywhere. Those of each country go in settings.json, as `disasters` */
-const disasters = () => [{ from: '1918-09', to: '1919-03', name: t('flu') }, ...(DATA.settings.disasters ?? [])];
-/** {all, counted, out}: the direct ancestors, each one once. `out` died in a disaster: `sure` if the card says so, not if only the month fits */
-function lifespans(id) {
-  const all = [...ancestorsOf(id)].filter(([, a]) => a.up > 0).map(([x]) => x), counted = [], out = [];
-  for (const x of all) {
-    const born = person(x).birth?.date, died = person(x).death?.date;
-    if (!born || !died || /^[<>]/.test(born) || /^[<>]/.test(died)) continue;
-    const exact = born.length === 10 && died.length === 10;
-    const age = yearOf(died) - yearOf(born) - (exact && died.slice(5) < born.slice(5) ? 1 : 0);
-    if (age < 0) continue;
-    const month = /^\d{4}-\d\d/.test(died) && died.slice(0, 7), named = person(x).death.disaster;
-    const what = named || (month && disasters().find(d => month >= d.from && month <= d.to)?.name);
-    (what ? out : counted).push({ id: x, age, exact, what, sure: Boolean(named) });
-  }
-  return { all, counted, out };
-}

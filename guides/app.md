@@ -20,7 +20,6 @@ What was decided, and why:
 - It opens at the home page, with a large selector of the person. Everything else follows that person.
 - **Origins**: each parent counts for half. Each line counts for the oldest birthplace known in it. It is striped if a link is probable or the place is deduced. It is not DNA.
 - **Percentages by generation** count direct ancestors only. The probable ones go apart.
-- **Average years lived**: direct ancestors with both years, each one once, without those who died in a disaster. It says who was left out and why, and what the average cannot tell.
 - In the drawing, all the cards are the same size, brothers and sisters too. The tree of each person goes up to the oldest ancestors and down to today, with partners. The button for brothers and sisters also shows or hides everybody who comes from them. Long names go on several lines and are never cut. Couples are joined, and brothers and sisters hang from the same bar.
 - The **map** shows only births and the way from parents to children. Deaths and weddings are on the cards.
 - In the **timeline**, the years stay on top and no name covers another.

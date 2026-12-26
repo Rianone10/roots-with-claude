@@ -32,7 +32,6 @@ Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le d
 
 - **Votre arbre par générations**, des ancêtres les plus lointains jusqu'à aujourd'hui, avec conjoints, frères, sœurs et cousins. Chacun peut se mettre au centre, sur ordinateur et sur téléphone.
 - **D'où vous venez**, en pourcentages par département, d'après ce que l'arbre sait. Ce n'est pas un test ADN.
-- **Combien de temps vos ancêtres ont vécu**, en moyenne.
 - **Une carte** des naissances, une **chronologie** face à l'histoire et un éventail avec les places encore vides.
 - **Une image ou un PDF** à imprimer.
 - **Chaque fait avec son acte**, et une étiquette visible sur ceux qui sont douteux.

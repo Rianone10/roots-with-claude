@@ -175,17 +175,11 @@ def check(tree):
     if tree.people and settings.get("main") not in tree.people:
         errors.append("settings.json: main must be the id of a person")
 
-    for item in settings.get("disasters") or []:
-        if not isinstance(item, dict) or not item.get("name") or not all(
-                re.fullmatch(r"\d{4}-(0[1-9]|1[0-2])", str(item.get(k))) for k in ("from", "to")) or item["from"] > item["to"]:
-            errors.append(f"settings.json: a disaster is {{from: 1836-09, to: 1837-09, name}}, not {item}")
-
     def event(where, value):
         if value is None:
             return
-        allowed = {"date", "place", "disaster"} if where.endswith(" death") else {"date", "place"}
-        if not isinstance(value, dict) or set(value) - allowed:
-            errors.append(f"{where}: expected {{{', '.join(sorted(allowed))}}}")
+        if not isinstance(value, dict) or set(value) - {"date", "place"}:
+            errors.append(f"{where}: expected {{date, place}}")
             return
         if value.get("date") and not good_date(value["date"]):
             errors.append(f"{where}: date «{value['date']}» (write 1890, 1890-05, 1890-05-31, ~1890, <1890 or >1890)")
@@ -339,7 +333,7 @@ def family_data(tree, living_places=False):
             couple.pop("place", None)
     used = {(card.get(k) or {}).get("place") for card in data["people"].values() for k in ("birth", "death")}
     used |= {c.get("place") for c in data["couples"]}
-    settings = {k: tree.settings[k] for k in ("title", "language", "main", "events", "disasters") if k in tree.settings}
+    settings = {k: tree.settings[k] for k in ("title", "language", "main", "events") if k in tree.settings}
     data.update(mode="family", sources={}, settings=settings, places={k: v for k, v in data["places"].items() if k in used})
     leaks = family_leaks(tree, data, living, living_places)
     if leaks:

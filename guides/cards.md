@@ -18,8 +18,6 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
 
 `{"language": "es", "title": "La familia López", "main": "maria-lopez"}`. Languages: `es`, `en`, `fr`, `it`. Optional `events`: `[{"from": 1936, "to": 1939, "name": "Guerra civil"}]` replaces the history in the timeline with one that fits the family.
 
-Optional `disasters`: `[{"from": "1885-04", "to": "1885-12", "name": "Cólera de 1885"}]`. The home page gives the average years lived by the ancestors, and leaves out those who died in those months. The flu of 1918 is always there. Add the epidemics, famines and earthquakes of **the places where this family lived**, checking the months first, and only where an ancestor's death falls in them. The page says that only the date coincides.
-
 ## A person
 
 ```json
@@ -47,7 +45,6 @@ Optional `disasters`: `[{"from": "1885-04", "to": "1885-12", "name": "Cólera de
 - **Places**: always the same text for the same place, with town, province or region, and country of today.
 - `surname`: the one of birth, never the married one. `sex`: `F`, `M` or `X`.
 - `living`: `true` for the living. Without a death, anybody born less than 100 years ago, or whose age is not known, is treated as living in the family copy. Put `"living": false` for those known to be dead without a date.
-- `"disaster"` inside `death`, with its name (`"First World War"`), only if a record or the family says that this was the cause. It is left out of the average even without the month.
 - `parents` says how the link is known: `proven` (a record read says it), `family` (relatives say it about people they knew), `probable` (it fits, but nothing says it).
 - `partners` is written on one of the two cards. Brothers, sisters and children are worked out from `father` and `mother`.
 - `doubts`, each with its reason: `link` (the parents), `name`, `surname`, `date`, `place`, `record`. A `probable` link carries its tag by itself. An approximate year is not a doubt.
