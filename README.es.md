@@ -75,4 +75,6 @@ Tu árbol se queda en tu copia. Este repositorio es público y solo tiene la her
 
 ## Créditos
 
+Idea y proyecto: **[Riccardo Pongetti](https://github.com/Rianone10)**, hecho con Claude.
+
 Herramienta, textos y diseño: este proyecto, [licencia MIT](LICENSE). Contorno de los países: [Natural Earth](https://www.naturalearthdata.com), dominio público. La idea de investigar con un asistente y guardar la fuente de cada dato debe algo también a [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) y a [family-tree-kit](https://github.com/elboletaire/family-tree-kit); no se usa código suyo.

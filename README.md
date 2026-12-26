@@ -75,4 +75,6 @@ Your tree stays in your own copy. This repository is public and holds only the t
 
 ## Credits
 
+Idea and project: **[Riccardo Pongetti](https://github.com/Rianone10)**, built with Claude.
+
 Tool, texts and design: this project, [MIT licence](LICENSE). Outline of the countries: [Natural Earth](https://www.naturalearthdata.com), public domain. The idea of searching with an assistant and keeping a source for each fact also owes something to [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) and [family-tree-kit](https://github.com/elboletaire/family-tree-kit); no code of theirs is used.

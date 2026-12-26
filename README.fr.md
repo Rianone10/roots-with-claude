@@ -75,4 +75,6 @@ Votre arbre reste dans votre copie. Ce dépôt est public et ne contient que l'o
 
 ## Crédits
 
+Idée et projet : **[Riccardo Pongetti](https://github.com/Rianone10)**, réalisé avec Claude.
+
 Outil, textes et design : ce projet, [licence MIT](LICENSE). Contour des pays : [Natural Earth](https://www.naturalearthdata.com), domaine public. L'idée de chercher avec un assistant et de garder la source de chaque fait doit aussi quelque chose à [autoresearch-genealogy](https://github.com/mattprusak/autoresearch-genealogy) et à [family-tree-kit](https://github.com/elboletaire/family-tree-kit) ; aucun code n'en est repris.
