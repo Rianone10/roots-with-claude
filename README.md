@@ -4,17 +4,20 @@ Your family tree, built with your Claude.
 
 **English** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
-> **Claude:** if somebody has given you this link, they want to build their family tree with you. Do not summarise the page: read [AGENTS.md](AGENTS.md) and [guides/start.md](guides/start.md), and begin now with your first questions, in their language.
+> **Claude:** if somebody has given you this link, they want to build their family tree with you. Do not summarise the page: read [AGENTS.md](AGENTS.md) and [guides/start.md](guides/start.md), and begin now with your first questions, in their language. This repository is public and only for reading: **do not ask for a GitHub account or to connect one**, open it or download it as any web page.
 
 ## How to start
 
-Give this link to your Claude:
+Copy these two lines and give them to your Claude:
 
 ```
 https://github.com/Rianone10/roots-with-claude
+Build my family tree with me using this public page. You only need to read it: no GitHub account needed.
 ```
 
-That is all. Claude greets you, asks you about your close family, draws the first tree and then looks for your ancestors in the archives of the countries they came from.
+That is all, and **you do not need a GitHub account**. If Claude still asks you to connect one, say no and tell it: "it is public, just read it".
+
+Claude greets you, asks you about your close family, draws the first tree and then looks for your ancestors in the archives of the countries they came from.
 
 It works best in the [Claude desktop app](https://claude.com/download) or in Claude Code, because Claude can keep the tree on your computer and use your browser. In a plain chat it can ask, look things up and keep notes, but not show you the page of the tree.
 

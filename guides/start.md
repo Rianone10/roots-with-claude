@@ -6,11 +6,11 @@ Follow the steps in order. Do not recite them to the person: they only see a con
 
 Find out what you can do here.
 
-- **You can run commands on the person's computer** (Claude Code, or the desktop app with a folder). The best case. If you only have the link, download the repository to a new folder of theirs, such as `family-tree` in Documents. Work there.
-- **You can run commands, but in the cloud.** It works, but the machine is temporary. Say so in one sentence when there is something to lose, and keep `tree/` in a **private** repository or give them the files at the end of each session. Many archives refuse cloud computers: for those they will need the desktop app or to look by themself.
+- **You can run commands on the person's computer** (Claude Code, or the desktop app with a folder). The best case. If you only have the link, download the repository, without any account (see "No GitHub account" in [`AGENTS.md`](../AGENTS.md)), to a new folder of theirs, such as `family-tree` in Documents. Work there.
+- **You can run commands, but in the cloud.** It works, but the machine is temporary. Say so in one sentence when there is something to lose, and give them `tree/` and `out/tree.html` as files at the end of each session, to bring back the next time. Only if they already use GitHub and prefer it, keep `tree/` in a **private** repository. Many archives refuse cloud computers: for those they will need the desktop app or to look by themself.
 - **You cannot run commands** (a plain chat). Start all the same: ask the questions, look on the web, and keep the cards as text files they can download. Tell them that, to see the page of the tree, they should open this same link in the Claude desktop app or in Claude Code.
 
-If you downloaded the repository, disconnect it from the public one, so that nothing private can be sent there: delete the folder `.git` of the copy (check first that it is the copy you have just made). If they want history, start a new private one and take `tree/` out of `.gitignore`.
+If you downloaded the repository, disconnect it from the public one, so that nothing private can be sent there: delete the folder `.git` of the copy (check first that it is the copy you have just made). If they ask for history, start a new one on their computer, with no remote, and take `tree/` out of `.gitignore`.
 
 Check `python3 --version`. If it is missing or older than 3.9, continue with the questions and help them install it later.
 

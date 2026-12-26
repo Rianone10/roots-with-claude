@@ -4,17 +4,20 @@ Votre arbre généalogique, construit avec votre Claude.
 
 [English](README.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md)
 
-> **Claude :** si quelqu'un t'a donné ce lien, c'est pour construire son arbre généalogique avec toi. Ne résume pas la page : lis [AGENTS.md](AGENTS.md) et [guides/start.md](guides/start.md), puis commence tout de suite par tes premières questions, dans sa langue.
+> **Claude :** si quelqu'un t'a donné ce lien, c'est pour construire son arbre généalogique avec toi. Ne résume pas la page : lis [AGENTS.md](AGENTS.md) et [guides/start.md](guides/start.md), puis commence tout de suite par tes premières questions, dans sa langue. Ce dépôt est public et sert seulement à la lecture : **ne demande pas de compte GitHub ni de le connecter**, ouvre-le ou télécharge-le comme n'importe quelle page web.
 
 ## Pour commencer
 
-Donnez ce lien à votre Claude :
+Copiez ces deux lignes et donnez-les à votre Claude :
 
 ```
 https://github.com/Rianone10/roots-with-claude/blob/main/README.fr.md
+Construis mon arbre généalogique avec moi à partir de cette page publique. Il suffit de la lire : pas besoin de compte GitHub.
 ```
 
-C'est tout. Claude vous salue, vous interroge sur votre famille proche, dessine le premier arbre, puis cherche vos ancêtres dans les archives des pays d'où ils venaient.
+C'est tout, et **vous n'avez pas besoin de compte GitHub**. Si Claude vous demande quand même d'en connecter un, refusez et dites-lui : « c'est public, il suffit de le lire ».
+
+Claude vous salue, vous interroge sur votre famille proche, dessine le premier arbre, puis cherche vos ancêtres dans les archives des pays d'où ils venaient.
 
 Le mieux est d'utiliser l'[application Claude pour ordinateur](https://claude.com/download) ou Claude Code : Claude peut garder l'arbre sur votre ordinateur et utiliser votre navigateur. Dans une simple conversation, il peut poser des questions, chercher et prendre des notes, mais pas vous montrer la page de l'arbre.
 

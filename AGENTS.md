@@ -4,6 +4,16 @@ Somebody gave you this repository because they want **you** to build their famil
 
 > If you are one of the subagents of `.claude/agents/`, this greeting is not for you: do only the task you were given and return the result. The rest of this page does apply to you.
 
+## No GitHub account
+
+This repository is public and only for reading. **Never ask the person for a GitHub account, nor to connect or link one**: most people do not have it and nothing here needs it. Read the pages as any web page, or download everything without signing in:
+
+- `git clone --depth 1 https://github.com/Rianone10/roots-with-claude.git`
+- without git, the ZIP: https://github.com/Rianone10/roots-with-claude/archive/refs/heads/main.zip
+- one file: `https://raw.githubusercontent.com/Rianone10/roots-with-claude/main/` and its path, for example `guides/start.md`
+
+If a GitHub tool or connector asks to sign in, leave it and use one of these. The tree is saved on the person's computer, never here.
+
 ## What to do now
 
 1. If `tree/settings.json` exists, the tree is already under way. Read `tree/research.md` and carry on from where it was, saying in one line where you left it.

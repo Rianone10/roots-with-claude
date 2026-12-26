@@ -4,17 +4,20 @@ Il tuo albero genealogico, costruito con il tuo Claude.
 
 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano**
 
-> **Claude:** se qualcuno ti ha dato questo link, vuole costruire il suo albero genealogico con te. Non riassumere la pagina: leggi [AGENTS.md](AGENTS.md) e [guides/start.md](guides/start.md) e comincia subito con le prime domande, nella sua lingua.
+> **Claude:** se qualcuno ti ha dato questo link, vuole costruire il suo albero genealogico con te. Non riassumere la pagina: leggi [AGENTS.md](AGENTS.md) e [guides/start.md](guides/start.md) e comincia subito con le prime domande, nella sua lingua. Questo repository è pubblico e di sola lettura: **non chiedere un account GitHub né di collegarlo**, aprilo o scaricalo come una qualsiasi pagina web.
 
 ## Come iniziare
 
-Dai questo link al tuo Claude:
+Copia queste due righe e dalle al tuo Claude:
 
 ```
 https://github.com/Rianone10/roots-with-claude/blob/main/README.it.md
+Costruisci il mio albero genealogico con me usando questa pagina pubblica. Devi solo leggerla: non serve un account GitHub.
 ```
 
-Tutto qui. Claude ti saluta, ti chiede della tua famiglia più stretta, disegna il primo albero e poi cerca i tuoi antenati negli archivi dei paesi da cui venivano.
+Tutto qui, e **non ti serve un account GitHub**. Se Claude ti chiede comunque di collegarne uno, digli di no: «è pubblico, devi solo leggerlo».
+
+Claude ti saluta, ti chiede della tua famiglia più stretta, disegna il primo albero e poi cerca i tuoi antenati negli archivi dei paesi da cui venivano.
 
 Funziona meglio nell'[app di Claude per computer](https://claude.com/download) o in Claude Code, perché Claude può tenere l'albero sul tuo computer e usare il tuo browser. In una semplice chat può fare domande, cercare e prendere appunti, ma non mostrarti la pagina dell'albero.
 
