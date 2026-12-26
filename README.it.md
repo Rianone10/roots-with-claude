@@ -1,4 +1,6 @@
-# Il tuo albero genealogico con Claude
+# Radici con Claude
+
+Il tuo albero genealogico, costruito con il tuo Claude.
 
 [English](README.md) · [Español](README.es.md) · [Français](README.fr.md) · **Italiano**
 
@@ -9,7 +11,7 @@
 Dai questo link al tuo Claude:
 
 ```
-https://github.com/Rianone10/family-tree-starter/blob/main/README.it.md
+https://github.com/Rianone10/roots-with-claude/blob/main/README.it.md
 ```
 
 Tutto qui. Claude ti saluta, ti chiede della tua famiglia più stretta, disegna il primo albero e poi cerca i tuoi antenati negli archivi dei paesi da cui venivano.

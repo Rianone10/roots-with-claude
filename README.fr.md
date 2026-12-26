@@ -1,4 +1,6 @@
-# Votre arbre généalogique avec Claude
+# Racines avec Claude
+
+Votre arbre généalogique, construit avec votre Claude.
 
 [English](README.md) · [Español](README.es.md) · **Français** · [Italiano](README.it.md)
 
@@ -9,7 +11,7 @@
 Donnez ce lien à votre Claude :
 
 ```
-https://github.com/Rianone10/family-tree-starter/blob/main/README.fr.md
+https://github.com/Rianone10/roots-with-claude/blob/main/README.fr.md
 ```
 
 C'est tout. Claude vous salue, vous interroge sur votre famille proche, dessine le premier arbre, puis cherche vos ancêtres dans les archives des pays d'où ils venaient.

@@ -504,7 +504,7 @@ def from_gedcom_date(text):
 
 
 def gedcom(tree):
-    lines = ["0 HEAD", "1 SOUR family-tree-starter", "1 GEDC", "2 VERS 5.5.1", "2 FORM LINEAGE-LINKED", "1 CHAR UTF-8"]
+    lines = ["0 HEAD", "1 SOUR roots-with-claude", "1 GEDC", "2 VERS 5.5.1", "2 FORM LINEAGE-LINKED", "1 CHAR UTF-8"]
     number = {pid: f"@I{i}@" for i, pid in enumerate(tree.people, 1)}
     families = {}
     for pid in tree.people:

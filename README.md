@@ -1,4 +1,6 @@
-# A family tree with Claude
+# Roots with Claude
+
+Your family tree, built with your Claude.
 
 **English** · [Español](README.es.md) · [Français](README.fr.md) · [Italiano](README.it.md)
 
@@ -9,7 +11,7 @@
 Give this link to your Claude:
 
 ```
-https://github.com/Rianone10/family-tree-starter
+https://github.com/Rianone10/roots-with-claude
 ```
 
 That is all. Claude greets you, asks you about your close family, draws the first tree and then looks for your ancestors in the archives of the countries they came from.
