@@ -38,7 +38,7 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 - **Un mapa** de nacimientos, una **cronología** junto a la historia y un abanico con los huecos por llenar.
 - **Una imagen o un PDF** para imprimir.
 - **Cada dato con su documento**, y una etiqueta visible en los dudosos.
-- **Una copia para la familia**, sin los datos de las personas vivas.
+- **Un solo árbol para compartir con toda la familia**, con las imágenes de las actas y sin las fechas de las personas vivas. Cada uno elige su nombre y lo ve desde ahí.
 
 ## Cómo se ve
 

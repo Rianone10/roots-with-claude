@@ -69,44 +69,86 @@ class Check(Case):
 
 
 class Pages(Case):
-    def test_private(self):
+    def test_folder_with_the_images(self):
         self.run_tool("build")
-        self.assertTrue((self.folder / "out/private/files/birth-pietro-ferrando.jpg").is_file())
-        self.assertEqual(self.data("private/index.html")["mode"], "private")
+        self.assertTrue((self.folder / "out/page/img/birth-pietro-ferrando.jpg").is_file())
+        self.assertEqual(self.data("page/index.html")["mode"], "shared")
 
     def test_single_file_needs_nothing_else(self):
         self.run_tool("build", "--single")
         self.assertTrue(self.data("tree.html")["files"]["birth-pietro-ferrando.jpg"].startswith("data:image/jpeg"))
 
     def test_text_cannot_break_the_page(self):
-        self.change("people/clara-montero", notes="</script><script>alert(1)</script>")
+        self.change("people/pietro-ferrando", life=[{"text": "</script><script>alert(1)</script>"}])
         self.run_tool("build", "--single")
         self.assertNotIn("<script>alert", (self.folder / "out/tree.html").read_text(encoding="utf-8"))
-        self.assertIn("</script>", self.data("tree.html")["people"]["clara-montero"]["notes"])
+        self.assertIn("</script>", self.data("tree.html")["people"]["pietro-ferrando"]["life"][0]["text"])
+
+    def test_the_owner_can_see_everything(self):
+        self.run_tool("build", "--single", "--private")
+        self.assertEqual(self.data("private.html")["people"]["clara-montero"]["birth"]["date"], "1992-04-11")
 
 
-class Family(Case):
-    def test_the_living_have_only_a_name(self):
+class Living(Case):
+    """The page is for the whole family: every record is there, and nothing of the living except name, family and birthplace."""
+
+    def shared(self):
+        said = self.run_tool("build", "--single")[1]
+        return self.data("tree.html"), (self.folder / "out/tree.html").read_text(encoding="utf-8"), said
+
+    def test_the_living_have_only_name_and_place(self):
         self.change("people/clara-montero", work="Pilot", notes="Secret", life=[{"text": "Lives by the sea"}])
         self.change("people/julian-montero", life=[{"text": "Taught Clara Montero Lefèvre to swim"}, {"text": "Played the clarinet"}])
-        self.run_tool("family")
-        data, html = self.data("family.html"), (self.folder / "out/family.html").read_text(encoding="utf-8")
+        data, html, _ = self.shared()
         clara = data["people"]["clara-montero"]
-        self.assertLessEqual(set(clara), {"name", "surname", "sex", "father", "mother", "parents", "living"})
+        self.assertLessEqual(set(clara), {"name", "surname", "sex", "father", "mother", "parents", "living", "birth"})
+        self.assertEqual(clara["birth"], {"place": "Valencia, Valencia, Spain"})
         for secret in ("1992-04-11", "1989-06-17", "Pilot", "Secret", "Lives by the sea", "to swim"):
             self.assertFalse(secret in html, secret)
-        self.assertEqual(data["people"]["julian-montero"]["life"], [{"text": "Played the clarinet"}])
-        self.assertEqual(data["sources"], {})
+        self.assertEqual([x["text"] for x in data["people"]["julian-montero"]["life"]], ["Played the clarinet"])
 
-    def test_places_only_if_asked(self):
-        self.run_tool("family", "--living-places")
-        self.assertEqual(self.data("family.html")["people"]["clara-montero"]["birth"], {"place": "Valencia, Valencia, Spain"})
+    def test_places_can_be_hidden(self):
+        self.change("settings", livingPlaces=False)
+        self.assertNotIn("birth", self.shared()[0]["people"]["clara-montero"])
+
+    def test_records_of_the_dead_go_in_with_their_images(self):
+        data = self.shared()[0]
+        self.assertEqual(data["people"]["pietro-ferrando"]["sources"], ["birth-pietro-ferrando"])
+        self.assertIn("Giovanni Ferrando", data["sources"]["birth-pietro-ferrando"]["text"])
+        self.assertIn("birth-pietro-ferrando.jpg", data["files"])
+
+    def test_a_record_linked_to_somebody_alive_stays_out_whole(self):
+        self.change("people/clara-montero", sources=["birth-pietro-ferrando"])
+        data, html, said = self.shared()
+        self.assertIn("sources/birth-pietro-ferrando (linked to clara-montero, alive)", said)
+        self.assertNotIn("birth-pietro-ferrando", html)
+        self.assertEqual(data["people"]["pietro-ferrando"]["sources"], [])
+
+    def test_a_record_that_names_somebody_alive_stays_out(self):
+        self.change("sources/birth-pietro-ferrando", text="Copy asked for by Clara Montero Lefèvre")
+        self.assertNotIn("birth-pietro-ferrando", self.shared()[0]["sources"])
+
+    def test_an_ancestor_with_the_name_of_somebody_alive_keeps_the_record(self):
+        self.change("people/hugo-montero", name="Giovanni", surname="Ferrando")
+        self.assertIn("birth-pietro-ferrando", self.shared()[0]["sources"])
+
+    def test_conversations_only_if_asked(self):
+        self.assertNotIn("interview-pilar", self.shared()[0]["sources"])
+        self.change("sources/interview-pilar", private=False)
+        self.assertIn("interview-pilar", self.shared()[0]["sources"])
+
+    def test_the_last_check_stops_a_mistake(self):
+        tree = tool.Tree(self.folder / "tree")
+        data = tool.private_data(tree)
+        living = {p for p in tree.people if tree.is_living(p)}
+        leaks = tool.shared_leaks(tree, data, living, {"interview-pilar": ""}, set())
+        self.assertIn("clara-montero: birth date", leaks)
+        self.assertIn("record interview-pilar", leaks)
 
     def test_when_in_doubt_somebody_is_alive(self):
         card = {"name": "Ana", "surname": "Gil", "birth": {"date": str(datetime.date.today().year - 90)}}
         (self.folder / "tree/people/ana-gil.json").write_text(json.dumps(card), encoding="utf-8")
-        self.run_tool("family")
-        self.assertTrue(self.data("family.html")["people"]["ana-gil"]["living"])
+        self.assertTrue(self.shared()[0]["people"]["ana-gil"]["living"])
 
 
 class Work(Case):

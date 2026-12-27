@@ -38,7 +38,7 @@ Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le d
 - **Une carte** des naissances, une **chronologie** face à l'histoire et un éventail avec les places encore vides.
 - **Une image ou un PDF** à imprimer.
 - **Chaque fait avec son acte**, et une étiquette visible sur ceux qui sont douteux.
-- **Une copie pour la famille**, sans les données des personnes vivantes.
+- **Un seul arbre à partager avec toute la famille**, avec les images des actes et sans les dates des personnes vivantes. Chacun choisit son nom et le voit à partir de là.
 
 ## À quoi cela ressemble
 

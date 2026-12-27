@@ -13,6 +13,6 @@ Read `guides/app.md` first: what is there was decided for a reason. The page is 
 5. If you touched the drawing, save an image and a PDF and look at them.
 6. `python3 -m unittest discover tests`.
 
-What does not change without the person asking: brothers and sisters as large as the rest; doubts visible; percentages that say what they count; the living hidden in the copy for relatives.
+What does not change without the person asking: brothers and sisters as large as the rest; doubts visible; percentages that say what they count; the living with no more than name, family and birthplace.
 
 Only change `app/` and its tests, never `tree/`. Return what changed, in one or two sentences without technical words, the images to show, and what you tried.

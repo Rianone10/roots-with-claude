@@ -67,7 +67,7 @@ How to ask:
 
 **After each round**, before asking the next: write the cards ([`cards.md`](cards.md)), `check`, `build --single` and publish again at the same link. In the message, one line about what is new on the page, and the next round. From round 1 the tree has people in it: what matters is that they see it grow. For languages other than the four of the page, use English and offer to translate `app/words/`.
 
-What the family says about people they knew is `"parents": "family"`. Approximate years take `~`. Names of living people stay in the private page. In the copy for relatives they appear without dates.
+What the family says about people they knew is `"parents": "family"`. Approximate years take `~`. Write down the dates of the living too: they stay in the cards and help the search, but the page shows only their name, family and birthplace. Say it once, when they first see it, so that they do not think it was lost.
 
 As soon as a town of a branch is known, you may already call `archive-scout` in the background while the person answers.
 
@@ -115,4 +115,10 @@ Also note the searches that found nothing in `tree/research.md`, so that the nex
 
 ## 6. When there is something to share
 
-`family` makes a copy where the living have only their names, without dates, records or notes. Show it to the person first and let them send it. Their own page is only for them.
+There is one tree for everybody: the page they already have, with the records and their images, which is what shows that nothing is invented. Before the first time it is shared:
+
+1. Call `privacy-guard` on the finished page.
+2. Show the person what their relatives will see: the living without dates, and which records stay out and why (`build` lists them).
+3. They open it themselves, with the Share button of the artifact. Tell them that, depending on their plan, that means anybody with the link.
+
+Each relative can choose their own name at the top and see the tree from there.

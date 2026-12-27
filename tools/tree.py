@@ -3,10 +3,10 @@
 
   python3 tools/tree.py start [--language es]    create the empty folder tree/
   python3 tools/tree.py check                    look for mistakes in the cards
-  python3 tools/tree.py build                    out/private/index.html, the whole tree
-  python3 tools/tree.py build --single           the same in one file, with the images inside
-  python3 tools/tree.py family                   out/family.html, the copy for relatives
-  python3 tools/tree.py serve                    see out/private in the browser
+  python3 tools/tree.py build --single           out/tree.html, the page of the family, with the images inside
+  python3 tools/tree.py build                    the same in out/page/, with the images in img/, if they are many
+  python3 tools/tree.py build --private          with the dates of the living and the notes too, only for its owner
+  python3 tools/tree.py serve                    see out/page in the browser
   python3 tools/tree.py find TEXT                people and records that mention a text
   python3 tools/tree.py missing                  which ancestors come next, and what to look for
   python3 tools/tree.py audit                    which links hold the most ancestors, the weakest first
@@ -37,7 +37,7 @@ KINDS = ("birth", "baptism", "marriage", "death", "census", "military", "travel"
 READINGS = ("sure", "doubtful", "index")
 PERSON_KEYS = {"name", "surname", "nickname", "sex", "birth", "death", "living", "father", "mother", "parents", "partners",
                "work", "photo", "doubts", "life", "sources", "notes", "audited"}
-SOURCE_KEYS = {"title", "kind", "date", "place", "archive", "link", "files", "text", "reading", "note"}
+SOURCE_KEYS = {"private", "title", "kind", "date", "place", "archive", "link", "files", "text", "reading", "note"}
 DATE = re.compile(r"^([~<>]?)(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$")
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 LIVING_YEARS = 100
@@ -313,57 +313,111 @@ def private_data(tree):
             "sources": tree.sources}
 
 
-def family_data(tree, living_places=False):
-    """The copy for relatives: of the living, the name and who their family is; no records and no research notes."""
+def shared_data(tree):
+    """(data, left out): the tree for the whole family, with every record and its images. Of the living, only the name, who
+    their family is and where they were born. A record linked to somebody alive stays out whole."""
     data = private_data(tree)
     living = {pid for pid, card in data["people"].items() if card["living"]}
-    names = [plain(full_name(tree.people[p])) for p in living]
-    dates = {d for p in living for k in ("birth",) for d in [(tree.people[p].get(k) or {}).get("date")] if d and len(d) == 10}
+    dates = living_dates(tree, living)
+    left_out = private_records(tree, living)
+    hidden_files = {name for sid in left_out for name in tree.sources[sid].get("files") or []}
+    hidden_files |= {tree.people[pid]["photo"] for pid in living if tree.people[pid].get("photo")}
+
+    def tells(text):
+        return bool(names_in(tree, living, text)) or any(d in text for d in dates)
+
     for pid, card in data["people"].items():
-        for key in ("notes", "sources", "photo", "audited"):
+        for key in ("notes", "audited"):
             card.pop(key, None)
         if pid in living:
             place = (card.get("birth") or {}).get("place")
             kept = {k: card[k] for k in ("name", "surname", "sex", "father", "mother", "parents") if card.get(k)}
-            if living_places and place:
+            if place and tree.settings.get("livingPlaces", True):
                 kept["birth"] = {"place": place}
             card.clear()
             card.update(kept, living=True)
             continue
-        # What is told of the dead may name the living: that item stays out
-        card["life"] = [{"text": x["text"]} for x in card.get("life") or []
-                        if not any(n in plain(x["text"]) for n in names) and not any(d in x["text"] for d in dates)]
-        if card.get("doubts"):
-            card["doubts"] = {k: "" for k in card["doubts"]}
+        # What is told of the dead may name the living: that stays out
+        card["life"] = [{**x, "sources": [s for s in x.get("sources") or [] if s not in left_out]}
+                        for x in card.get("life") or [] if not tells(x["text"])]
+        card["sources"] = [s for s in card.get("sources") or [] if s not in left_out]
+        card["doubts"] = {k: "" if tells(v) else v for k, v in (card.get("doubts") or {}).items()}
+        if card.get("photo") in hidden_files:
+            card.pop("photo")
+        for key in ("work", "nickname"):
+            if tells(card.get(key) or ""):
+                card.pop(key)
     for couple in data["couples"]:
         if living & set(couple["pair"]):
             couple.pop("date", None)
             couple.pop("place", None)
+    data["sources"] = {sid: {**card, "files": [f for f in card.get("files") or [] if f not in hidden_files]}
+                       for sid, card in tree.sources.items() if sid not in left_out}
     used = {(card.get(k) or {}).get("place") for card in data["people"].values() for k in ("birth", "death")}
     used |= {c.get("place") for c in data["couples"]}
     settings = {k: tree.settings[k] for k in ("title", "language", "main", "events", "spellings") if k in tree.settings}
-    data.update(mode="family", sources={}, settings=settings, places={k: v for k, v in data["places"].items() if k in used})
-    leaks = family_leaks(tree, data, living, living_places)
+    data.update(mode="shared", settings=settings, places={k: v for k, v in data["places"].items() if k in used})
+    leaks = shared_leaks(tree, data, living, left_out, hidden_files)
     if leaks:
-        raise SystemExit("The copy was not written, because it would tell this of living people:\n  " + "\n  ".join(leaks))
-    return data
+        raise SystemExit("The page was not written, because it would tell this of living people:\n  " + "\n  ".join(leaks))
+    return data, left_out
 
 
-def family_leaks(tree, data, living, living_places):
-    """A second look at the finished copy, without trusting how it was made."""
+def living_dates(tree, living):
+    """The full dates of the living: births, and weddings of theirs."""
+    found = [(tree.people[pid].get("birth") or {}).get("date") for pid in living]
+    found += [facts.get("date") for pair, facts in tree.couples.items() if pair & living]
+    return {d for d in found if d and len(d) == 10}
+
+
+def names_in(tree, living, text):
+    """The living whose full name is in a text, unless somebody dead has the same one: ancestors and descendants share names."""
+    dead = {plain(full_name(card)) for pid, card in tree.people.items() if pid not in living}
+    said = f" {' '.join(re.findall(r'[^\W_]+', plain(text)))} "
+    return [pid for pid in living if tree.people[pid].get("name") and tree.people[pid].get("surname")
+            and plain(full_name(tree.people[pid])) not in dead
+            and f" {' '.join(re.findall(r'[^\W_]+', plain(full_name(tree.people[pid]))))} " in said]
+
+
+def private_records(tree, living):
+    """{record: why it is not in the shared page}"""
+    out = {}
+    for sid, card in tree.sources.items():
+        if card.get("private"):
+            out[sid] = "marked as private"
+        elif card.get("kind") == "interview" and card.get("private") is not False:
+            out[sid] = "a conversation; with \"private\": false it goes in"
+        elif names_in(tree, living, " ".join(str(card.get(k) or "") for k in ("title", "text", "note", "archive"))):
+            out[sid] = "it names somebody alive"
+    for pid in living:
+        card = tree.people[pid]
+        for sid in [*(card.get("sources") or []), *(s for x in card.get("life") or [] for s in x.get("sources") or [])]:
+            if sid in tree.sources:
+                out[sid] = f"linked to {pid}, alive"
+    return out
+
+
+def shared_leaks(tree, data, living, left_out, hidden_files):
+    """A second look at the finished data, without trusting how it was made."""
     out = []
-    allowed = {"name", "surname", "sex", "father", "mother", "parents", "living"} | ({"birth"} if living_places else set())
+    allowed = {"name", "surname", "sex", "father", "mother", "parents", "living", "birth"}
     for pid in living:
         out += [f"{pid}: {key}" for key in sorted(set(data["people"][pid]) - allowed)]
         if set(data["people"][pid].get("birth") or {}) - {"place"}:
             out.append(f"{pid}: birth date")
-    told = json.dumps([[c.get("life"), c.get("work"), c.get("doubts"), c.get("nickname")] for c in data["people"].values()],
-                      ensure_ascii=False)
-    for pid in living:
-        if plain(full_name(tree.people[pid])) in plain(told) and tree.people[pid].get("surname"):
-            out.append(f"{pid}: named in the life of someone else")
-    if data["sources"] or any(c.get("notes") for c in data["people"].values()):
-        out.append("records or research notes")
+    out += [f"wedding of {' and '.join(c['pair'])}" for c in data["couples"] if living & set(c["pair"]) and set(c) - {"pair"}]
+    told = json.dumps([[{k: v for k, v in c.items() if k not in ("name", "surname", "father", "mother")} for c in data["people"].values()],
+                       list(data["sources"].values())], ensure_ascii=False)
+    out += [f"{pid}: named in a text" for pid in names_in(tree, living, told)]
+    texts = json.dumps([[c.get("life"), c.get("doubts")] for c in data["people"].values()]
+                       + [[c.get("title"), c.get("text"), c.get("note")] for c in data["sources"].values()], ensure_ascii=False)
+    out += [f"the date {d}, of somebody alive" for d in sorted(living_dates(tree, living)) if d in texts]
+    cited = {s for c in data["people"].values() for s in [*(c.get("sources") or []), *(s for x in c.get("life") or [] for s in x.get("sources") or [])]}
+    out += [f"record {sid}" for sid in sorted((cited | set(data["sources"])) & set(left_out))]
+    shown = {f for c in data["sources"].values() for f in c.get("files") or []} | {c.get("photo") for c in data["people"].values()}
+    out += [f"image {name}" for name in sorted(shown & hidden_files)]
+    if any(c.get("notes") for c in data["people"].values()):
+        out.append("research notes")
     return out
 
 
@@ -392,6 +446,7 @@ def page(data, file_url):
     return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], html)
 
 
+SINGLE_MOST = 15_000_000  # an artifact in one file can have 16 MiB
 SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "stars.js", "main.js")
 
 
@@ -400,23 +455,25 @@ def data_uri(path):
     return f"data:{kind};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
-def build(tree, out, single=False):
+def build(tree, out, single=False, private=False):
+    """(file, records left out). One page for everybody; `private` also has the living and the notes, for its owner only."""
+    data, left_out = (private_data(tree), {}) if private else shared_data(tree)
     files = tree.folder / "files"
     if single:
-        target = out / "tree.html"
+        target = out / ("private.html" if private else "tree.html")
         out.mkdir(parents=True, exist_ok=True)
-        target.write_text(page(private_data(tree), lambda n: data_uri(files / n)), encoding="utf-8")
-        return target
-    folder = out / "private"
-    shutil.rmtree(folder / "files", ignore_errors=True)
+        target.write_text(page(data, lambda n: data_uri(files / n)), encoding="utf-8")
+        return target, left_out
+    folder = out / ("private" if private else "page")
+    shutil.rmtree(folder / "img", ignore_errors=True)
     folder.mkdir(parents=True, exist_ok=True)
     used = []
-    html = page(private_data(tree), lambda n: used.append(n) or f"files/{n}")
+    html = page(data, lambda n: used.append(n) or f"img/{n}")
     for name in used:
-        (folder / "files" / name).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(files / name, folder / "files" / name)
+        (folder / "img" / name).parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(files / name, folder / "img" / name)
     (folder / "index.html").write_text(html, encoding="utf-8")
-    return folder / "index.html"
+    return folder / "index.html", left_out
 
 
 # ---------------------------------------------------------------- what to look for
@@ -660,9 +717,9 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("start").add_argument("--language", choices=LANGUAGES, default="en")
     commands.add_parser("check")
-    commands.add_parser("build").add_argument("--single", action="store_true")
-    commands.add_parser("family").add_argument("--living-places", action="store_true",
-                                               help="also show where the living were born")
+    making = commands.add_parser("build")
+    making.add_argument("--single", action="store_true", help="one file, with the images inside")
+    making.add_argument("--private", action="store_true", help="with the living and the notes: never to be shared")
     commands.add_parser("serve").add_argument("--port", type=int, default=8800)
     commands.add_parser("find").add_argument("text")
     commands.add_parser("missing")
@@ -677,9 +734,9 @@ def main(argv=None):
         print(f"created {folder}")
         return 0
     if args.command == "serve":
-        if not (out / "private" / "index.html").is_file():
+        if not (out / "page" / "index.html").is_file():
             raise SystemExit("There is no page yet: run build first")
-        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out / "private"))
+        handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(out / "page"))
         print(f"http://127.0.0.1:{args.port}/   (Ctrl+C to stop)", flush=True)
         http.server.ThreadingHTTPServer(("127.0.0.1", args.port), handler).serve_forever()
     if not (folder / "settings.json").is_file():
@@ -687,23 +744,21 @@ def main(argv=None):
     tree = Tree(folder)
     if args.command == "check":
         return 0 if report(tree) else 1
-    if args.command in ("build", "family"):
+    if args.command == "build":
         if not report(tree):
             return 1
-        if not tree.people and args.command == "family":
-            raise SystemExit("There is nobody in the tree yet")
-        if args.command == "build":
-            print(build(tree, out, args.single))
-            if args.single:
-                where = tree.settings.get("page")
-                print(f"now publish this file again at {where}" if where else
-                      "not published yet: see guides/publish.md, and write its link as «page» in settings.json")
+        target, left_out = build(tree, out, args.single, args.private)
+        for sid, why in sorted(left_out.items()):
+            print(f"not on the page: sources/{sid} ({why})")
+        print(target)
+        if args.private:
+            print("it has the dates of the living: only for its owner, not to be published")
+        elif args.single and target.stat().st_size > SINGLE_MOST:
+            print("too large for one file: run build without --single and publish the folder, see guides/publish.md")
         else:
-            target = out / "family.html"
-            html = page(family_data(tree, args.living_places), lambda n: "")
-            out.mkdir(parents=True, exist_ok=True)
-            target.write_text(html, encoding="utf-8")
-            print(target)
+            where = tree.settings.get("page")
+            print(f"now publish it again at {where}" if where else
+                  "not published yet: see guides/publish.md, and write its link as «page» in settings.json")
     elif args.command == "find":
         print("\n".join(find(tree, args.text)) or "nothing found")
     elif args.command == "missing":

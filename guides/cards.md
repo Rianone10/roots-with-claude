@@ -36,7 +36,7 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
   "doubts": {"place": "Her marriage says Cuneo; her identity card, Saluzzo."},
   "life": [{"text": "Crossed the Alps in 1948.", "sources": ["interview-pilar"]}],
   "sources": ["marriage-lefevre-ferrando"],
-  "notes": "Private notes for the research."
+  "notes": "Notes for the research, which are not on the page."
 }
 ```
 
@@ -44,7 +44,7 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
 - **Dates**: `1890`, `1890-05`, `1890-05-31`. Before them, `~` around, `<` before, `>` after.
 - **Places**: always the same text for the same place, with town, province or region, and country of today.
 - `surname`: the one of birth, never the married one. `sex`: `F`, `M` or `X`.
-- `living`: `true` for the living. Without a death, anybody born less than 100 years ago, or whose age is not known, is treated as living in the family copy. Put `"living": false` for those known to be dead without a date.
+- `living`: `true` for the living. Without a death, anybody born less than 100 years ago, or whose age is not known, is treated as living, and the page shows only their name, family and birthplace. Put `"living": false` for those known to be dead without a date.
 - `parents` says how the link is known: `proven` (a record read says it), `family` (relatives say it about people they knew), `probable` (it fits, but nothing says it).
 - `audited`: the date when `tree-auditor` checked the link with the parents. Only after its report, never by whoever found the record. If the parents or their records change, delete it. `check` lists the links that lack it.
 - `partners` is written on one of the two cards. Brothers, sisters and children are worked out from `father` and `mother`.
@@ -71,6 +71,7 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
 
 - `kind`: `birth`, `baptism`, `marriage`, `death`, `census`, `military`, `travel`, `press`, `photo`, `interview`, `other`. What a relative tells is a record too: `interview`, with who and when.
 - `reading`: `sure`; `doubtful`, if a word is hard to read; `index`, if only an index was seen and not the record.
+- **Link a record to everybody it names**, the living too: that is what decides whether it goes on the page. With somebody alive, it stays out whole. `"private": true` keeps out any other. Conversations stay out unless they have `"private": false`.
 - `archive` must let anybody find it again. Check the site's terms before keeping an image.
 
 ## A place

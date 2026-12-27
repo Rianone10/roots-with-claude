@@ -14,6 +14,8 @@ Checked in December 2026 on the institutions' own pages, unless an entry says ot
 
 **FamilySearch** (https://www.familysearch.org, free account) has indexes and images of many Italian towns, sometimes of years missing from Antenati. Try its full-text search too.
 
+**What each province has online**: the *Mappatura generale* published by the Archivio di Stato di Modena lists civil, parish and military sources by region and province, with the state archives, dioceses and towns: https://asmo.cultura.gov.it/fileadmin/user_upload/Mappatura_strumenti_online_genealogia_2025.pdf. Its addresses were checked in March 2025. Use it when Antenati falls short.
+
 ## Reading the records
 
 - `fu` before a father's name means he was dead; `di` or `del vivente`, alive. It gives you a date range for his death.

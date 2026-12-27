@@ -34,6 +34,27 @@ Artifacts need a paid plan in Claude Code, the person signed in with their Claud
 
 In a plain chat, turn on file creation in Settings, Capabilities: then you can run the tool there and publish. If it still cannot download this repository, ask them to open the link in the Claude desktop app or in Claude Code, and meanwhile do the interview. Do not make up a page to fill the gap.
 
-## Privacy
+## When there are many images
 
-The page is born private and has data of living people. Do not share it and do not tell them to. For relatives there is the copy of `family`, which is published **apart**, as another artifact, after `privacy-guard` and only if they ask. They open it to others themselves, with the Share button.
+`build --single` puts the images inside the file, and says so when it is too large. Then:
+
+1. `python3 tools/tree.py build` writes the folder `out/page/`: `index.html` and the images, loose, in `img/`. The page asks for each one only when its record is opened, so a phone does not download them all.
+2. Publish the folder with the tool that publishes from files, keeping the paths (`img/...`), at the same link. The limit is 256 files and 64 MiB per call: when updating, send first the new images and at the end `index.html`, so that the page never points to one that is not there yet. The ones already there are kept. A new artifact needs `index.html` in the first call.
+3. If your tool only publishes one file, make the largest images smaller, still readable, and go on with `--single`.
+
+If a record leaves the page, take its images away from the artifact too: the ones already there are kept until somebody removes them.
+
+## One page for everybody
+
+There is no private copy and family copy: it is the same page, at the same link, from the first day. `build` makes it fit to be shared:
+
+- **Records**: all of them, with what they say, the archive and the images. They are the proof.
+- **The living**: name, family and birthplace. No dates, weddings, trade, stories, photograph or records. With `"livingPlaces": false` in `settings.json`, no place either.
+- **Out, whole**: any record linked to somebody alive, or that names them, and conversations. `build` says which and why.
+- **Never**: research notes and pending tasks.
+
+At the end it looks at the result again, and it does not write the page if something of a living person is left.
+
+What it cannot see is inside the images: a certificate of somebody dead may name a son who is alive. Link that record to him, or put `"private": true` on it.
+
+The page is born private. The person opens it to others, with the Share button, when they want: see the last step of [`start.md`](start.md). If they want to see the dates of the living and the notes, `build --single --private` makes `out/private.html`, a file only for them that is not published.

@@ -38,7 +38,7 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 - **A map** of births, a **timeline** next to history, and a fan with the gaps still to fill.
 - **An image or a PDF** ready to print.
 - **Every fact with its record**, and a visible tag on the doubtful ones.
-- **A copy for relatives**, without the data of the living.
+- **One tree to share with the whole family**, with the images of the records and without the dates of the living. Each one chooses their name and sees it from there.
 
 ## What it looks like
 
