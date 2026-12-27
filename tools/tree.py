@@ -174,6 +174,10 @@ def check(tree):
         errors.append(f"settings.json: language must be one of {', '.join(LANGUAGES)}")
     if settings.get("page") and not str(settings["page"]).startswith("https://"):
         errors.append("settings.json: page is the link where the tree is published")
+    groups = settings.get("spellings") or []
+    if not isinstance(groups, list) or not all(isinstance(g, list) and len(g) > 1 and all(isinstance(s, str) and s for s in g) for g in groups):
+        errors.append("settings.json: spellings is a list of groups, each with the ways of writing one surname")
+        settings.pop("spellings")
     if tree.people and settings.get("main") not in tree.people:
         errors.append("settings.json: main must be the id of a person")
 
@@ -337,7 +341,7 @@ def family_data(tree, living_places=False):
             couple.pop("place", None)
     used = {(card.get(k) or {}).get("place") for card in data["people"].values() for k in ("birth", "death")}
     used |= {c.get("place") for c in data["couples"]}
-    settings = {k: tree.settings[k] for k in ("title", "language", "main", "events") if k in tree.settings}
+    settings = {k: tree.settings[k] for k in ("title", "language", "main", "events", "spellings") if k in tree.settings}
     data.update(mode="family", sources={}, settings=settings, places={k: v for k, v in data["places"].items() if k in used})
     leaks = family_leaks(tree, data, living, living_places)
     if leaks:
@@ -465,9 +469,11 @@ def audit(tree):
 def find(tree, text):
     """The cards that have all the words, without minding accents or capitals."""
     words = plain(text).split()
+    groups = [[plain(s) for s in group] for group in tree.settings.get("spellings") or []]
 
     def fits(card, name):
         inside = plain(json.dumps(card, ensure_ascii=False)) + " " + name
+        inside += " ".join(["", *(s for group in groups if plain(card.get("surname") or "") in group for s in group)])
         return all(word in inside for word in words)
 
     for pid, card in tree.people.items():

@@ -371,7 +371,7 @@ function personCard(id) {
     el('header', {}, photo ? el('img.face', { src: photo, alt: '' }) : el('span.face', { style: { '--c': colorOf(id, state.focus) } }, (p.name || p.surname || '?').charAt(0)),
       el('div', {}, relation && el('small', {}, capital(relation)), el('h2', {}, fullName(id)), el('p', {}, lifeText(id)))),
     doubts.length > 0 && el('ul.doubts', {}, doubts.map(d => el('li', {}, doubtTag(d), ' ', d.reason || (d.kind === 'link' ? t('doubtLink') : '')))),
-    el('dl', {}, fact(t('nickname'), p.nickname), fact(t('born'), when(p.birth)), fact(t('died'), when(p.death)), fact(t('work'), p.work)),
+    el('dl', {}, fact(t('alsoWritten'), spellingsOf(id).join(' / ')), fact(t('nickname'), p.nickname), fact(t('born'), when(p.birth)), fact(t('died'), when(p.death)), fact(t('work'), p.work)),
     DATA.mode === 'family' && p.living && el('p.note', {}, t('living')),
     p.life?.length > 0 && el('section', {}, el('h3', {}, t('life')), el('ul.story', {}, p.life.map(x => el('li', {}, x.text, ' ', recordLinks(x.sources))))),
     group(t('parents'), parentsOf(id)), parentsOf(id).length > 0 && p.parents && el('p.note', {}, t('parents.' + p.parents)),

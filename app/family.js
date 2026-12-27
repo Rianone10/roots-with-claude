@@ -2,6 +2,8 @@
 
 const person = id => PEOPLE.get(id);
 const fullName = id => { const p = person(id); return [p.name, p.surname].filter(Boolean).join(' ') || '?'; };
+/** The other ways in which the family wrote the surname, from `spellings` in settings.json */
+const spellingsOf = id => { const own = simple(person(id).surname || ''); return own ? (DATA.settings.spellings ?? []).filter(group => group.some(s => simple(s) === own)).flat().filter(s => simple(s) !== own) : []; };
 const firstName = id => person(id).name || person(id).surname || '?';
 const parentsOf = id => [person(id).father, person(id).mother].filter(x => PEOPLE.has(x));
 const childrenById = new Map([...PEOPLE.keys()].map(id => [id, []]));

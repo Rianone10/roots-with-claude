@@ -16,7 +16,7 @@ An ID has only `a-z`, `0-9` and hyphens: `maria-lopez`, or `maria-lopez-1870` if
 
 ## settings.json
 
-`{"language": "es", "title": "La familia López", "main": "maria-lopez"}`. Languages: `es`, `en`, `fr`, `it`. `page`: the link where the tree is published ([`publish.md`](publish.md)). Optional `events`: `[{"from": 1936, "to": 1939, "name": "Guerra civil"}]` replaces the history in the timeline with one that fits the family.
+`{"language": "es", "title": "La familia López", "main": "maria-lopez"}`. Languages: `es`, `en`, `fr`, `it`. `page`: the link where the tree is published ([`publish.md`](publish.md)). Optional `events`: `[{"from": 1936, "to": 1939, "name": "Guerra civil"}]` replaces the history in the timeline with one that fits the family. Optional `spellings`: `[["Ferrando", "Ferrandi"]]`, when the records write one surname in several ways. Each card keeps the most usual form, the others appear on it as "Also written", and the search finds the person by any of them.
 
 ## A person
 

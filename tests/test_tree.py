@@ -130,6 +130,13 @@ class Work(Case):
     def test_find_does_not_mind_accents(self):
         self.assertIn("etienne-lefevre", self.run_tool("find", "etienne lefevre")[1])
 
+    def test_a_surname_written_in_two_ways(self):
+        self.assertNotIn("carlo-ferrando", self.run_tool("find", "Ferrandi")[1])
+        self.change("settings", spellings=[["Ferrando", "Ferrandi"]])
+        self.assertIn("carlo-ferrando", self.run_tool("find", "Ferrandi")[1])
+        self.change("settings", spellings=["Ferrando"])
+        self.assertIn("spellings is a list", self.run_tool("check")[1])
+
     def test_gedcom_goes_and_comes_back(self):
         self.run_tool("gedcom-out")
         text = (self.folder / "out/tree.ged").read_text(encoding="utf-8")

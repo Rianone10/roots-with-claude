@@ -214,5 +214,6 @@
  "fanFar": "Cada anillo es una generación; los huecos son los antepasados que faltan. Desde el séptimo solo salen los conocidos, para ver hasta dónde llega cada rama.",
  "peopleInTree": "persona en el árbol|personas en el árbol",
  "directOf": "antepasado directo de {name}|antepasados directos de {name}",
- "overGenerations": "en {n} generación|en {n} generaciones"
+ "overGenerations": "en {n} generación|en {n} generaciones",
+ "alsoWritten": "También escrito"
 }

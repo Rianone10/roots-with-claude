@@ -214,5 +214,6 @@
  "fanFar": "Each ring is a generation; the empty pieces are the ancestors still to find. From the seventh on, only the known ones are shown, to see how far each branch goes.",
  "peopleInTree": "person in the tree|people in the tree",
  "directOf": "direct ancestor of {name}|direct ancestors of {name}",
- "overGenerations": "over {n} generation|over {n} generations"
+ "overGenerations": "over {n} generation|over {n} generations",
+ "alsoWritten": "Also written"
 }

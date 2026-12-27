@@ -15,7 +15,7 @@ When a step is blocked:
 - **Use the siblings.** Their records name the same parents, and one may be online or legible where the ancestor's is not.
 - **Go forward to go back**: a child's birth record shows where the couple lived, which tells you where to look for the marriage.
 - **Look for the yearly index**, often in the last pages of the register, sometimes the first, sometimes in a ten-year table. Without an index, read the names in the margin.
-- **Try every spelling**: joined or split particles, doubled letters, dialect forms, Latin or translated given names, second given names, handwriting confusions.
+- **Try every spelling**: joined or split particles, doubled letters, dialect forms, Latin or translated given names, second given names, handwriting confusions. If the family really appears with two forms, put them in `spellings` ([`cards.md`](cards.md)).
 - **Look for a move** in the neighbouring parishes before deciding a record is lost.
 - **Draft and military lists** give birthplace and parents for almost every man.
 

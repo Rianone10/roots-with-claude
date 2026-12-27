@@ -214,5 +214,6 @@
  "fanFar": "Chaque anneau est une génération ; les cases vides sont les ancêtres à trouver. À partir du septième, seuls les ancêtres connus apparaissent, pour voir jusqu’où va chaque branche.",
  "peopleInTree": "personne dans l’arbre|personnes dans l’arbre",
  "directOf": "ancêtre direct de {name}|ancêtres directs de {name}",
- "overGenerations": "sur {n} génération|sur {n} générations"
+ "overGenerations": "sur {n} génération|sur {n} générations",
+ "alsoWritten": "Aussi écrit"
 }
