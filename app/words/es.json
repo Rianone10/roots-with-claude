@@ -16,7 +16,6 @@
  "pick": "¿El árbol de quién?",
  "pickNear": "Familia más cercana",
  "pickRest": "Todos los demás",
- "homeLead": "{n} antepasados conocidos en {g} generaciones.",
  "homeNone": "Todavía sin antepasados. Cuéntale a Claude lo que recuerdes de tus padres y abuelos.",
  "oldest": "La fecha más antigua: {name}, {date}.",
  "origins": "De dónde viene {name}",
@@ -32,7 +31,6 @@
  "toConfirm": "Por confirmar",
  "allSure": "Nada pendiente aquí.",
  "andMore": "y {n} más",
- "seeTree": "Ver el árbol",
  "all": "Todo",
  "side.father": "Rama paterna",
  "side.mother": "Rama materna",
@@ -213,5 +211,8 @@
  "welcomeLead": "Todo lo que Claude encuentre contigo aparecerá en esta página, siempre en este mismo enlace. Empieza con lo que tú recuerdes.",
  "you": "Tú",
  "welcomeNext": "Con tus respuestas tendrás también el árbol en un solo dibujo, un abanico con los huecos, una cronología, un mapa de dónde venís, la constelación de la familia y una imagen para imprimir.",
- "fanFar": "Cada anillo es una generación; los huecos son los antepasados que faltan. Desde el séptimo solo salen los conocidos, para ver hasta dónde llega cada rama."
+ "fanFar": "Cada anillo es una generación; los huecos son los antepasados que faltan. Desde el séptimo solo salen los conocidos, para ver hasta dónde llega cada rama.",
+ "peopleInTree": "persona en el árbol|personas en el árbol",
+ "directOf": "antepasado directo de {name}|antepasados directos de {name}",
+ "overGenerations": "en {n} generación|en {n} generaciones"
 }

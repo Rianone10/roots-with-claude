@@ -87,6 +87,7 @@ function welcomePage() {
       el('section.band', {}, el('div.seats', {}, el('b', {}, t('you'))))),
     el('p.lead', {}, t('welcomeNext')));
 }
+const figure = (n, label, more) => el('p.figure', {}, el('strong', {}, number(n)), el('span', {}, label, more && el('small', {}, more)));
 function homePage() {
   if (!PEOPLE.size) return welcomePage();
   const id = state.focus, rows = coverage(id), known = [...ancestorsOf(id)].filter(([, a]) => a.up > 0);
@@ -94,8 +95,9 @@ function homePage() {
   const doubtful = [id, ...known.map(([x]) => x)].filter(x => doubtsOf(x).length);
   return el('div.home', {},
     picker(),
-    el('p.lead', {}, known.length ? t('homeLead', { n: known.length, g: rows.length }) : t('homeNone'), oldest && ' ' + t('oldest', { name: fullName(oldest), date: dateText(person(oldest).birth.date) })),
-    el('p', {}, el('a.button.main', { href: address({ view: 'tree' }) }, t('seeTree'))),
+    el('div.figures', {}, figure(PEOPLE.size, t('peopleInTree', { n: PEOPLE.size })),
+      known.length > 0 && figure(known.length, t('directOf', { n: known.length, name: firstName(id) }), t('overGenerations', { n: rows.length }))),
+    (!known.length || oldest) && el('p.lead', {}, known.length ? t('oldest', { name: fullName(oldest), date: dateText(person(oldest).birth.date) }) : t('homeNone')),
     el('div.panels', {},
       el('section.panel', {}, el('h2', {}, t('origins', { name: firstName(id) })), originsBox(id), el('p.note', {}, t('originsNote'))),
       rows.length > 0 && el('section.panel', {}, el('h2', {}, t('progress')),

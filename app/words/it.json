@@ -16,7 +16,6 @@
  "pick": "L’albero di chi?",
  "pickNear": "Famiglia più vicina",
  "pickRest": "Tutti gli altri",
- "homeLead": "{n} antenati conosciuti in {g} generazioni.",
  "homeNone": "Ancora nessun antenato. Racconta a Claude che cosa ricordi di genitori e nonni.",
  "oldest": "La data più antica: {name}, {date}.",
  "origins": "Da dove viene {name}",
@@ -32,7 +31,6 @@
  "toConfirm": "Da confermare",
  "allSure": "Niente in sospeso qui.",
  "andMore": "e altri {n}",
- "seeTree": "Vedi l’albero",
  "all": "Tutto",
  "side.father": "Ramo paterno",
  "side.mother": "Ramo materno",
@@ -213,5 +211,8 @@
  "welcomeLead": "Tutto quello che Claude troverà con te comparirà in questa pagina, sempre a questo stesso link. Si comincia da quello che ricordi.",
  "you": "Tu",
  "welcomeNext": "Con le tue risposte avrai anche l’albero in un solo disegno, un ventaglio con i vuoti, una cronologia, una mappa delle origini, la costellazione della famiglia e un’immagine da stampare.",
- "fanFar": "Ogni anello è una generazione; gli spazi vuoti sono gli antenati da trovare. Dal settimo in poi compaiono solo quelli conosciuti, per vedere fin dove arriva ogni ramo."
+ "fanFar": "Ogni anello è una generazione; gli spazi vuoti sono gli antenati da trovare. Dal settimo in poi compaiono solo quelli conosciuti, per vedere fin dove arriva ogni ramo.",
+ "peopleInTree": "persona nell’albero|persone nell’albero",
+ "directOf": "antenato diretto di {name}|antenati diretti di {name}",
+ "overGenerations": "in {n} generazione|in {n} generazioni"
 }

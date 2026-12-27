@@ -18,7 +18,7 @@ One HTML file with everything inside, no libraries and no connection needed. `to
 What was decided, and why:
 
 - An empty tree has a page too, with the places that the answers will fill: the person has their link before the first question.
-- It opens at the home page, with a large selector of the person. Everything else follows that person.
+- It opens at the home page, with a large selector of the person. Everything else follows that person. Two figures come first: everybody in the tree, and the direct ancestors of that person, each one counted once. There are no buttons that repeat the menu.
 - **Origins**: each parent counts for half. Each line counts for the oldest birthplace known in it. It is striped if a link is probable or the place is deduced. It is not DNA.
 - **Percentages by generation** count direct ancestors only. The probable ones go apart.
 - In the drawing, all the cards are the same size, brothers and sisters too. The tree of each person goes up to the oldest ancestors and down to today, with partners. The button for brothers and sisters also shows or hides everybody who comes from them. Long names go on several lines and are never cut. Couples are joined, and brothers and sisters hang from the same bar.

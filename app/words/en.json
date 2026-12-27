@@ -16,7 +16,6 @@
  "pick": "Whose tree?",
  "pickNear": "Closest family",
  "pickRest": "Everybody else",
- "homeLead": "{n} ancestors known over {g} generations.",
  "homeNone": "No ancestors yet. Tell Claude what you remember of your parents and grandparents.",
  "oldest": "The furthest back: {name}, {date}.",
  "origins": "Where {name} comes from",
@@ -32,7 +31,6 @@
  "toConfirm": "To confirm",
  "allSure": "Nothing pending here.",
  "andMore": "and {n} more",
- "seeTree": "See the tree",
  "all": "Everything",
  "side.father": "Father’s side",
  "side.mother": "Mother’s side",
@@ -213,5 +211,8 @@
  "welcomeLead": "Everything Claude finds with you will appear on this page, always at this same link. It starts with what you remember.",
  "you": "You",
  "welcomeNext": "With your answers you will also have: the tree in one drawing, a fan with the gaps, a timeline, a map of where you come from, the constellation of the family and an image to print.",
- "fanFar": "Each ring is a generation; the empty pieces are the ancestors still to find. From the seventh on, only the known ones are shown, to see how far each branch goes."
+ "fanFar": "Each ring is a generation; the empty pieces are the ancestors still to find. From the seventh on, only the known ones are shown, to see how far each branch goes.",
+ "peopleInTree": "person in the tree|people in the tree",
+ "directOf": "direct ancestor of {name}|direct ancestors of {name}",
+ "overGenerations": "over {n} generation|over {n} generations"
 }

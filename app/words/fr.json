@@ -16,7 +16,6 @@
  "pick": "L’arbre de qui ?",
  "pickNear": "Famille la plus proche",
  "pickRest": "Tous les autres",
- "homeLead": "{n} ancêtres connus sur {g} générations.",
  "homeNone": "Pas encore d’ancêtres. Racontez à Claude ce que vous savez de vos parents et grands-parents.",
  "oldest": "La date la plus ancienne : {name}, {date}.",
  "origins": "D’où vient {name}",
@@ -32,7 +31,6 @@
  "toConfirm": "À confirmer",
  "allSure": "Rien en attente ici.",
  "andMore": "et {n} de plus",
- "seeTree": "Voir l’arbre",
  "all": "Tout",
  "side.father": "Côté paternel",
  "side.mother": "Côté maternel",
@@ -213,5 +211,8 @@
  "welcomeLead": "Tout ce que Claude trouvera avec vous apparaîtra sur cette page, toujours à ce même lien. On commence par ce dont vous vous souvenez.",
  "you": "Vous",
  "welcomeNext": "Avec vos réponses, vous aurez aussi l’arbre en un seul dessin, un éventail avec les trous, une chronologie, une carte de vos origines, la constellation de la famille et une image à imprimer.",
- "fanFar": "Chaque anneau est une génération ; les cases vides sont les ancêtres à trouver. À partir du septième, seuls les ancêtres connus apparaissent, pour voir jusqu’où va chaque branche."
+ "fanFar": "Chaque anneau est une génération ; les cases vides sont les ancêtres à trouver. À partir du septième, seuls les ancêtres connus apparaissent, pour voir jusqu’où va chaque branche.",
+ "peopleInTree": "personne dans l’arbre|personnes dans l’arbre",
+ "directOf": "ancêtre direct de {name}|ancêtres directs de {name}",
+ "overGenerations": "sur {n} génération|sur {n} générations"
 }
