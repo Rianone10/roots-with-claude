@@ -93,6 +93,26 @@ function coverage(id, side) {
   return rows;
 }
 
+/** The couples of ancestors by generation, for the list. From the grandparents up there are two columns, the father's side on the left
+   and the mother's on the right, and in each one the father's line always goes above the mother's. With one side chosen, the columns
+   are those of that parent's own father and mother. An ancestor reached twice only goes up once */
+function generations(focus, side) {
+  const roles = ['father', 'mother'], known = id => (PEOPLE.has(id) ? id : null), split = side ? 3 : 2, rows = [], seen = new Set([focus]);
+  let wave = [{ pair: roles.filter(role => !side || role === side).map(role => known(person(focus)[role])), column: 0 }];
+  for (let up = 1; ; up++) {
+    const next = [], here = [];
+    for (const { pair, column } of wave) pair.forEach((x, i) => {
+      if (!x || seen.has(x)) return;
+      if (here.at(-1)?.pair !== pair) here.push({ pair, column });
+      seen.add(x);
+      next.push({ pair: roles.map(role => known(person(x)[role])), column: up === split - 1 ? i : column });
+    });
+    if (!here.length) return rows;
+    rows.push({ up, columns: (up < split ? [0] : [0, 1]).map(c => here.filter(w => w.column === c).map(w => w.pair)) });
+    wave = next;
+  }
+}
+
 /** Which of the four grandparents of `focus` each ancestor comes through: 0 to 3; the parents take that of their father */
 const linesOf = memo(focus => {
   const lines = new Map([[focus, 0]]);

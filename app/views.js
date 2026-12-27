@@ -179,27 +179,21 @@ function treeNames(id) {
 function treeList(id) {
   const plan = arrange(id, { side: tree.side, reach: tree.reach }), sidesOf = up => [...new Set(plan.items.filter(i => i.up === up && i.role === 'side').map(i => i.id))].filter(x => !ancestorsOf(id).has(x));
   const rows = [], known = new Map(coverage(id, tree.side).map(r => [r.up, r]));
-  let pairs = [[person(id).father, person(id).mother].map((x, i) => (tree.side && tree.side !== ['father', 'mother'][i] ? null : PEOPLE.has(x) ? x : null))];
   const tile = x => personTile(x, id);
   const band = (up, content, sides) => {
     const r = known.get(up), left = r ? r.total - r.known - r.probable : 0;
-    return el('section', { class: up ? 'band' : 'band own' }, el('header', {}, el('h2', {}, capital(generationName(up, id))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), el('div.couples', {}, content),
+    return el('section', { class: up ? 'band' : 'band own' }, el('header', {}, el('h2', {}, capital(generationName(up, id))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), content,
       sides.length > 0 && el('details', {}, el('summary', {}, `${t('sides')} (${sides.length})`), el('ul.people', {}, sides.map(x => el('li', {}, personLink(x, relationText(x, id)))))), left > 0 && el('p.note', {}, t('left', { n: number(left) })));
   };
-  const seen = new Set([id]);
-  for (let up = 1; pairs.length && up < 40; up++) {
-    const people = pairs.flat().filter(Boolean).filter(x => !seen.has(x));
-    if (!people.length) break;
-    people.forEach(x => seen.add(x));
-    rows.unshift(band(up, pairs.map(pair => el('div.couple', {}, pair.map(tile))), sidesOf(up)));
-    pairs = people.map(x => [person(x).father, person(x).mother].map(y => (PEOPLE.has(y) ? y : null))).filter(p => p[0] || p[1]);
+  const couple = pair => el('div.couple', {}, pair.map(tile));
+  if (tree.reach !== 'down') for (const { up, columns } of generations(id, tree.side)) {
+    rows.unshift(band(up, columns.length > 1 ? el('div.columns2', {}, columns.map(pairs => el('div', {}, pairs.map(couple)))) : el('div.couples', {}, columns[0].map(couple)), sidesOf(up)));
   }
-  if (tree.reach === 'down') rows.length = 0;
   const own = [tree.reach === 'up' ? [id] : [id, ...partnersOf(id)]];
-  rows.push(band(0, own.map(pair => el('div.couple', {}, pair.map(tile))), sidesOf(0)));
+  rows.push(band(0, el('div.couples', {}, own.map(couple)), sidesOf(0)));
   for (let up = -1; up >= plan.bottom; up--) {
     const heirs = [...new Set(plan.items.filter(i => i.up === up && i.role === 'down').map(i => i.id))];
-    rows.push(band(up, heirs.map(x => el('div.couple', {}, [x, ...partnersOf(x)].map(tile))), sidesOf(up)));
+    rows.push(band(up, el('div.couples', {}, heirs.map(x => couple([x, ...partnersOf(x)]))), sidesOf(up)));
   }
   return el('div.bands', {}, rows);
 }

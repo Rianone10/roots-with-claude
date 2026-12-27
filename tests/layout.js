@@ -4,7 +4,7 @@ const html = fs.readFileSync(process.argv[2], 'utf8');
 const text = id => new RegExp(`<script[^>]*id="${id}"[^>]*>([^]*?)</script>`).exec(html)[1];
 const code = ['core.js', 'family.js', 'drawing.js'].map(f => fs.readFileSync(path.join(__dirname, '../app', f), 'utf8')).join('\n');
 const page = { getElementById: id => ({ textContent: text(id) }), createElement: () => ({ getContext: () => null }) };
-const { arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf } = vm.runInNewContext(code + '\n;({ arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf })', { document: page, localStorage: { getItem: () => null }, console });
+const { arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf, generations } = vm.runInNewContext(code + '\n;({ arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf, generations })', { document: page, localStorage: { getItem: () => null }, console });
 const wrong = [];
 for (const id of PEOPLE.keys()) {
   const cards = arrange(id).items, drawn = new Set(cards.map(c => c.id));
@@ -17,6 +17,22 @@ for (const id of PEOPLE.keys()) {
   for (const x of heirs) childrenOf(x).forEach(c => heirs.add(c));
   for (const x of [...heirs]) partnersOf(x).forEach(p => heirs.add(p));
   if (!same(down, heirs)) wrong.push(`the descendants of ${id} are not right`);
+  // The list by generations: everybody once more, each on their side, the father's line above the mother's
+  const parents = ['father', 'mother'].map(role => PEOPLE.get(id)[role]), listed = new Set([id]);
+  let last = null;
+  for (const { up, columns } of generations(id)) {
+    columns.flat(2).filter(Boolean).forEach(x => listed.add(x));
+    if (columns.length > 1) columns.forEach((pairs, c) => pairs.flat().filter(Boolean).forEach(x => {
+      if (!PEOPLE.has(parents[c]) || !ancestorsOf(parents[c]).has(x)) wrong.push(`${x} is on the wrong side in the list of ${id}`);
+    }));
+    if (last) columns.forEach((pairs, c) => {
+      const below = (last.length > 1 ? last[c] : [[last[0][0][c]]]).flat();
+      const places = pairs.map(pair => below.findIndex(x => x && ['father', 'mother'].every((role, i) => !pair[i] || PEOPLE.get(x)[role] === pair[i])));
+      if (places.some((p, i) => p < 0 || (i && p <= places[i - 1]))) wrong.push(`generation ${up} is out of order in the list of ${id}`);
+    });
+    last = columns;
+  }
+  if (!same(listed, up)) wrong.push(`the list by generations of ${id} lacks somebody`);
   const couples = new Map();
   for (const l of arrange(id).lines) if (l.pair && l.to.length === 0) {
     const pair = l.pair.map(x => cards.find(c => c.up === l.up && Math.abs(c.x - x) < 0.001)?.id).sort().join(' + ');
