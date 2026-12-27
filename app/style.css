@@ -65,6 +65,9 @@ body[data-view=home] #page { max-width: 1180px; }
 .band header { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; margin-bottom: 9px; } .band h2 { margin: 0; font-size: 1.05rem; } .band header span { color: var(--soft); font-size: .85rem; text-align: right; } .band .note { margin: 9px 0 0; }
 .couples { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr)); gap: 9px; } .couple { display: flex; gap: 2px; border-radius: 11px; overflow: hidden; }
 .tile { flex: 1 1 0; min-width: 0; background: var(--c); color: #fff; text-decoration: none; padding: 9px 11px; display: flex; flex-direction: column; line-height: 1.25; position: relative; overflow-wrap: anywhere; } .tile small { color: #ffffffd9; margin-top: 2px; } .tile em { position: absolute; right: 7px; top: 7px; width: 20px; height: 20px; border-radius: 50%; background: var(--warn-bg); color: var(--warn); font: 700 .8rem/20px sans-serif; text-align: center; }
+.surnames { height: 42px; border: 1px solid var(--line); border-radius: 999px; background: #fff; padding: 0 14px; margin-bottom: 12px; max-width: 100%; } .columns { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 0 14px; margin-top: 6px; }
+/* The open card stays beside the rows and does not cover them */
+@media (min-width: 1000px) { .withcard .bands { margin-right: max(0px, 430px - max(0px, (100vw - 1500px) / 2)); } }
 .tile.empty { background: #dde4de; color: var(--soft); align-items: center; justify-content: center; } .faded { opacity: .35; }
 summary { cursor: pointer; padding: 10px 0 0; color: var(--main); font-weight: 600; font-size: .92rem; }
 

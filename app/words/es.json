@@ -215,5 +215,8 @@
  "peopleInTree": "persona en el árbol|personas en el árbol",
  "directOf": "antepasado directo de {name}|antepasados directos de {name}",
  "overGenerations": "en {n} generación|en {n} generaciones",
- "alsoWritten": "También escrito"
+ "alsoWritten": "También escrito",
+ "bySurname": "Por apellido",
+ "allSurnames": "Todos los apellidos",
+ "noSurname": "Sin apellido"
 }

@@ -115,15 +115,15 @@ const tree = { side: undefined, siblings: true, doubts: false, mode: null };
 function treePage() {
   const id = state.focus, mode = tree.mode ?? (isPhone() ? 'list' : 'drawing');
   if (tree.side && !PEOPLE.has(person(id)[tree.side])) tree.side = undefined;
-  const set = change => () => { Object.assign(tree, change); render(); };
+  const set = change => () => { Object.assign(tree, change); render(); if (change.mode) opening(); };
   const chip = (label, on, change) => el('button.chip', { type: 'button', 'aria-pressed': String(on), onclick: set(change) }, label);
   const tools = el('div.tools', {},
-    el('div.chips', {}, chip(t('list'), mode === 'list', { mode: 'list' }), chip(t('drawing'), mode === 'drawing', { mode: 'drawing' })),
+    el('div.chips', {}, chip(t('list'), mode === 'list', { mode: 'list' }), chip(t('drawing'), mode === 'drawing', { mode: 'drawing' }), chip(t('bySurname'), mode === 'names', { mode: 'names' })),
     el('div.chips', {}, chip(t('all'), !tree.side, { side: undefined }), ['father', 'mother'].filter(r => PEOPLE.has(person(id)[r])).map(r => chip(t('side.' + r), tree.side === r, { side: r }))),
     toggle(t('siblings'), tree.siblings, set({ siblings: !tree.siblings })), toggle(t('showDoubts'), tree.doubts, set({ doubts: !tree.doubts })),
     id !== DATA.settings.main && PEOPLE.has(DATA.settings.main) && el('a.chip', { href: address({ focus: DATA.settings.main }) }, t('backTo', { name: firstName(DATA.settings.main) })),
     el('button.chip', { type: 'button', onclick: () => openPoster({ side: tree.side, siblings: tree.siblings }) }, icon('image'), t('image')));
-  return el('div.treepage', {}, el('h1.quiet', {}, t('poster.title', { name: fullName(id) })), tools, mode === 'list' ? treeList(id) : treeDrawing(id));
+  return el('div.treepage', {}, el('h1.quiet', {}, t('poster.title', { name: fullName(id) })), tools, mode === 'list' ? treeList(id) : mode === 'names' ? treeNames(id) : treeDrawing(id));
 }
 function treeDrawing(id) {
   const scene = compose(id, { side: tree.side, siblings: tree.siblings, doubtsOnly: tree.doubts });
@@ -141,15 +141,35 @@ function treeDrawing(id) {
   return el('div.board.railed', {}, rail, stage, zoomButtons(mover));
 }
 /** Each generation in a band, couples side by side: made to be read with a thumb */
+function personTile(x, id) {
+  if (!x) return el('span.tile.empty', {}, '?');
+  const doubts = doubtsOf(x);
+  return el('a.tile', { href: address({ card: x }), style: { '--c': colorOf(x, id) }, class: 'tile' + (tree.doubts && !doubts.length ? ' faded' : '') }, el('strong', {}, person(x).name || '?'), el('span', {}, person(x).surname || ''), el('small', {}, lifeText(x)), doubts.length > 0 && el('em', { 'aria-label': doubts.map(doubtLabel).join(', ') }, '?'));
+}
+/** The same people as the drawing, by surname: those with more direct ancestors first, and the ways of writing one surname together */
+function treeNames(id) {
+  const plan = arrange(id, { side: tree.side, siblings: tree.siblings }), groups = new Map();
+  for (const x of new Set(plan.items.map(i => i.id))) {
+    const names = person(x).surname ? [person(x).surname, ...spellingsOf(x)] : [], key = names.map(simple).sort().join('/');
+    const group = groups.get(key) ?? groups.set(key, { key, names: new Set(), line: [], sides: [] }).get(key);
+    names.forEach(n => group.names.add(n));
+    (ancestorsOf(id).has(x) ? group.line : group.sides).push(x);
+  }
+  const title = g => [...g.names].join(' / ') || t('noSurname');
+  const all = [...groups.values()].sort((a, b) => b.line.length - a.line.length || b.sides.length - a.sides.length || title(a).localeCompare(title(b)));
+  if (!groups.has(tree.surname)) tree.surname = undefined;
+  const choice = el('select.surnames', { 'aria-label': t('bySurname'), onchange: e => { tree.surname = e.target.value === '*' ? undefined : e.target.value; render(); } },
+    el('option', { value: '*' }, `${t('allSurnames')} (${all.length})`), [...all].sort((a, b) => title(a).localeCompare(title(b))).map(g => el('option', { value: g.key, selected: g.key === tree.surname }, `${title(g)} (${g.line.length + g.sides.length})`)));
+  return el('div', {}, choice, el('div.bands', {}, all.filter(g => tree.surname === undefined || g.key === tree.surname).map(g => el('section.band', {},
+    el('header', {}, el('h2', {}, title(g)), el('span', {}, number(g.line.length + g.sides.length))),
+    g.line.length > 0 && el('div.couples', {}, g.line.sort(byAge).map(x => el('div.couple', {}, personTile(x, id)))),
+    g.sides.length > 0 && el('ul.people.columns', {}, g.sides.sort(byAge).map(x => el('li', {}, personLink(x, [relationText(x, id), lifeText(x)].filter(Boolean).join(' · ')))))))));
+}
 function treeList(id) {
   const plan = arrange(id, { side: tree.side, siblings: tree.siblings }), sidesOf = up => [...new Set(plan.items.filter(i => i.up === up && i.role === 'side').map(i => i.id))].filter(x => !ancestorsOf(id).has(x));
   const rows = [], known = new Map(coverage(id, tree.side).map(r => [r.up, r]));
   let pairs = [[person(id).father, person(id).mother].map((x, i) => (tree.side && tree.side !== ['father', 'mother'][i] ? null : PEOPLE.has(x) ? x : null))];
-  const tile = x => {
-    if (!x) return el('span.tile.empty', {}, '?');
-    const doubts = doubtsOf(x);
-    return el('a.tile', { href: address({ card: x }), style: { '--c': colorOf(x, id) }, class: 'tile' + (tree.doubts && !doubts.length ? ' faded' : '') }, el('strong', {}, person(x).name || '?'), el('span', {}, person(x).surname || ''), el('small', {}, lifeText(x)), doubts.length > 0 && el('em', { 'aria-label': doubts.map(doubtLabel).join(', ') }, '?'));
-  };
+  const tile = x => personTile(x, id);
   const band = (up, content, sides) => {
     const r = known.get(up), left = r ? r.total - r.known - r.probable : 0;
     return el('section', { class: up ? 'band' : 'band own' }, el('header', {}, el('h2', {}, capital(generationName(up, id))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), el('div.couples', {}, content),

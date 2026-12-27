@@ -23,9 +23,11 @@ What was decided, and why:
 - **Origins**: each parent counts for half. Each line counts for the oldest birthplace known in it. It is striped if a link is probable or the place is deduced. It is not DNA.
 - **Percentages by generation** count direct ancestors only. The probable ones go apart.
 - In the drawing, all the cards are the same size, brothers and sisters too. The tree of each person goes up to the oldest ancestors and down to today, with partners. The button for brothers and sisters also shows or hides everybody who comes from them. Long names go on several lines and are never cut. Couples are joined, and brothers and sisters hang from the same bar.
+- The tree has three views, on every screen: drawing, by generations and by surname, with the same filters. A wide screen opens with the drawing.
+- **Nobody is left out**: the partners of brothers and sisters of any generation, and the other marriages of an ancestor, are in the three views and in the image. `tests/layout.js` counts them.
 - The **map** shows only births and the way from parents to children. Deaths and weddings are on the cards.
 - The **fan** reaches the last known ancestor. The first six rings have names and show who is missing. From the seventh on they are thin, without names, and only the known ones are painted: the name appears with the mouse, and a click opens the card.
 - In the **timeline**, the years stay on top and no name covers another.
-- On the phone, the tree is a list by generations, which opens at the chosen person, and the card rises from the bottom.
+- On the phone, the tree opens by generations, as a list, at the chosen person, and the card rises from the bottom.
 
 For a new language, copy `words/en.json`, translate it and add its code to `LANGUAGES` in `tools/tree.py`. After any change: `python3 -m unittest discover tests`, and look at the example on a wide screen and on a phone.

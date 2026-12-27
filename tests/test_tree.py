@@ -3,6 +3,7 @@ import datetime
 import json
 import re
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -87,6 +88,17 @@ class Pages(Case):
     def test_the_owner_can_see_everything(self):
         self.run_tool("build", "--single", "--private")
         self.assertEqual(self.data("private.html")["people"]["clara-montero"]["birth"]["date"], "1992-04-11")
+
+
+    @unittest.skipUnless(shutil.which("node"), "it needs node")
+    def test_nobody_is_left_out_of_the_drawing(self):
+        for pid, name in (("rosa-gil", "Rosa"), ("berta-gil", "Berta")):
+            (self.folder / f"tree/people/{pid}.json").write_text(json.dumps({"name": name, "surname": "Gil"}), encoding="utf-8")
+        self.change("people/rosa-gil", partners=[{"id": "ramon-montero"}])   # another marriage of an ancestor
+        self.change("people/berta-gil", partners=[{"id": "milagros-montero"}])   # the partner of a great-aunt
+        self.run_tool("build", "--single")
+        done = subprocess.run(["node", str(HOME / "tests/layout.js"), str(self.folder / "out/tree.html")], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
 
 class Living(Case):

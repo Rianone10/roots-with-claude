@@ -65,10 +65,16 @@ function arrange(focus, { side, siblings = true } = {}) {
   };
 
   /** Someone with their brothers and sisters on the outer side, so that a couple stays together, and everybody above */
-  const above = (id, hand, depth) => {
+  const above = (id, hand, depth, mate) => {
     const again = depth > 0 && drawn.has(id);
     let own = depth || side ? { items: [{ id, x: 0, up: 0, role: depth ? 'line' : 'focus', again }], lines: [], reach: new Map([[0, [0, 0]]]) } : down(id, 'focus');
     drawn.add(id);
+    // The other marriages of an ancestor, before the brothers and sisters
+    if (siblings && !again && depth) partnersOf(id).filter(x => x !== mate).forEach((other, i) => {
+      const step = hand === 'right' ? 1 : -1, x = (i + 1) * step;
+      own = join(own, { items: [{ id: other, x, up: 0, role: 'side', again: drawn.has(other) || beside.has(other) || direct.has(other) }], lines: [{ x: x - step / 2, up: 0, to: [], pair: [Math.min(x, x - step), Math.max(x, x - step)] }], reach: new Map([[0, [x, x]]]) });
+      beside.add(other);
+    });
     const heads = [0];
     if (siblings && !again) for (const other of siblingsOf(id).filter(x => !drawn.has(x) && !direct.has(x))[hand === 'left' ? 'reverse' : 'slice']()) {
       const one = down(other, 'side'), dx = hand === 'right' ? Math.max(1, apart(own, one)) : -Math.max(1, apart(one, own));
@@ -85,7 +91,7 @@ function arrange(focus, { side, siblings = true } = {}) {
       const x = father ? Math.min(middle, -apart(one, own)) : Math.max(middle, apart(own, one));
       return join(own, move(one, x), link({ x, up: 1, to: heads }));
     }
-    const a = move(above(father, 'left', depth + 1), 0, 1), b = move(above(mother, 'right', depth + 1), 0, 1);
+    const a = move(above(father, 'left', depth + 1, mother), 0, 1), b = move(above(mother, 'right', depth + 1, father), 0, 1);
     // The children in the middle: neither side may come over them, nor over the other
     const half = Math.max(0.5, apart(a, b) / 2, apart(a, own) + middle, apart(own, b) - middle);
     return join(own, move(a, middle - half), move(b, middle + half), link({ x: middle, up: 1, to: heads, pair: [middle - half, middle + half], couple: true }));
