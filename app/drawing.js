@@ -5,8 +5,11 @@
 const CARD = { w: 156, h: 122, gapX: 18, row: 196, margin: 28 };
 
 /* --- Positions. A block is a group of people already placed: {items, lines, reach}; reach[row] = [left, right] occupied.
+   `reach` is how much of the family: 'up' the person and the direct ancestors, 'down' the person and the descendants with
+   their partners, 'all' everybody, brothers and sisters of each generation too.
    `up` is the generation: 0 that of the person, 1 that of the parents, -1 that of the children. */
-function arrange(focus, { side, siblings = true } = {}) {
+function arrange(focus, { side, reach = 'all' } = {}) {
+  const siblings = reach === 'all';
   const none = () => ({ items: [], lines: [], reach: new Map() });
   const move = (block, dx, up = 0) => ({
     items: block.items.map(i => ({ ...i, x: i.x + dx, up: i.up + up })),
@@ -68,7 +71,7 @@ function arrange(focus, { side, siblings = true } = {}) {
   /** Someone with their brothers and sisters on the outer side, so that a couple stays together, and everybody above */
   const above = (id, hand, depth, mate) => {
     const again = depth > 0 && drawn.has(id);
-    let own = depth || side ? { items: [{ id, x: 0, up: 0, role: depth ? 'line' : 'focus', again }], lines: [], reach: new Map([[0, [0, 0]]]) } : down(id, 'focus');
+    let own = depth || side || reach === 'up' ? { items: [{ id, x: 0, up: 0, role: depth ? 'line' : 'focus', again }], lines: [], reach: new Map([[0, [0, 0]]]) } : down(id, 'focus');
     drawn.add(id);
     // The other marriages of an ancestor, before the brothers and sisters
     if (siblings && !again && depth) partnersOf(id).filter(x => x !== mate).forEach((other, i) => {
@@ -97,7 +100,7 @@ function arrange(focus, { side, siblings = true } = {}) {
     const half = Math.max(0.5, apart(a, b) / 2, apart(a, own) + middle, apart(own, b) - middle);
     return join(own, move(a, middle - half), move(b, middle + half), link({ x: middle, up: 1, to: heads, pair: [middle - half, middle + half], couple: true }));
   };
-  const all = above(focus, 'left', 0), xs = all.items.map(i => i.x), ups = all.items.map(i => i.up);
+  const all = reach === 'down' ? down(focus, 'focus') : above(focus, 'left', 0), xs = all.items.map(i => i.x), ups = all.items.map(i => i.up);
   return { ...all, left: Math.min(...xs), right: Math.max(...xs), top: Math.max(...ups), bottom: Math.min(...ups) };
 }
 
@@ -108,10 +111,12 @@ const fontOf = s => `${s.bold ? 700 : 400} ${s.size}px ${s.serif ? SERIF : FONT}
 function widthOf(text, style) { if (!pen) return text.length * style.size * 0.55; pen.font = fontOf(style); return pen.measureText(text).width; }
 function wrap(text, style, max, most = 3) {
   const lines = [];
-  for (const word of text.split(/\s+/).filter(Boolean)) {
+  // A word too long for the line is cut after its hyphens: Arrière-arrière-grands-parents
+  const pieces = text.split(/\s+/).filter(Boolean).flatMap(word => (widthOf(word, style) > max ? word.split(/(?<=-)/) : [word]).map((s, i) => (i ? s : ' ' + s)));
+  for (const piece of pieces) {
     const last = lines.at(-1);
-    if (last !== undefined && widthOf(last + ' ' + word, style) <= max) lines[lines.length - 1] = last + ' ' + word;
-    else lines.push(word);
+    if (last !== undefined && widthOf(last + piece, style) <= max) lines[lines.length - 1] = last + piece;
+    else lines.push(piece.trim());
   }
   if (lines.length > most) { lines.length = most; lines[most - 1] += '…'; }
   return lines;
@@ -128,8 +133,8 @@ function coverageText(row) {
 }
 
 /** The shapes of the tree of `focus`: {w, h, shapes, cards}; with `poster`, also a title, full dates and a legend */
-function compose(focus, { side, siblings, doubtsOnly, poster } = {}) {
-  const plan = arrange(focus, { side, siblings }), shapes = [], cards = [];
+function compose(focus, { side, reach, doubtsOnly, poster } = {}) {
+  const plan = arrange(focus, { side, reach }), shapes = [], cards = [];
   const gutter = poster ? 236 : 0; // on the page, the names of the generations have their own column
   const width = gutter + (plan.right - plan.left + 1) * (CARD.w + CARD.gapX) + CARD.margin * 2;
   const rows = plan.top - plan.bottom + 1, k = poster ? Math.max(1, Math.min(2.4, width / 2600)) : 1;
@@ -204,7 +209,7 @@ function compose(focus, { side, siblings, doubtsOnly, poster } = {}) {
   }
   if (poster) {
     for (const l of labels) {
-      const lines = wrap(l.name, { size: 18, serif: true, bold: true }, gutter - 20, 3);
+      const lines = wrap(l.name, { size: 18, serif: true, bold: true }, gutter - CARD.margin - 20, 3);
       lines.forEach((s, i) => text(s, CARD.margin, l.y + 62 + i * 22, { size: 18, serif: true, bold: true }));
       l.known.split('\n').forEach((s, i) => text(s, CARD.margin, l.y + 62 + lines.length * 22 + i * 17, { size: 12.5, color: '#51605a' }));
     }

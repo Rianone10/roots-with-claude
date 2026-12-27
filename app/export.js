@@ -72,7 +72,7 @@ async function saveFile(name, blob) {
 }
 
 function openPoster(start = {}) {
-  const choice = { side: start.side, siblings: start.siblings ?? true, poster: true }, focus = state.focus;
+  const choice = { side: start.side, reach: start.reach ?? 'all', poster: true }, focus = state.focus;
   let scene, busy = false;
   const status = el('p', { role: 'status' }), stage = el('div.stage'), chips = el('div.chips');
   const mover = movable(stage);
@@ -83,9 +83,7 @@ function openPoster(start = {}) {
     mover.fit();
     const chip = (label, on, act) => el('button.chip', { type: 'button', 'aria-pressed': String(on), onclick: () => { act(); redraw(); } }, label);
     chips.replaceChildren(
-      chip(t('all'), !choice.side, () => { choice.side = undefined; }),
-      ...['father', 'mother'].filter(r => PEOPLE.has(person(focus)[r])).map(r => chip(t('side.' + r), choice.side === r, () => { choice.side = r; })),
-      chip(t('siblings'), choice.siblings, () => { choice.siblings = !choice.siblings; }));
+      ...reachChips(choice, chip), ...sideChips(choice, focus, chip));
   };
   const save = async kind => {
     if (busy) return;

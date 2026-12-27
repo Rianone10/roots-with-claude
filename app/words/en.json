@@ -218,5 +218,9 @@
  "alsoWritten": "Also written",
  "bySurname": "By surname",
  "allSurnames": "All the surnames",
- "noSurname": "No surname"
+ "noSurname": "No surname",
+ "reach.up": "Direct ancestors",
+ "reach.down": "Direct descendants",
+ "reach.all": "Whole tree",
+ "bothSides": "Both sides"
 }

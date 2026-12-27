@@ -33,7 +33,7 @@ Dietro Claude c'è una squadra che chiama quando serve, senza che tu lo chieda: 
 
 ## Che cosa ottieni
 
-- **Il tuo albero per generazioni**, dagli antenati più lontani fino a oggi, con coniugi, fratelli, sorelle e cugini. Chiunque in famiglia può mettersi al centro, al computer e sul telefono. Anche in elenco, per generazioni o per cognome.
+- **Il tuo albero per generazioni**, dagli antenati più lontani fino a oggi, con coniugi, fratelli, sorelle e cugini. Chiunque in famiglia può mettersi al centro, al computer e sul telefono. Anche in elenco, per generazioni o per cognome. Tre pulsanti scelgono cosa si vede: antenati diretti, discendenti diretti o albero completo.
 - **Da dove vieni**, in percentuali per provincia, secondo quello che l'albero sa. Non è un test del DNA.
 - **Una mappa** delle nascite, una **cronologia** accanto alla storia e un ventaglio con i vuoti da riempire.
 - **Un'immagine o un PDF** da stampare.
