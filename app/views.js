@@ -171,23 +171,30 @@ function treeList(id) {
 }
 
 /* --- Fan */
+/** Generations up to the furthest ancestor, by the longest way */
+const heightOf = memo(id => Math.max(0, ...parentsOf(id).map(p => heightOf(p) + 1)));
+/** The first rings have names and empty places. The others are thin and only show who is known, to see how far each branch goes */
+const NAMED_RINGS = 6;
 function fanPage() {
-  const id = state.focus, depth = Math.min(8, coverage(id).length + 1), core = 70, ring = 62, R = core + ring * depth, parts = [];
+  const id = state.focus, height = heightOf(id), depth = Math.max(height, Math.min(NAMED_RINGS, height + 1)), parts = [];
+  const core = 70, ring = 62, thin = 24, edge = up => core + ring * Math.min(up, NAMED_RINGS) + thin * Math.max(0, up - NAMED_RINGS), R = edge(depth);
   const at = (r, a) => [R + 10 + r * Math.cos(a), R + 10 - r * Math.sin(a)].map(v => v.toFixed(1)).join(' ');
   const draw = (who, up, from, to) => {
-    if (up > depth) return;
-    const a0 = Math.PI - from * Math.PI, a1 = Math.PI - to * Math.PI, r0 = core + ring * (up - 1), r1 = r0 + ring, color = who ? colorOf(who, id) : '#ffffff';
+    const far = up > NAMED_RINGS;
+    if (up > depth || (far && !who)) return;
+    const r0 = edge(up - 1), r1 = edge(up), centre = Math.PI - (from + to) / 2 * Math.PI, wide = Math.max((to - from) * Math.PI, far ? 3 / r0 : 0);  // never too narrow to be seen
+    const a0 = centre + wide / 2, a1 = centre - wide / 2, color = who ? colorOf(who, id) : '#ffffff';
     const shape = `M${at(r0, a0)}A${r0} ${r0} 0 0 1 ${at(r0, a1)}L${at(r1, a1)}A${r1} ${r1} 0 0 0 ${at(r1, a0)}Z`;
     const middle = (a0 + a1) / 2, r = (r0 + r1) / 2, room = (a0 - a1) * r, turned = room < 64;
     let label = '';
-    if (who && (turned ? (a0 - a1) * r0 > 11 : true)) {
+    if (who && !far && (turned ? (a0 - a1) * r0 > 11 : true)) {
       const deg = turned ? (middle > Math.PI / 2 ? 180 - middle * 180 / Math.PI : -middle * 180 / Math.PI) : 90 - middle * 180 / Math.PI;
       const max = turned ? ring - 8 : Math.min(room - 10, 130), lines = [person(who).name, person(who).surname].filter(Boolean);
       const size = Math.min(12, ...lines.map(s => 12 * max / widthOf(s, { size: 12, bold: true })), turned ? (a0 - a1) * r / 2.3 : 12);
       if (size > 4) label = `<text transform="translate(${at(r, middle)}) rotate(${deg.toFixed(1)})" text-anchor="middle" font-size="${size.toFixed(1)}" font-weight="700" fill="#fff">${lines.map((s, i) => `<tspan x="0" dy="${i ? '1.15em' : lines.length > 1 ? '-.15em' : '.35em'}">${escapeXml(s)}</tspan>`).join('')}</text>`;
     }
     const doubtful = who && doubtsOf(who).length;
-    parts.push(`${who ? `<a href="${escapeXml(address({ card: who }))}" aria-label="${escapeXml(fullName(who))}">` : ''}<path d="${shape}" fill="${color}" stroke="${who ? '#fff' : '#c4cec8'}" stroke-width="${who ? 2 : 1}"${doubtful ? ' fill-opacity=".62"' : ''}/>${label}${who ? '</a>' : ''}`);
+    parts.push(`${who ? `<a href="${escapeXml(address({ card: who }))}" aria-label="${escapeXml(fullName(who))}"><title>${escapeXml(fullName(who))}</title>` : ''}<path d="${shape}" fill="${color}" stroke="${who ? '#fff' : '#c4cec8'}" stroke-width="${who ? Math.min(2, wide * r0 / 6).toFixed(2) : 1}"${doubtful ? ' fill-opacity=".62"' : ''}/>${label}${who ? '</a>' : ''}`);
     const half = (from + to) / 2;
     if (who) { draw(PEOPLE.has(person(who).father) ? person(who).father : null, up + 1, from, half); draw(PEOPLE.has(person(who).mother) ? person(who).mother : null, up + 1, half, to); }
   };
@@ -195,11 +202,11 @@ function fanPage() {
   draw(PEOPLE.has(p.father) ? p.father : null, 1, 0, 0.5);
   draw(PEOPLE.has(p.mother) ? p.mother : null, 1, 0.5, 1);
   parts.push(`<circle cx="${R + 10}" cy="${R + 10}" r="${core - 6}" fill="#1c2622"/><text x="${R + 10}" y="${R - 14}" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">${escapeXml(firstName(id))}</text>`);
-  const w = 2 * R + 20, h = R + 20, stage = el('div.stage'), mover = movable(stage, { most: 4 });
+  const w = 2 * R + 20, h = R + core + 10, stage = el('div.stage'), mover = movable(stage, { most: 4 });
   stage.append(el('div.sheet', { style: { width: w + 'px', height: h + 'px' }, html: `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}">${parts.join('')}</svg>` }));
   mover.content(w, h);
   requestAnimationFrame(() => mover.fit());
-  return el('div', {}, heading(t('fan'), t('fanLead')), el('div.board.fan', {}, stage, zoomButtons(mover)));
+  return el('div', {}, heading(t('fan'), t(depth > NAMED_RINGS ? 'fanFar' : 'fanLead')), el('div.board.fan', {}, stage, zoomButtons(mover)));
 }
 
 /* --- Timeline: the years stay on top while the lives scroll */

@@ -23,6 +23,7 @@ What was decided, and why:
 - **Percentages by generation** count direct ancestors only. The probable ones go apart.
 - In the drawing, all the cards are the same size, brothers and sisters too. The tree of each person goes up to the oldest ancestors and down to today, with partners. The button for brothers and sisters also shows or hides everybody who comes from them. Long names go on several lines and are never cut. Couples are joined, and brothers and sisters hang from the same bar.
 - The **map** shows only births and the way from parents to children. Deaths and weddings are on the cards.
+- The **fan** reaches the last known ancestor. The first six rings have names and show who is missing. From the seventh on they are thin, without names, and only the known ones are painted: the name appears with the mouse, and a click opens the card.
 - In the **timeline**, the years stay on top and no name covers another.
 - On the phone, the tree is a list by generations, which opens at the chosen person, and the card rises from the bottom.
 
