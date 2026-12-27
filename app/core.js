@@ -58,7 +58,7 @@ const simple = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,
 const isPhone = () => matchMedia('(max-width: 720px)').matches;
 
 /* --- Where we are: #view/person, and /card when the card of someone (or of a record) is open */
-const VIEWS = ['home', 'tree', 'fan', 'time', 'map', 'records'];
+const VIEWS = ['home', 'tree', 'fan', 'records', 'time', 'map'];
 const state = { view: 'home', focus: null, card: null };
 function readAddress() {
   const [view, focus, card] = decodeURIComponent(location.hash.slice(1)).split('/');

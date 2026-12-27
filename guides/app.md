@@ -29,6 +29,7 @@ What was decided, and why:
 - **Nobody is left out**: the partners of brothers and sisters of any generation, and the other marriages of an ancestor, are in the three views and in the image. `tests/layout.js` counts them.
 - The **map** shows only births and the way from parents to children. Deaths and weddings are on the cards.
 - The **fan** reaches the last known ancestor. The first six rings have names and show who is missing. From the seventh on they are thin, without names, and only the known ones are painted: the name appears with the mouse, and a click opens the card.
+- The menu goes home, tree, fan, records, timeline and map, the same on the phone. The home page has no list of the latest records.
 - In the **timeline**, the years stay on top and no name covers another.
 - On the phone, the tree opens by generations, as a list, at the chosen person, and the card rises from the bottom.
 
