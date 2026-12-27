@@ -38,11 +38,12 @@ More detail and more countries: [other-countries.md](other-countries.md).
 
 1. Open the country's page in the FamilySearch wiki, https://www.familysearch.org/en/wiki/. It says when civil registration began and where the older books are.
 2. For Europe, look at this list of 95 archives in 29 countries, most of them free: https://theancestorhunt.com/blog/95-european-digital-archives-for-free-genealogy-records/ ✓. It is a lead: open the official site of each one before you recommend it, as some charge, ask for an account or show only a part.
-3. Search the web **in the country's language**: "civil registers online", "parish books online", with the region.
-4. Answer four questions: since when are there civil registers, which religion's books come before, who keeps them, and how many years are closed for privacy.
-5. If the town's registers are not online, try what mentions the same people: censuses, draft lists, notaries, newspapers, passenger lists, cemeteries, and the records of brothers and sisters.
-6. If nothing is left online, prepare the request to the archive or the parish and let the person decide.
-7. Note in `tree/research.md` what you checked, with the date.
+3. For peoples and countries that this guide barely covers (Eastern Europe, the Balkans, Jewish, Irish, Armenian, Arab, African, Asian, Indigenous, Latin American or enslaved families), read the page that fits in https://github.com/ItIsCuthNotCup/genealogy-agent-skills ○. Each folder has a `SKILL.md` that explains how names, borders and records work there, and which archives to look at. Use it **only as reading**: do not install it or run its programs, which nobody has tested here, keep to the rules of this repository, and open the official site before you trust what it says.
+4. Search the web **in the country's language**: "civil registers online", "parish books online", with the region.
+5. Answer four questions: since when are there civil registers, which religion's books come before, who keeps them, and how many years are closed for privacy.
+6. If the town's registers are not online, try what mentions the same people: censuses, draft lists, notaries, newspapers, passenger lists, cemeteries, and the records of brothers and sisters.
+7. If nothing is left online, prepare the request to the archive or the parish and let the person decide.
+8. Note in `tree/research.md` what you checked, with the date.
 
 ## Branches that moved
 

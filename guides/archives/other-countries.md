@@ -11,6 +11,8 @@ The first doors for countries without a guide of their own. Each entry has a mar
 5. Learn how names work there: patronymics, farm names, a wife's surname, changes of alphabet, changes of border and language.
 6. Write what you find in `tree/research.md`, saying what you checked.
 
+For the peoples and countries that have only a line here, there is also a public collection of guides, to be used as reading and with care: step 3 of [the table by country](README.md#if-the-country-is-not-here-or-its-archive-falls-short).
+
 ## Everywhere
 
 - **FamilySearch**, https://www.familysearch.org: indexes, images and full-text search over about two billion records. Free account; some images only in its centres. **[checked]**
