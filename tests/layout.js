@@ -9,6 +9,12 @@ const wrong = [];
 for (const id of PEOPLE.keys()) {
   const cards = arrange(id).items, drawn = new Set(cards.map(c => c.id));
   for (const other of relativesOf(id).keys()) if (!drawn.has(other)) wrong.push(`${other} is missing from the tree of ${id}`);
+  const couples = new Map();
+  for (const l of arrange(id).lines) if (l.pair && l.to.length === 0) {
+    const pair = l.pair.map(x => cards.find(c => c.up === l.up && Math.abs(c.x - x) < 0.001)?.id).sort().join(' + ');
+    couples.set(pair, (couples.get(pair) ?? 0) + 1);
+  }
+  for (const [pair, times] of couples) if (times > 1) wrong.push(`${pair} are drawn ${times} times in the tree of ${id}`);
   const rows = new Map();
   for (const c of cards) rows.set(c.up, [...(rows.get(c.up) ?? []), c.x]);
   for (const [up, xs] of rows) xs.sort((a, b) => a - b).forEach((x, i) => { if (i && x - xs[i - 1] < 0.999) wrong.push(`two cards overlap in row ${up} of the tree of ${id}`); });

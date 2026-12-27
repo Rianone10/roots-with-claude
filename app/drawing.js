@@ -34,13 +34,14 @@ function arrange(focus, { side, siblings = true } = {}) {
   /** Someone with their partners beside and everybody who comes from them below, at x = 0 */
   const down = (id, role) => {
     const again = role !== 'focus' && (drawn.has(id) || direct.has(id));
+    // Already there beside a partner: that couple is not drawn twice, only what is new
+    const met = role !== 'focus' && beside.has(id), there = x => drawn.has(x) || beside.has(x) || direct.has(x);
     drawn.add(id);
-    let block = { items: [{ id, x: 0, up: 0, role, again }], lines: [], reach: new Map([[0, [0, 0]]]) };
+    let block = { items: [{ id, x: 0, up: 0, role, again: again || met }], lines: [], reach: new Map([[0, [0, 0]]]) };
     if (again) return block;
     // The first partner to the right, the second to the left, and the rest further to the right
-    const spots = [1, -1, 2, 3, 4, 5, 6, 7, 8, 9], partners = partnersOf(id).slice(0, spots.length), groups = [];
-    // Cousins who married: whoever was already there as a partner brings only the children not yet drawn
-    const kids = childrenOf(id).filter(k => !beside.has(id) || !drawn.has(k));
+    const spots = [1, -1, 2, 3, 4, 5, 6, 7, 8, 9], partners = partnersOf(id).filter(x => !met || !there(x)).slice(0, spots.length), groups = [];
+    const kids = childrenOf(id).filter(k => !met || !drawn.has(k));
     partners.forEach((other, i) => {
       const x = spots[i], pair = x < 0 ? [x, 0] : [x - 1, x];
       block = join(block, { items: [{ id: other, x, up: 0, role: role === 'side' ? 'side' : 'partner', again: drawn.has(other) || beside.has(other) || direct.has(other) }], lines: [{ x: (pair[0] + pair[1]) / 2, up: 0, to: [], pair }], reach: new Map([[0, [x, x]]]) });

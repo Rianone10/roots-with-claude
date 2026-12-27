@@ -96,6 +96,10 @@ class Pages(Case):
             (self.folder / f"tree/people/{pid}.json").write_text(json.dumps({"name": name, "surname": "Gil"}), encoding="utf-8")
         self.change("people/rosa-gil", partners=[{"id": "ramon-montero"}])   # another marriage of an ancestor
         self.change("people/berta-gil", partners=[{"id": "milagros-montero"}])   # the partner of a great-aunt
+        # Two brothers who marry two sisters: that couple comes out once
+        self.change("people/bruno-ferrando", partners=[{"id": "odile-lefevre"}])
+        card = {"name": "Odile", "surname": "Lefèvre", "father": "gaston-lefevre", "mother": "marguerite-perrin", "parents": "family"}
+        (self.folder / "tree/people/odile-lefevre.json").write_text(json.dumps(card), encoding="utf-8")
         self.run_tool("build", "--single")
         done = subprocess.run(["node", str(HOME / "tests/layout.js"), str(self.folder / "out/tree.html")], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
