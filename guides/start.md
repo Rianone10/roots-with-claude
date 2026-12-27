@@ -120,5 +120,6 @@ There is one tree for everybody: the page they already have, with the records an
 1. Call `privacy-guard` on the finished page.
 2. Show the person what their relatives will see: the living without dates, and which records stay out and why (`build` lists them).
 3. They open it themselves, with the Share button of the artifact. Tell them that, depending on their plan, that means anybody with the link.
+4. If some relatives do not use Claude, **offer the website with a family password**: [`family-link.md`](family-link.md). It is free and optional.
 
 Each relative can choose their own name at the top and see the tree from there.

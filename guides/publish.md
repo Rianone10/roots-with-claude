@@ -57,4 +57,4 @@ At the end it looks at the result again, and it does not write the page if somet
 
 What it cannot see is inside the images: a certificate of somebody dead may name a son who is alive. Link that record to him, or put `"private": true` on it.
 
-The page is born private. The person opens it to others, with the Share button, when they want: see the last step of [`start.md`](start.md). If they want to see the dates of the living and the notes, `build --single --private` makes `out/private.html`, a file only for them that is not published.
+The page is born private. The person opens it to others, with the Share button, when they want: see the last step of [`start.md`](start.md). For relatives without Claude there is also a website with a password: [`family-link.md`](family-link.md). If they want to see the dates of the living and the notes, `build --single --private` makes `out/private.html`, a file only for them that is not published.

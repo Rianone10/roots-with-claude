@@ -18,6 +18,7 @@ One HTML file with everything inside, no libraries and no connection needed. `to
 What was decided, and why:
 
 - An empty tree has a page too, with the places that the answers will fill: the person has their link before the first question.
+- `app/worker.js` is the door of the website for relatives without Claude (`tree.py web`). It serves nothing without the password, and `tests/door.mjs` checks it.
 - There is one page for the whole family, with every record and its images, and without data of the living. Two copies were a source of mistakes.
 - It opens at the home page, with a large selector of the person. Everything else follows that person. Two figures come first: everybody in the tree, and the direct ancestors of that person, each one counted once. There are no buttons that repeat the menu.
 - **Origins**: each parent counts for half. Each line counts for the oldest birthplace known in it. It is striped if a link is probable or the place is deduced. It is not DNA.

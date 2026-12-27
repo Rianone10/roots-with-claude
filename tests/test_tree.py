@@ -7,6 +7,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path
@@ -102,6 +103,34 @@ class Pages(Case):
         (self.folder / "tree/people/odile-lefevre.json").write_text(json.dumps(card), encoding="utf-8")
         self.run_tool("build", "--single")
         done = subprocess.run(["node", str(HOME / "tests/layout.js"), str(self.folder / "out/tree.html")], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+
+class Web(Case):
+    """The website of the family: the same page as always, and nothing of it without the password."""
+
+    def test_only_the_shared_page_goes_in(self):
+        said = self.run_tool("web")[1]
+        with zipfile.ZipFile(self.folder / "out/web.zip") as pack:
+            names, page, door = set(pack.namelist()), pack.read("index.html").decode(), pack.read("_worker.js").decode()
+        self.assertEqual(page, (self.folder / "out/page/index.html").read_text(encoding="utf-8"))
+        self.assertTrue(all(n in ("index.html", "_worker.js") or n.startswith("img/") for n in names), names)
+        password = re.search(r"password: (\S+)", said)[1]
+        for text in (page, door):
+            self.assertNotIn(password, text)
+        self.assertNotIn("{{", door)
+
+    def test_the_password_stays_until_it_is_renewed(self):
+        first, again, new = (re.search(r"password: (\S+)", self.run_tool("web", *more)[1])[1] for more in ((), (), ("--new-password",)))
+        self.assertEqual(first, again)
+        self.assertNotEqual(first, new)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_the_door(self):
+        password = re.search(r"password: (\S+)", self.run_tool("web")[1])[1]
+        with zipfile.ZipFile(self.folder / "out/web.zip") as pack:
+            (self.folder / "door.mjs").write_bytes(pack.read("_worker.js"))
+        done = subprocess.run(["node", str(HOME / "tests/door.mjs"), str(self.folder / "door.mjs"), password], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
 

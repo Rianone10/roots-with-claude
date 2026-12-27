@@ -38,7 +38,7 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 - **Un mapa** de nacimientos, una **cronología** junto a la historia y un abanico con los huecos por llenar.
 - **Una imagen o un PDF** para imprimir.
 - **Cada dato con su documento**, y una etiqueta visible en los dudosos.
-- **Un solo árbol para compartir con toda la familia**, con las imágenes de las actas y sin las fechas de las personas vivas. Cada uno elige su nombre y lo ve desde ahí.
+- **Un solo árbol para compartir con toda la familia**, con las imágenes de las actas y sin las fechas de las personas vivas. Cada uno elige su nombre y lo ve desde ahí. Si alguno no usa Claude, también puede ser una web gratuita con contraseña para la familia.
 
 ## Cómo se ve
 

@@ -38,7 +38,7 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 - **A map** of births, a **timeline** next to history, and a fan with the gaps still to fill.
 - **An image or a PDF** ready to print.
 - **Every fact with its record**, and a visible tag on the doubtful ones.
-- **One tree to share with the whole family**, with the images of the records and without the dates of the living. Each one chooses their name and sees it from there.
+- **One tree to share with the whole family**, with the images of the records and without the dates of the living. Each one chooses their name and sees it from there. If some do not use Claude, it can also be a free website with a family password.
 
 ## What it looks like
 

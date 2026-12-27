@@ -225,5 +225,8 @@
  "whoIsSeen": "Quién se ve",
  "whichSide": "Qué rama",
  "centreOn": "Centrar en {name}",
- "fitAll": "Verlo entero"
+ "fitAll": "Verlo entero",
+ "web.password": "Contraseña de la familia",
+ "web.enter": "Entrar",
+ "web.wrong": "Esa no es la contraseña. Prueba otra vez."
 }

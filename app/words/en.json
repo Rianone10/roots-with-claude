@@ -225,5 +225,8 @@
  "whoIsSeen": "Who is seen",
  "whichSide": "Which side",
  "centreOn": "Centre on {name}",
- "fitAll": "See it whole"
+ "fitAll": "See it whole",
+ "web.password": "Family password",
+ "web.enter": "Enter",
+ "web.wrong": "That is not the password. Try again."
 }

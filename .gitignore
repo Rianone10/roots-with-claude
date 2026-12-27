@@ -2,5 +2,7 @@
 # In a PRIVATE copy, delete the line of tree/ to keep its history.
 /tree/
 /out/
+# The password of the website for relatives
+web.json
 __pycache__/
 .DS_Store

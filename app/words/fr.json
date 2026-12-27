@@ -225,5 +225,8 @@
  "whoIsSeen": "Qui l’on voit",
  "whichSide": "Quel côté",
  "centreOn": "Centrer sur {name}",
- "fitAll": "Tout voir"
+ "fitAll": "Tout voir",
+ "web.password": "Mot de passe de la famille",
+ "web.enter": "Entrer",
+ "web.wrong": "Ce n’est pas le bon mot de passe. Réessayez."
 }

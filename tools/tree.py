@@ -6,6 +6,7 @@
   python3 tools/tree.py build --single           out/tree.html, the page of the family, with the images inside
   python3 tools/tree.py build                    the same in out/page/, with the images in img/, if they are many
   python3 tools/tree.py build --private          with the dates of the living and the notes too, only for its owner
+  python3 tools/tree.py web                      out/web.zip, the page with a password, for a website of the family
   python3 tools/tree.py serve                    see out/page in the browser
   python3 tools/tree.py find TEXT                people and records that mention a text
   python3 tools/tree.py missing                  which ancestors come next, and what to look for
@@ -19,13 +20,16 @@ import argparse
 import base64
 import datetime
 import functools
+import hashlib
 import http.server
 import json
 import mimetypes
 import re
+import secrets
 import shutil
 import sys
 import unicodedata
+import zipfile
 from pathlib import Path
 
 HOME = Path(__file__).resolve().parent.parent
@@ -476,6 +480,42 @@ def build(tree, out, single=False, private=False):
     return folder / "index.html", left_out
 
 
+WEB_FILES, WEB_MOST = 1000, 25 * 1024 * 1024  # what Cloudflare takes when the files are dropped on its page
+EASY = "abcdefghjkmnpqrstuvwxyz23456789"  # without the letters and figures that look alike
+
+
+def web_key(tree, renew=False):
+    """The password of the family's website, in tree/web.json. It stays the same from one update to the next."""
+    path = tree.folder / "web.json"
+    if renew or not path.is_file():
+        word = "-".join("".join(secrets.choice(EASY) for _ in range(4)) for _ in range(2))
+        write_json(path, {"password": word, "salt": secrets.token_hex(16), "pass": secrets.token_hex(32)})
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def web(tree, out, renew=False):
+    """(zip, password, records left out). The page for everybody, never the private one, behind a password."""
+    index, left_out = build(tree, out)
+    key, language = web_key(tree, renew), tree.settings.get("language", "en")
+    words = json.loads((HOME / "app" / "words" / f"{language}.json").read_text(encoding="utf-8"))
+    parts = {
+        "hash": hashlib.sha256((key["salt"] + key["password"].lower().replace("-", "")).encode()).hexdigest(),
+        "salt": key["salt"], "pass": key["pass"],
+        "words": {"language": language, "title": words["title"], **{k: words["web." + k] for k in ("password", "enter", "wrong")}},
+    }
+    door = re.sub(r"\{\{(\w+)\}\}", lambda m: json.dumps(parts[m.group(1)], ensure_ascii=False), (HOME / "app" / "worker.js").read_text(encoding="utf-8"))
+    files = [index] + [path for path in sorted((index.parent / "img").rglob("*")) if path.is_file()]
+    large = [path.name for path in files if path.stat().st_size > WEB_MOST]
+    if large or len(files) >= WEB_FILES:
+        raise SystemExit(f"Cloudflare takes up to {WEB_FILES} files of 25 MiB: there are {len(files) + 1}. Too large: {', '.join(large) or 'none'}")
+    target = out / "web.zip"
+    with zipfile.ZipFile(target, "w", zipfile.ZIP_DEFLATED) as pack:
+        pack.writestr("_worker.js", door)
+        for path in files:
+            pack.write(path, path.relative_to(index.parent).as_posix())
+    return target, key["password"], left_out
+
+
 # ---------------------------------------------------------------- what to look for
 
 def missing(tree):
@@ -720,6 +760,7 @@ def main(argv=None):
     making = commands.add_parser("build")
     making.add_argument("--single", action="store_true", help="one file, with the images inside")
     making.add_argument("--private", action="store_true", help="with the living and the notes: never to be shared")
+    commands.add_parser("web").add_argument("--new-password", action="store_true", help="everybody will have to type it again")
     commands.add_parser("serve").add_argument("--port", type=int, default=8800)
     commands.add_parser("find").add_argument("text")
     commands.add_parser("missing")
@@ -759,6 +800,15 @@ def main(argv=None):
             where = tree.settings.get("page")
             print(f"now publish it again at {where}" if where else
                   "not published yet: see guides/publish.md, and write its link as «page» in settings.json")
+    elif args.command == "web":
+        if not report(tree):
+            return 1
+        target, password, left_out = web(tree, out, args.new_password)
+        for sid, why in sorted(left_out.items()):
+            print(f"not on the page: sources/{sid} ({why})")
+        print(target)
+        print(f"password: {password}")
+        print("the person uploads it: see guides/family-link.md")
     elif args.command == "find":
         print("\n".join(find(tree, args.text)) or "nothing found")
     elif args.command == "missing":
