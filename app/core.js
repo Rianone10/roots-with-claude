@@ -73,6 +73,7 @@ const go = change => { location.hash = address(change); };
 const ICONS = {
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', tree: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
   fan: 'M3 18a9 9 0 0118 0zM8 18a4 4 0 018 0M12 9v5', time: 'M3 6h10M7 12h12M5 18h8', map: 'M12 21s7-6.2 7-11.5a7 7 0 00-14 0C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+  here: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 16a4 4 0 100-8 4 4 0 000 8z', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',
   records: 'M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6', search: 'M11 18a7 7 0 100-14 7 7 0 000 14zM16 16l5 5', image: 'M12 4v11M8 11l4 4 4-4M4 17v3h16v-3',
 };
 const icon = name => el('span.icon', { 'aria-hidden': 'true', html: `<svg viewBox="0 0 24 24"><path d="${ICONS[name]}"/></svg>` });

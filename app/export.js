@@ -74,16 +74,14 @@ async function saveFile(name, blob) {
 function openPoster(start = {}) {
   const choice = { side: start.side, reach: start.reach ?? 'all', poster: true }, focus = state.focus;
   let scene, busy = false;
-  const status = el('p', { role: 'status' }), stage = el('div.stage'), chips = el('div.chips');
+  const status = el('p', { role: 'status' }), stage = el('div.stage'), who = el('div.who-seen');
   const mover = movable(stage);
   const redraw = () => {
-    scene = compose(focus, choice);
+    scene = compose(focus, { ...choice, side: sideOf(choice, focus) });
     stage.replaceChildren(el('div.sheet', { style: { width: scene.w + 'px', height: scene.h + 'px' }, html: `<svg width="${scene.w}" height="${scene.h}" viewBox="0 0 ${scene.w} ${scene.h}" role="img">${toSvg(scene)}</svg>` }));
     mover.content(scene.w, scene.h);
     mover.fit();
-    const chip = (label, on, act) => el('button.chip', { type: 'button', 'aria-pressed': String(on), onclick: () => { act(); redraw(); } }, label);
-    chips.replaceChildren(
-      ...reachChips(choice, chip), ...sideChips(choice, focus, chip));
+    who.replaceChildren(...whoChoices(choice, focus, redraw).filter(Boolean));
   };
   const save = async kind => {
     if (busy) return;
@@ -105,7 +103,7 @@ function openPoster(start = {}) {
     busy = false;
   };
   const frame = el('div.poster', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('image') },
-    el('div.poster-head', {}, chips, el('button.round.close', { type: 'button', 'aria-label': t('close'), onclick: closeOver }, '×')),
+    el('div.poster-head', {}, who, el('button.round.close', { type: 'button', 'aria-label': t('close'), onclick: closeOver }, '×')),
     stage,
     el('div.poster-foot', {}, status, el('button.button', { type: 'button', onclick: () => save('png') }, t('savePng')), el('button.button.main', { type: 'button', onclick: () => save('pdf') }, t('savePdf'))));
   showOver(frame);

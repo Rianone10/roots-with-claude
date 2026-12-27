@@ -45,7 +45,7 @@ function movable(frame, { most = 4, onmove } = {}) {
     show(cx, cy, wanted) { scale = Math.min(most, Math.max(least(), wanted)); x = frame.clientWidth / 2 - cx * scale; y = frame.clientHeight / 2 - cy * scale; apply(); },
   };
 }
-const zoomButtons = mover => el('div.zoom', {},
+const zoomButtons = (mover, ...more) => el('div.zoom', {}, more,
   el('button.round', { type: 'button', 'aria-label': t('zoomIn'), onclick: () => mover.zoom(1.4) }, '+'),
   el('button.round', { type: 'button', 'aria-label': t('zoomOut'), onclick: () => mover.zoom(1 / 1.4) }, '−'));
 
@@ -69,7 +69,8 @@ function originsBox(id) {
     el('ul', {}, shares.map(s => el('li', {}, el('i.dot', { style: { '--c': regionColor(s.region) } }),
       el('span', {}, label(s), s.probable > 0.0005 && el('small', {}, t('ofItProbable', { share: percent(s.probable) }))), el('strong', {}, percent(s.share))))));
 }
-function picker() {
+/** Everybody as options of a selector: first those close to the owner of the tree, then the rest by surname */
+function peopleOptions() {
   const main = DATA.settings.main, close = new Set([main, ...partnersOf(main), ...childrenOf(main), ...siblingsOf(main)]);
   for (const p of parentsOf(main)) {
     for (const x of [p, ...siblingsOf(p)]) [x, ...partnersOf(x), ...childrenOf(x)].forEach(y => close.add(y));
@@ -77,9 +78,9 @@ function picker() {
   }
   const option = id => el('option', { value: id, selected: id === state.focus }, fullName(id) + (birthYear(id) ? ` (${birthYear(id)})` : ''));
   const rest = [...PEOPLE.keys()].filter(x => !close.has(x)).sort((a, b) => simple(person(a).surname || '').localeCompare(simple(person(b).surname || '')) || byAge(a, b));
-  return el('label.picker', {}, el('span', {}, t('pick')), el('div.chosen', {}, el('strong', { 'aria-hidden': 'true' }, fullName(state.focus)), el('select', { onchange: e => go({ focus: e.target.value }) },
-    el('optgroup', { label: t('pickNear') }, [...close].filter(x => PEOPLE.has(x)).map(option)), rest.length > 0 && el('optgroup', { label: t('pickRest') }, rest.map(option)))));
+  return [el('optgroup', { label: t('pickNear') }, [...close].filter(x => PEOPLE.has(x)).map(option)), rest.length > 0 && el('optgroup', { label: t('pickRest') }, rest.map(option))];
 }
+const picker = () => el('label.picker', {}, el('span', {}, t('pick')), el('div.chosen', {}, el('strong', { 'aria-hidden': 'true' }, fullName(state.focus)), el('select', { onchange: e => go({ focus: e.target.value }) }, peopleOptions())));
 /** Before the first person: the page is already there, with the places that the answers will fill */
 function welcomePage() {
   return el('div.home.welcome', {}, heading(t('welcome'), t('welcomeLead')),
@@ -111,33 +112,36 @@ function homePage() {
 }
 
 /* --- Tree */
-/** Direct ancestors, direct descendants or everybody. Asking for one while the other is on gives everybody: both are the whole tree */
-const reachChips = (choice, chip) => ['up', 'down', 'all'].map(r => chip(t('reach.' + r), choice.reach === r, () => {
-  choice.reach = (choice.reach === 'up' && r === 'down') || (choice.reach === 'down' && r === 'up') ? 'all' : r;
-  if (choice.reach === 'down') choice.side = undefined;
-}));
-/** Father's or mother's side, which only make sense with ancestors in the drawing */
-const sideChips = (choice, id, chip) => {
-  const roles = choice.reach === 'down' ? [] : ['father', 'mother'].filter(r => PEOPLE.has(person(id)[r]));
-  return roles.length ? [chip(t('bothSides'), !choice.side, () => { choice.side = undefined; }), ...roles.map(r => chip(t('side.' + r), choice.side === r, () => { choice.side = r; }))] : [];
-};
+/** One of a few options: joined buttons, or a selector where they do not fit. `options` are [value, words] */
+function choiceOf(label, options, value, act, compact) {
+  if (compact) return el('select.pick', { 'aria-label': label, onchange: e => act(e.target.value) }, options.map(([v, words]) => el('option', { value: v, selected: v === value }, words)));
+  return el('div.joined', { role: 'group', 'aria-label': label }, options.map(([v, words]) => el('button', { type: 'button', 'aria-pressed': String(v === value), onclick: () => act(v) }, words)));
+}
+/** Who is seen: how much of the family, and which side. The tree and its image have the same two choices */
+function whoChoices(choice, id, redraw) {
+  const compact = isPhone(), roles = choice.reach === 'down' ? [] : ['father', 'mother'].filter(r => PEOPLE.has(person(id)[r]));
+  // With buttons, asking for ancestors while the descendants are on, or the other way round, gives both: the whole tree
+  const reach = r => { choice.reach = !compact && choice.reach !== 'all' && r !== choice.reach ? 'all' : r; redraw(); };
+  return [choiceOf(t('whoIsSeen'), ['up', 'down', 'all'].map(r => [r, t('reach.' + r)]), choice.reach, reach, compact),
+    roles.length > 0 && choiceOf(t('whichSide'), [['', t('bothSides')], ...roles.map(r => [r, t('side.' + r)])], sideOf(choice, id) ?? '', r => { choice.side = r || undefined; redraw(); }, compact)];
+}
+/** The side chosen, if this person has it and there are ancestors to see. It is kept for when there are */
+const sideOf = (choice, id) => (choice.reach !== 'down' && PEOPLE.has(person(id)[choice.side]) ? choice.side : undefined);
 const tree = { side: undefined, reach: 'all', doubts: false, mode: null };
 function treePage() {
   const id = state.focus, mode = tree.mode ?? (isPhone() ? 'list' : 'drawing');
-  if (tree.side && !PEOPLE.has(person(id)[tree.side])) tree.side = undefined;
-  const set = change => () => { Object.assign(tree, change); render(); if (change.mode) opening(); };
-  const chip = (label, on, change) => el('button.chip', { type: 'button', 'aria-pressed': String(on), onclick: set(change) }, label);
-  const act = (label, on, change) => el('button.chip', { type: 'button', 'aria-pressed': String(on), onclick: () => { change(); render(); } }, label);
-  const tools = el('div.tools', {},
-    el('div.chips', {}, chip(t('list'), mode === 'list', { mode: 'list' }), chip(t('drawing'), mode === 'drawing', { mode: 'drawing' }), chip(t('bySurname'), mode === 'names', { mode: 'names' })),
-    el('div.chips', {}, reachChips(tree, act)), el('div.chips', {}, sideChips(tree, id, act)),
-    toggle(t('showDoubts'), tree.doubts, set({ doubts: !tree.doubts })),
-    id !== DATA.settings.main && PEOPLE.has(DATA.settings.main) && el('a.chip', { href: address({ focus: DATA.settings.main }) }, t('backTo', { name: firstName(DATA.settings.main) })),
-    el('button.chip', { type: 'button', onclick: () => openPoster({ side: tree.side, reach: tree.reach }) }, icon('image'), t('image')));
-  return el('div.treepage', {}, el('h1.quiet', {}, t('poster.title', { name: fullName(id) })), tools, mode === 'list' ? treeList(id) : mode === 'names' ? treeNames(id) : treeDrawing(id));
+  const views = [['list', t('list')], ['drawing', t('drawing')], ['names', t('bySurname')]];
+  return el('div.treepage', {}, el('h1.unseen', {}, t('poster.title', { name: fullName(id) })),
+    el('div.tools', {},
+      el('select.pick.whose', { 'aria-label': t('pick'), onchange: e => go({ focus: e.target.value }) }, peopleOptions()),
+      el('div.views', {}, choiceOf(t('tree'), views, mode, m => { tree.mode = m; render(); opening(); }),
+        el('button.tool', { type: 'button', 'aria-label': t('image'), title: t('image'), onclick: () => openPoster({ side: sideOf(tree, id), reach: tree.reach }) }, icon('image'), el('span', {}, t('image')))),
+      el('div.who-seen', {}, whoChoices(tree, id, render))),
+    mode === 'list' ? treeList(id) : mode === 'names' ? treeNames(id) : treeDrawing(id),
+    el('div.under', {}, toggle(t('showDoubts'), tree.doubts, () => { tree.doubts = !tree.doubts; render(); })));
 }
 function treeDrawing(id) {
-  const scene = compose(id, { side: tree.side, reach: tree.reach, doubtsOnly: tree.doubts });
+  const scene = compose(id, { side: sideOf(tree, id), reach: tree.reach, doubtsOnly: tree.doubts });
   const stage = el('div.stage', { role: 'group', 'aria-label': t('tree') }), rail = el('div.rail');
   const mover = movable(stage, { most: 3, onmove: at => {
     rail.replaceChildren(...scene.labels.map(l => el('div', { style: { top: at.y + l.y * at.scale + 'px', height: CARD.row * at.scale + 'px' } }, el('strong', {}, l.name), at.scale > 0.35 && l.known.split('\n').filter(Boolean).map(s => el('span', {}, s)))));
@@ -148,8 +152,10 @@ function treeDrawing(id) {
   const own = scene.cards.find(c => c.id === id);
   const close = scene.cards.filter(c => c.y === own.y).map(c => c.x + CARD.w / 2), ends = [Math.min(...close), Math.max(...close)];
   if (ends[1] - ends[0] > 700) ends.fill(own.x + CARD.w / 2);
-  requestAnimationFrame(() => mover.show((ends[0] + ends[1]) / 2, own.y + CARD.h / 2 - Math.min(own.y, stage.clientHeight * 0.38), isPhone() ? 0.7 : 0.95));
-  return el('div.board.railed', {}, rail, stage, zoomButtons(mover));
+  const home = () => mover.show((ends[0] + ends[1]) / 2, own.y + CARD.h / 2 - Math.min(own.y, stage.clientHeight * 0.38), isPhone() ? 0.7 : 0.95);
+  requestAnimationFrame(home);
+  const small = (name, label, act) => el('button.round', { type: 'button', 'aria-label': label, title: label, onclick: act }, icon(name));
+  return el('div.board.railed', {}, rail, stage, zoomButtons(mover, small('here', t('centreOn', { name: firstName(id) }), home), small('fit', t('fitAll'), () => mover.fit())));
 }
 /** Each generation in a band, couples side by side: made to be read with a thumb */
 function personTile(x, id) {
@@ -159,7 +165,7 @@ function personTile(x, id) {
 }
 /** The same people as the drawing, by surname: those with more ancestors and descendants first, and the ways of writing one surname together */
 function treeNames(id) {
-  const plan = arrange(id, { side: tree.side, reach: tree.reach }), groups = new Map(), near = new Set(plan.items.filter(i => ['focus', 'line', 'down'].includes(i.role)).map(i => i.id));
+  const plan = arrange(id, { side: sideOf(tree, id), reach: tree.reach }), groups = new Map(), near = new Set(plan.items.filter(i => ['focus', 'line', 'down'].includes(i.role)).map(i => i.id));
   for (const x of new Set(plan.items.map(i => i.id))) {
     const names = person(x).surname ? [person(x).surname, ...spellingsOf(x)] : [], key = names.map(simple).sort().join('/');
     const group = groups.get(key) ?? groups.set(key, { key, names: new Set(), line: [], sides: [] }).get(key);
@@ -169,7 +175,7 @@ function treeNames(id) {
   const title = g => [...g.names].join(' / ') || t('noSurname');
   const all = [...groups.values()].sort((a, b) => b.line.length - a.line.length || b.sides.length - a.sides.length || title(a).localeCompare(title(b)));
   if (!groups.has(tree.surname)) tree.surname = undefined;
-  const choice = el('select.surnames', { 'aria-label': t('bySurname'), onchange: e => { tree.surname = e.target.value === '*' ? undefined : e.target.value; render(); } },
+  const choice = el('select.pick.surnames', { 'aria-label': t('bySurname'), onchange: e => { tree.surname = e.target.value === '*' ? undefined : e.target.value; render(); } },
     el('option', { value: '*' }, `${t('allSurnames')} (${all.length})`), [...all].sort((a, b) => title(a).localeCompare(title(b))).map(g => el('option', { value: g.key, selected: g.key === tree.surname }, `${title(g)} (${g.line.length + g.sides.length})`)));
   return el('div', {}, choice, el('div.bands', {}, all.filter(g => tree.surname === undefined || g.key === tree.surname).map(g => el('section.band', {},
     el('header', {}, el('h2', {}, title(g)), el('span', {}, number(g.line.length + g.sides.length))),
@@ -177,8 +183,8 @@ function treeNames(id) {
     g.sides.length > 0 && el('ul.people.columns', {}, g.sides.sort(byAge).map(x => el('li', {}, personLink(x, [relationText(x, id), lifeText(x)].filter(Boolean).join(' · ')))))))));
 }
 function treeList(id) {
-  const plan = arrange(id, { side: tree.side, reach: tree.reach }), sidesOf = up => [...new Set(plan.items.filter(i => i.up === up && i.role === 'side').map(i => i.id))].filter(x => !ancestorsOf(id).has(x));
-  const rows = [], known = new Map(coverage(id, tree.side).map(r => [r.up, r]));
+  const plan = arrange(id, { side: sideOf(tree, id), reach: tree.reach }), sidesOf = up => [...new Set(plan.items.filter(i => i.up === up && i.role === 'side').map(i => i.id))].filter(x => !ancestorsOf(id).has(x));
+  const rows = [], known = new Map(coverage(id, sideOf(tree, id)).map(r => [r.up, r]));
   const tile = x => personTile(x, id);
   const band = (up, content, sides) => {
     const r = known.get(up), left = r ? r.total - r.known - r.probable : 0;
@@ -186,7 +192,7 @@ function treeList(id) {
       sides.length > 0 && el('details', {}, el('summary', {}, `${t('sides')} (${sides.length})`), el('ul.people', {}, sides.map(x => el('li', {}, personLink(x, relationText(x, id)))))), left > 0 && el('p.note', {}, t('left', { n: number(left) })));
   };
   const couple = pair => el('div.couple', {}, pair.map(tile));
-  if (tree.reach !== 'down') for (const { up, columns } of generations(id, tree.side)) {
+  if (tree.reach !== 'down') for (const { up, columns } of generations(id, sideOf(tree, id))) {
     rows.unshift(band(up, columns.length > 1 ? el('div.columns2', {}, columns.map(pairs => el('div', {}, pairs.map(couple)))) : el('div.couples', {}, columns[0].map(couple)), sidesOf(up)));
   }
   const own = [tree.reach === 'up' ? [id] : [id, ...partnersOf(id)]];

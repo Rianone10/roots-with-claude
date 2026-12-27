@@ -38,7 +38,6 @@
  "showDoubts": "Souligner les doutes",
  "list": "Générations",
  "drawing": "Dessin",
- "backTo": "Revenir à {name}",
  "image": "Image ou PDF",
  "savePng": "Enregistrer l’image",
  "savePdf": "Enregistrer le PDF",
@@ -222,5 +221,9 @@
  "reach.up": "Ancêtres directs",
  "reach.down": "Descendants directs",
  "reach.all": "Arbre complet",
- "bothSides": "Les deux côtés"
+ "bothSides": "Les deux côtés",
+ "whoIsSeen": "Qui l’on voit",
+ "whichSide": "Quel côté",
+ "centreOn": "Centrer sur {name}",
+ "fitAll": "Tout voir"
 }

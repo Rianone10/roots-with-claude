@@ -38,7 +38,6 @@
  "showDoubts": "Highlight doubts",
  "list": "Generations",
  "drawing": "Drawing",
- "backTo": "Back to {name}",
  "image": "Image or PDF",
  "savePng": "Save image",
  "savePdf": "Save PDF",
@@ -222,5 +221,9 @@
  "reach.up": "Direct ancestors",
  "reach.down": "Direct descendants",
  "reach.all": "Whole tree",
- "bothSides": "Both sides"
+ "bothSides": "Both sides",
+ "whoIsSeen": "Who is seen",
+ "whichSide": "Which side",
+ "centreOn": "Centre on {name}",
+ "fitAll": "See it whole"
 }
