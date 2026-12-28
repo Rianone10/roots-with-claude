@@ -54,6 +54,8 @@
  "poster.since": "depuis {year}",
  "poster.legend": "Cartes pleines : ancêtres directs. Avec bordure : le reste de la famille. ✶ naissance, † décès",
  "gen.up1": "Parents",
+ "gen.up1uncles": "Parents, oncles et tantes",
+ "gen.up1cousins": "Parents, oncles, tantes et cousins des parents",
  "gen.up2": "Grands-parents",
  "gen.up3": "Arrière-grands-parents",
  "gen.up4": "Arrière-arrière-grands-parents",

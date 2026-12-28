@@ -188,7 +188,7 @@ function treeList(id) {
   const tile = x => personTile(x, id);
   const band = (up, content, sides) => {
     const r = known.get(up), left = r ? r.total - r.known - r.probable : 0;
-    return el('section', { class: up ? 'band' : 'band own' }, el('header', {}, el('h2', {}, capital(generationName(up, id))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), content,
+    return el('section', { class: up ? 'band' : 'band own' }, el('header', {}, el('h2', {}, capital(generationName(up, id, plan.items))), r && el('span', {}, coverageText(r).replace('\n', ' · '))), content,
       sides.length > 0 && el('details', {}, el('summary', {}, `${t('sides')} (${sides.length})`), el('ul.people', {}, sides.map(x => el('li', {}, personLink(x, relationText(x, id)))))), left > 0 && el('p.note', {}, t('left', { n: number(left) })));
   };
   const couple = pair => el('div.couple', {}, pair.map(tile));

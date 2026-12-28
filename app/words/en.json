@@ -54,6 +54,8 @@
  "poster.since": "since {year}",
  "poster.legend": "Filled cards: direct ancestors. Outlined: the rest of the family. ✶ birth, † death",
  "gen.up1": "Parents",
+ "gen.up1uncles": "Parents, aunts and uncles",
+ "gen.up1cousins": "Parents, aunts, uncles and parents’ cousins",
  "gen.up2": "Grandparents",
  "gen.up3": "Great-grandparents",
  "gen.up4": "Great-great-grandparents",

@@ -54,6 +54,8 @@
  "poster.since": "dal {year}",
  "poster.legend": "Schede piene: antenati diretti. Con bordo: il resto della famiglia. ✶ nascita, † morte",
  "gen.up1": "Genitori",
+ "gen.up1uncles": "Genitori e zii",
+ "gen.up1cousins": "Genitori, zii e procugini",
  "gen.up2": "Nonni",
  "gen.up3": "Bisnonni",
  "gen.up4": "Trisnonni",

@@ -124,8 +124,14 @@ function wrap(text, style, max, most = 3) {
 const capital = text => text.charAt(0).toUpperCase() + text.slice(1);
 const doubtLabel = d => t('doubt.' + d.kind) + (d.kind === 'record' ? '' : '?');
 
-function generationName(up, focus) {
+/** The row of the parents says who else is drawn in it (`items`): their brothers and sisters, and their cousins */
+function generationName(up, focus, items = []) {
   if (up === 0) return firstName(focus);
+  if (up === 1) {
+    const side = items.filter(i => i.up === 1 && i.role === 'side').map(i => i.id), elders = parentsOf(focus).flatMap(parentsOf).flatMap(siblingsOf);
+    if (side.some(x => parentsOf(x).some(p => elders.includes(p)))) return t('gen.up1cousins');
+    if (parentsOf(focus).flatMap(siblingsOf).some(x => side.includes(x))) return t('gen.up1uncles');
+  }
   return up > 0 ? (up <= 4 ? t('gen.up' + up) : t('gen.upMany', { n: up })) : up >= -3 ? t('gen.down' + -up) : t('gen.downMany', { n: -up });
 }
 function coverageText(row) {
@@ -205,7 +211,7 @@ function compose(focus, { side, reach, doubtsOnly, poster } = {}) {
   // The names of the generations; on the page they stay in sight while the drawing moves
   const labels = [];
   for (let up = plan.top; up >= plan.bottom; up--) {
-    labels.push({ y: head + (plan.top - up) * CARD.row, name: capital(generationName(up, focus)), known: known.has(up) ? coverageText(known.get(up)) : '' });
+    labels.push({ y: head + (plan.top - up) * CARD.row, name: capital(generationName(up, focus, plan.items)), known: known.has(up) ? coverageText(known.get(up)) : '' });
   }
   if (poster) {
     for (const l of labels) {

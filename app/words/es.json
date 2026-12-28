@@ -54,6 +54,8 @@
  "poster.since": "desde {year}",
  "poster.legend": "Tarjetas rellenas: antepasados directos. Con borde: el resto de la familia. ✶ nacimiento, † muerte",
  "gen.up1": "Padres",
+ "gen.up1uncles": "Padres y tíos",
+ "gen.up1cousins": "Padres, tíos y primos de los padres",
  "gen.up2": "Abuelos",
  "gen.up3": "Bisabuelos",
  "gen.up4": "Tatarabuelos",
