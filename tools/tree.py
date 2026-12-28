@@ -40,7 +40,7 @@ DOUBTS = ("link", "name", "surname", "date", "place", "record")
 KINDS = ("birth", "baptism", "marriage", "death", "census", "military", "travel", "press", "photo", "interview", "other")
 READINGS = ("sure", "doubtful", "index")
 PERSON_KEYS = {"name", "surname", "nickname", "sex", "birth", "death", "living", "father", "mother", "parents", "partners",
-               "work", "photo", "doubts", "life", "sources", "notes", "audited"}
+               "work", "photo", "doubts", "life", "sources", "notes", "audited", "unlisted_children"}
 SOURCE_KEYS = {"private", "title", "kind", "date", "place", "archive", "link", "files", "text", "reading", "note"}
 DATE = re.compile(r"^([~<>]?)(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$")
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -231,6 +231,9 @@ def check(tree):
                 errors.append(f"{where}: unknown doubt «{kind}» ({', '.join(DOUBTS)})")
             if not reason:
                 errors.append(f"{where}: the doubt «{kind}» needs its reason")
+        names = card.get("unlisted_children", [])
+        if not isinstance(names, list) or not all(isinstance(n, str) and n.strip() for n in names):
+            errors.append(f"{where}: unlisted_children is a list of names")
         for item in card.get("life") or []:
             if not isinstance(item, dict) or not item.get("text"):
                 errors.append(f"{where}: each item of life has a text")
@@ -335,7 +338,7 @@ def shared_data(tree):
             card.pop(key, None)
         if pid in living:
             place = (card.get("birth") or {}).get("place")
-            kept = {k: card[k] for k in ("name", "surname", "sex", "father", "mother", "parents") if card.get(k)}
+            kept = {k: card[k] for k in ("name", "surname", "sex", "father", "mother", "parents", "unlisted_children") if card.get(k)}
             if place and tree.settings.get("livingPlaces", True):
                 kept["birth"] = {"place": place}
             card.clear()
@@ -404,7 +407,7 @@ def private_records(tree, living):
 def shared_leaks(tree, data, living, left_out, hidden_files):
     """A second look at the finished data, without trusting how it was made."""
     out = []
-    allowed = {"name", "surname", "sex", "father", "mother", "parents", "living", "birth"}
+    allowed = {"name", "surname", "sex", "father", "mother", "parents", "living", "birth", "unlisted_children"}
     for pid in living:
         out += [f"{pid}: {key}" for key in sorted(set(data["people"][pid]) - allowed)]
         if set(data["people"][pid].get("birth") or {}) - {"place"}:

@@ -397,7 +397,7 @@ const recordLinks = ids => (ids ?? []).filter(x => SOURCES.has(x)).map(x => el('
 const paragraphs = text => String(text).split(/\n\s*\n/).map(p => el('p', {}, p.split('\n').flatMap((s, i) => (i ? [el('br'), s] : [s]))));
 function personCard(id) {
   const p = person(id), fact = (label, value) => value && el('div', {}, el('dt', {}, label), el('dd', {}, value));
-  const when = e => [dateText(e?.date), e?.place].filter(Boolean).join(', '), doubts = doubtsOf(id), group = (label, ids, more) => ids.length > 0 && el('section', {}, el('h3', {}, label), el('ul.people', {}, ids.map(x => el('li', {}, personLink(x, more?.(x))))));
+  const when = e => [dateText(e?.date), e?.place].filter(Boolean).join(', '), doubts = doubtsOf(id), group = (label, ids, more, names = []) => ids.length + names.length > 0 && el('section', {}, el('h3', {}, label), el('ul.people', {}, ids.map(x => el('li', {}, personLink(x, more?.(x)))), names.map(x => el('li', {}, el('span.who', {}, x)))));
   const photo = p.photo && DATA.files[p.photo], relation = relationText(id, state.focus);
   return [
     el('header', {}, photo ? el('img.face', { src: photo, alt: '' }) : el('span.face', { style: { '--c': colorOf(id, state.focus) } }, (p.name || p.surname || '?').charAt(0)),
@@ -407,7 +407,7 @@ function personCard(id) {
     DATA.mode !== 'private' && p.living && el('p.note', {}, t('living')),
     p.life?.length > 0 && el('section', {}, el('h3', {}, t('life')), el('ul.story', {}, p.life.map(x => el('li', {}, x.text, ' ', recordLinks(x.sources))))),
     group(t('parents'), parentsOf(id)), parentsOf(id).length > 0 && p.parents && el('p.note', {}, t('parents.' + p.parents)),
-    group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), group(t('children'), childrenOf(id), lifeText), group(t('siblings'), siblingsOf(id), lifeText),
+    group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), group(t('children'), childrenOf(id), lifeText, p.unlisted_children), group(t('siblings'), siblingsOf(id), lifeText),
     parentsOf(id).length > 0 && el('section', {}, el('h3', {}, t('originsShort')), originsBox(id)),
     p.sources?.length > 0 && el('section', {}, el('h3', {}, `${t('records')} (${p.sources.length})`), el('ul.people', {}, p.sources.filter(x => SOURCES.has(x)).map(x => el('li', {}, el('a.who', { href: address({ card: 'record:' + x }) }, el('span', {}, SOURCES.get(x).title, el('small', {}, dateText(SOURCES.get(x).date)))))))),
     p.notes && el('section', {}, el('h3', {}, t('notes')), paragraphs(p.notes)),
