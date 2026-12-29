@@ -211,7 +211,6 @@
  "you": "Tu",
  "welcomeNext": "Con le tue risposte avrai anche l’albero in un solo disegno, un ventaglio con i vuoti, una cronologia, una mappa delle origini, un disegno con tutta la famiglia e un’immagine da stampare.",
  "fanFar": "Ogni anello è una generazione; gli spazi vuoti sono gli antenati da trovare. Dal settimo in poi compaiono solo quelli conosciuti, per vedere fin dove arriva ogni ramo.",
- "peopleInTree": "persona nell’albero|persone nell’albero",
  "directOf": "antenato diretto di {name}|antenati diretti di {name}",
  "overGenerations": "in {n} generazione|in {n} generazioni",
  "alsoWritten": "Scritto anche",
@@ -252,5 +251,9 @@
  "kinFar": "parenti lontani",
  "kinCommon": "In comune: {names}. Generazioni: {a} sopra {x}, {b} sopra {y}",
  "kinProbable": "probabile, da confermare",
- "and": "e"
+ "and": "e",
+ "familyOf": "La famiglia di {name}",
+ "seeEverybody": "Vedi tutti",
+ "peopleInFamily": "persona nella famiglia di {name}|persone nella famiglia di {name}",
+ "inWholeTree": "{count} in tutto l’albero"
 }

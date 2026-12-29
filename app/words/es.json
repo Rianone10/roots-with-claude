@@ -211,7 +211,6 @@
  "you": "Tú",
  "welcomeNext": "Con tus respuestas tendrás también el árbol en un solo dibujo, un abanico con los huecos, una cronología, un mapa de dónde venís, un gráfico con toda la familia y una imagen para imprimir.",
  "fanFar": "Cada anillo es una generación; los huecos son los antepasados que faltan. Desde el séptimo solo salen los conocidos, para ver hasta dónde llega cada rama.",
- "peopleInTree": "persona en el árbol|personas en el árbol",
  "directOf": "antepasado directo de {name}|antepasados directos de {name}",
  "overGenerations": "en {n} generación|en {n} generaciones",
  "alsoWritten": "También escrito",
@@ -252,5 +251,9 @@
  "kinFar": "parientes lejanos",
  "kinCommon": "En común: {names}. Generaciones: {a} por encima de {x}, {b} por encima de {y}",
  "kinProbable": "probable, por confirmar",
- "and": "y"
+ "and": "y",
+ "familyOf": "La familia de {name}",
+ "seeEverybody": "Ver a todos",
+ "peopleInFamily": "persona en la familia de {name}|personas en la familia de {name}",
+ "inWholeTree": "{count} en todo el árbol"
 }

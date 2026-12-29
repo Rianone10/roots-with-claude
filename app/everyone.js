@@ -9,7 +9,7 @@ function namedBy(id) {
 }
 
 /** Map of everybody, each one once: {name, card, named, parents, partners}. `card` is their own, or the one that names them */
-const everybody = memo(() => {
+const wholeTree = memo(() => {
   const all = new Map([...PEOPLE.keys()].map(id => [id, { name: fullName(id), card: id, named: false, parents: parentsOf(id), partners: [...partnersOf(id)] }]));
   const elsewhere = [];
   const add = (list, card, parents) => list.forEach((x, i) => {
@@ -30,11 +30,21 @@ const everybody = memo(() => {
   }
   return all;
 });
+/** The same, only with the family of `who`: relatives by blood, their partners, and those named without a card. Not where the partners come from.
+    Without `who`, everybody */
+const everybody = memo(who => {
+  const all = wholeTree();
+  if (!who) return all;
+  const kin = relativesOf(who), blood = new Set([...kin].filter(([, link]) => !link.through).map(([id]) => id)), family = new Set(kin.keys());
+  for (const [key, one] of all) if (one.named && one.parents.some(p => blood.has(p))) { blood.add(key); family.add(key); one.partners.forEach(p => family.add(p)); }
+  const inside = list => list.filter(k => family.has(k));
+  return new Map([...all].filter(([key]) => family.has(key)).map(([key, one]) => [key, { ...one, parents: inside(one.parents), partners: inside(one.partners) }]));
+});
 
 /** The families: {people: [{key, x, y}], r}, each with who comes from one same first ancestor, going up by the father or, if he is not known, the mother.
     Whoever married in and has no parents nor children here goes with their partner */
-const families = memo(() => {
-  const all = everybody(), down = new Map([...all.keys()].map(k => [k, []])), above = new Map();
+const families = memo(who => {
+  const all = everybody(who), down = new Map([...all.keys()].map(k => [k, []])), above = new Map();
   for (const [key, one] of all) {
     const up = one.parents.find(p => PEOPLE.has(p) && person(p).sex !== 'F') ?? one.parents[0];
     if (up) { above.set(key, up); down.get(up).push(key); }
@@ -67,8 +77,8 @@ const families = memo(() => {
 });
 
 /** Couples who had an ancestor in common: {a, b, up, down, tops, path, probable}. `path` goes from one up to that ancestor and down to the other */
-const relatedCouples = memo(() => {
-  const all = everybody(), found = [];
+const relatedCouples = memo(who => {
+  const all = everybody(who), found = [];
   const above = key => {
     const steps = new Map([[key, { up: 0, from: null }]]);
     for (const [k, { up }] of steps) for (const p of all.get(k).parents) if (!steps.has(p)) steps.set(p, { up: up + 1, from: k });
@@ -89,9 +99,9 @@ const kinOfCouple = c => t(c.up === c.down && c.up >= 2 && c.up <= 4 ? 'kinCousi
 
 /** Where each family goes, and the marriages between families. The marriages of the ancestors
     of the owner of the tree count first, then those of people with a card: one is `again` if its two families were already joined */
-const everyoneMap = memo(wide => {
-  const all = everybody(), homes = families().map(h => ({ ...h, people: h.people.map(p => ({ ...p })) })), home = new Map(homes.flatMap((h, i) => h.people.map(p => [p.key, i])));
-  const joins = [], inside = new Set(homes.flatMap(h => h.people.filter(p => p.mate).map(p => p.key))), direct = ancestorsOf(DATA.settings.main);
+const everyoneMap = memo(who => memo(wide => {
+  const all = everybody(who), homes = families(who).map(h => ({ ...h, people: h.people.map(p => ({ ...p })) })), home = new Map(homes.flatMap((h, i) => h.people.map(p => [p.key, i])));
+  const joins = [], inside = new Set(homes.flatMap(h => h.people.filter(p => p.mate).map(p => p.key))), direct = ancestorsOf(who ?? DATA.settings.main);
   for (const [key, one] of all) for (const mate of one.partners) if (key < mate && (home.get(key) !== home.get(mate) || !(inside.has(key) || inside.has(mate)))) joins.push({ a: key, b: mate, from: home.get(key), to: home.get(mate) });
   const late = j => [j.a, j.b].reduce((sum, k) => sum + (direct.has(k) ? 0 : all.get(k).named ? 10 : 1), 0), group = homes.map((_, i) => i);
   for (const join of joins.sort((a, b) => late(a) - late(b))) {
@@ -131,11 +141,11 @@ const everyoneMap = memo(wide => {
   for (const spot of [...spots, ...at.values()]) { spot.x -= left; spot.y -= top; }
   return { homes: homes.map((h, i) => ({ r: h.r, people: h.people, ...spots[i] })), at, joins,
     w: Math.max(...spots.map((s, h) => s.x + homes[h].r)) + 12, h: Math.max(...spots.map((s, h) => s.y + homes[h].r)) + 12 };
-});
+}));
 
 /** The drawing as SVG text. No names: they come out when somebody is touched */
-function everyoneSvg(map, from) {
-  const all = everybody(), direct = ancestorsOf(from), out = [], n = v => v.toFixed(1), at = key => map.at.get(key);
+function everyoneSvg(map, from, who) {
+  const all = everybody(who), direct = ancestorsOf(from), out = [], n = v => v.toFixed(1), at = key => map.at.get(key);
   const color = key => (all.get(key).named ? '#8b958f' : colorOf(key, from));
   for (const home of map.homes) {
     const nearest = home.people.map(p => p.key).filter(k => direct.has(k)).sort((a, b) => direct.get(a).up - direct.get(b).up)[0];
@@ -148,7 +158,7 @@ function everyoneSvg(map, from) {
     line(up, key, `stroke="${color(key)}" stroke-opacity="${strong ? 0.75 : 0.4}" stroke-width="${strong ? 1.6 : 1}"${mate ? ' stroke-dasharray="2 3"' : ''}`);
   }
   for (const j of map.joins) line(j.a, j.b, j.again ? 'stroke="#d99a00" stroke-width="3"' : `stroke="#4d5a54" stroke-opacity="${direct.has(j.a) && direct.has(j.b) ? 0.85 : 0.45}" stroke-width="1.6"`);
-  for (const c of relatedCouples()) out.push(`<path d="M${c.path.map(k => `${n(at(k).x)} ${n(at(k).y)}`).join('L')}" fill="none" stroke="#c22f2f" stroke-width="2.6" stroke-dasharray="7 4"/>`);
+  for (const c of relatedCouples(who)) out.push(`<path d="M${c.path.map(k => `${n(at(k).x)} ${n(at(k).y)}`).join('L')}" fill="none" stroke="#c22f2f" stroke-width="2.6" stroke-dasharray="7 4"/>`);
   for (const [key, one] of all) {
     const r = key === from ? 7.5 : direct.has(key) ? 5.6 : one.named ? 3.4 : 4.2;
     out.push(`<circle cx="${n(at(key).x)}" cy="${n(at(key).y)}" r="${r}" fill="${direct.has(key) || one.named ? color(key) : '#fff'}" stroke="${key === from ? '#1c2622' : one.named ? '#fff' : color(key)}" stroke-width="${key === from ? 3 : one.named ? 0.8 : 1.8}"/>`);
@@ -158,9 +168,9 @@ function everyoneSvg(map, from) {
 
 /** The drawing inside `stage`, with the name of whoever is under the mouse or the finger. On the home page it stays still, so that
     a finger or the wheel moves the page; `free` lets it be dragged and enlarged */
-function everyoneStage(from, stage, free) {
-  const map = everyoneMap(isPhone() ? 0.75 : 1.5), all = everybody(), at = key => map.at.get(key);
-  const sheet = el('div.sheet', { style: { width: map.w + 'px', height: map.h + 'px' }, html: `<svg width="${n1(map.w)}" height="${n1(map.h)}" viewBox="0 0 ${n1(map.w)} ${n1(map.h)}" role="img" aria-label="${escapeXml(t('everyoneTitle'))}">${everyoneSvg(map, from)}<g class="near"></g></svg>` });
+function everyoneStage(from, stage, who, free) {
+  const map = everyoneMap(who)(isPhone() ? 0.75 : 1.5), all = everybody(who), title = who ? t('familyOf', { name: firstName(who) }) : t('everyoneTitle'), at = key => map.at.get(key);
+  const sheet = el('div.sheet', { style: { width: map.w + 'px', height: map.h + 'px' }, html: `<svg width="${n1(map.w)}" height="${n1(map.h)}" viewBox="0 0 ${n1(map.w)} ${n1(map.h)}" role="img" aria-label="${escapeXml(title)}">${everyoneSvg(map, from, who)}<g class="near"></g></svg>` });
   const near = sheet.querySelector('.near'), tip = el('div.tip', { role: 'status', hidden: true });
   let view = { x: 0, y: 0, scale: 1 }, shown = null;
   const locate = () => {
@@ -181,7 +191,7 @@ function everyoneStage(from, stage, free) {
       + `<circle cx="${n1(here.x)}" cy="${n1(here.y)}" r="9.5" fill="none" stroke="#1c2622" stroke-width="3"/>`;
     const more = one.named ? t('namedOn', { name: fullName(one.card) }) : [relationText(key, from), lifeText(key)].filter(Boolean).join(' · ');
     tip.replaceChildren(el('strong', {}, one.name), ...(more ? [el('span', {}, more)] : []), ...(one.partners.length ? [el('span', {}, '⚭ ' + one.partners.map(k => all.get(k).name).join(', '))] : []),
-      ...relatedCouples().filter(c => c.a === key || c.b === key).map(c => el('span', {}, `${firstWord(c.a)} ${t('and')} ${firstWord(c.b)}: ${kinOfCouple(c)}`)),
+      ...relatedCouples(who).filter(c => c.a === key || c.b === key).map(c => el('span', {}, `${firstWord(c.a)} ${t('and')} ${firstWord(c.b)}: ${kinOfCouple(c)}`)),
       el('a', { href: address({ card: one.card }), onclick: () => { if (!document.getElementById('over').hidden) closeOver(); } }, t('openCard')));
     locate();
   };
@@ -211,11 +221,12 @@ function everyoneStage(from, stage, free) {
 const firstWord = key => (PEOPLE.has(key) ? firstName(key) : everybody().get(key).name.split(' ')[0]);
 const n1 = v => v.toFixed(1);
 
+/** On the home page, the family of the chosen person; the button opens everybody */
 function everyoneBox(id) {
-  const stage = el('div.stage.crowd.still'), all = everybody(), related = relatedCouples(), key = (mark, words) => el('li', {}, el('i.' + mark), words);
-  const { map } = everyoneStage(id, stage);
+  const stage = el('div.stage.crowd.still'), all = everybody(id), related = relatedCouples(id), key = (mark, words) => el('li', {}, el('i.' + mark), words);
+  const { map } = everyoneStage(id, stage, id);
   if (isPhone()) stage.style.height = Math.min(innerHeight * 0.62, map.h / map.w * innerWidth + 20) + 'px';
-  return el('section.panel.everyone', {}, el('div.starhead', {}, el('h2', {}, t('everyoneTitle')), el('button.chip', { type: 'button', onclick: () => openEveryone(id) }, t('enlarge'))),
+  return el('section.panel.everyone', {}, el('div.starhead', {}, el('h2', {}, t('familyOf', { name: firstName(id) })), el('button.chip', { type: 'button', onclick: () => openEveryone(id) }, t('seeEverybody'))),
     el('p.note', {}, t('everyoneNote')), el('div.board', {}, stage),
     el('ul.legend', {}, key('direct', t('legendDirect', { name: firstName(id) })), key('rest', t('legendRest')), [...all.values()].some(x => x.named) && key('named', t('legendNamed')),
       map.joins.length > 0 && key('join', t('legendJoin')), map.joins.some(j => j.again) && key('again', t('legendAgain')), related.length > 0 && key('kin', t('legendKin'))),
@@ -223,6 +234,6 @@ function everyoneBox(id) {
       el('small', {}, t('kinCommon', { names: c.tops.map(k => all.get(k).name).join(` ${t('and')} `), a: c.up, b: c.down, x: firstWord(c.a), y: firstWord(c.b) }))))));
 }
 function openEveryone(id) {
-  const stage = el('div.stage.crowd'), { mover } = everyoneStage(id, stage, true);
+  const stage = el('div.stage.crowd'), { mover } = everyoneStage(id, stage, undefined, true);
   showOver(el('div.viewer.crowded', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('everyoneTitle') }, stage, zoomButtons(mover), el('button.round.close', { type: 'button', 'aria-label': t('close'), onclick: closeOver }, '×')));
 }

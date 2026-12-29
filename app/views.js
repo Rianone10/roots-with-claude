@@ -96,7 +96,7 @@ function homePage() {
   const doubtful = [id, ...known.map(([x]) => x)].filter(x => doubtsOf(x).length);
   return el('div.home', {},
     picker(),
-    el('div.figures', {}, figure(everybody().size, t('peopleInTree', { n: everybody().size })),
+    el('div.figures', {}, figure(everybody(id).size, t('peopleInFamily', { n: everybody(id).size, name: firstName(id) }), t('inWholeTree', { count: number(everybody().size) })),
       known.length > 0 && figure(known.length, t('directOf', { n: known.length, name: firstName(id) }), t('overGenerations', { n: rows.length }))),
     (!known.length || oldest) && el('p.lead', {}, known.length ? t('oldest', { name: fullName(oldest), date: dateText(person(oldest).birth.date) }) : t('homeNone')),
     el('div.panels', {},

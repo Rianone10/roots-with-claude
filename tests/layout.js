@@ -44,9 +44,14 @@ for (const id of PEOPLE.keys()) {
   for (const [up, xs] of rows) xs.sort((a, b) => a - b).forEach((x, i) => { if (i && x - xs[i - 1] < 0.999) wrong.push(`two cards overlap in row ${up} of the tree of ${id}`); });
 }
 // The drawing of the whole family: everybody once, without two dots in one place
-const map = everyoneMap(1.5), dots = [...map.at.values()];
+const map = everyoneMap()(1.5), dots = [...map.at.values()];
 if (map.at.size !== everybody().size || map.homes.reduce((sum, h) => sum + h.people.length, 0) !== everybody().size) wrong.push('the whole family lacks somebody, or has them twice');
 dots.forEach((a, i) => { if (dots.slice(i + 1).some(b => Math.hypot(a.x - b.x, a.y - b.y) < 9)) wrong.push('two dots are in one place in the whole family'); });
+// The family of each person: every relative and nobody from where the partners come from
+for (const id of PEOPLE.keys()) {
+  const cards = [...everybody(id).keys()].filter(k => PEOPLE.has(k)), kin = relativesOf(id);
+  if (cards.length !== kin.size || cards.some(k => !kin.has(k)) || everyoneMap(id)(1.5).at.size !== everybody(id).size) wrong.push(`the family of ${id} is not right`);
+}
 for (const c of relatedCouples()) if (c.path[0] !== c.a || c.path.at(-1) !== c.b || c.path.length !== c.up + c.down + 1) wrong.push(`the way between ${c.a} and ${c.b} is not right`);
 console.log(wrong.slice(0, 20).join('\n'));
 if (process.argv[3] === 'count') console.log(`${everybody().size} people, ${relatedCouples().map(c => `${everybody().get(c.a).name} + ${everybody().get(c.b).name} ${c.up}-${c.down}`).join()}`);

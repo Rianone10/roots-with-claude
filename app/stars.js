@@ -1,8 +1,8 @@
-/* The whole family as a constellation: each person is a star, joined to parents and partner. The chosen one is in the middle.
+/* The family of the chosen person as a constellation: each person is a star, joined to parents and partner. The chosen one is in the middle.
    First everybody gets a place around that person, each branch in its own slice; then some rounds of pushing and pulling. */
 
 const starPlaces = memo(from => {
-  const near = id => [...parentsOf(id), ...partnersOf(id), ...childrenOf(id)];
+  const family = relativesOf(from), near = id => [...parentsOf(id), ...partnersOf(id), ...childrenOf(id)].filter(x => family.has(x));
   const steps = new Map([[from, 0]]), under = new Map(), order = [from];
   for (const id of order) for (const other of near(id)) if (!steps.has(other)) { steps.set(other, steps.get(id) + 1); under.set(id, [...(under.get(id) ?? []), other]); order.push(other); }
   const weight = new Map();
@@ -17,8 +17,8 @@ const starPlaces = memo(from => {
   place(from, 0, 2 * Math.PI);
   const ids = [...spots.keys()], points = ids.map(id => spots.get(id)), index = new Map(ids.map((id, i) => [id, i])), ties = [];
   for (const id of ids) {
-    for (const p of parentsOf(id)) ties.push([index.get(p), index.get(id), 58]);
-    for (const p of partnersOf(id)) if (id < p) ties.push([index.get(id), index.get(p), 40]);
+    for (const p of parentsOf(id)) if (index.has(p)) ties.push([index.get(p), index.get(id), 58]);
+    for (const p of partnersOf(id)) if (id < p && index.has(p)) ties.push([index.get(id), index.get(p), 40]);
   }
   const rounds = Math.max(20, Math.min(260, Math.round(3e7 / ids.length ** 2)));
   for (let round = 0; round < rounds; round++) {

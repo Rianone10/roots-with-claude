@@ -211,7 +211,6 @@
  "you": "Vous",
  "welcomeNext": "Avec vos réponses, vous aurez aussi l’arbre en un seul dessin, un éventail avec les trous, une chronologie, une carte de vos origines, un dessin avec toute la famille et une image à imprimer.",
  "fanFar": "Chaque anneau est une génération ; les cases vides sont les ancêtres à trouver. À partir du septième, seuls les ancêtres connus apparaissent, pour voir jusqu’où va chaque branche.",
- "peopleInTree": "personne dans l’arbre|personnes dans l’arbre",
  "directOf": "ancêtre direct de {name}|ancêtres directs de {name}",
  "overGenerations": "sur {n} génération|sur {n} générations",
  "alsoWritten": "Aussi écrit",
@@ -252,5 +251,9 @@
  "kinFar": "parents éloignés",
  "kinCommon": "En commun : {names}. Générations : {a} au-dessus de {x}, {b} au-dessus de {y}",
  "kinProbable": "probable, à confirmer",
- "and": "et"
+ "and": "et",
+ "familyOf": "La famille de {name}",
+ "seeEverybody": "Voir tout le monde",
+ "peopleInFamily": "personne dans la famille de {name}|personnes dans la famille de {name}",
+ "inWholeTree": "{count} dans tout l’arbre"
 }
