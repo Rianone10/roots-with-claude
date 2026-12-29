@@ -106,6 +106,45 @@ class Pages(Case):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
 
+class Same(Case):
+    """Everybody gets the same page."""
+    def test_only_the_page_of_build_passes(self):
+        self.run_tool("build", "--single")
+        page = self.folder / "out" / "tree.html"
+        self.assertEqual(self.run_tool("same", str(page))[0], 0)
+        page.write_text(page.read_text(encoding="utf-8").replace("border-radius", "border-radios"), encoding="utf-8")
+        code, said = self.run_tool("same", str(page))
+        self.assertEqual(code, 1)
+        self.assertIn("style", said)
+
+    def test_the_seal_is_up_to_date(self):
+        self.assertTrue(tool.untouched(HOME / "app"), "app/ changed: run python3 tools/tree.py seal")
+
+    def test_update_keeps_the_family(self):
+        copy, pack = self.folder / "copy", self.folder / "main.zip"
+        with zipfile.ZipFile(pack, "w") as z:
+            for name in ("app", "tools", "guides", "AGENTS.md", ".gitignore"):
+                path = HOME / name
+                for one in [path] if path.is_file() else (p for p in path.rglob("*") if p.is_file()):
+                    z.write(one, "main/" + one.relative_to(HOME).as_posix())
+        shutil.copytree(HOME / "app", copy / "app")
+        shutil.copytree(HOME / "example", copy / "tree")
+        (copy / "app" / "style.css").write_text("old", encoding="utf-8")
+        (copy / "app" / "own.js").write_text("old", encoding="utf-8")
+        (copy / ".gitignore").write_text("mine", encoding="utf-8")
+        self.assertTrue(tool.update(copy, pack))
+        self.assertTrue(tool.untouched(copy / "app"))
+        self.assertTrue((copy / "tree" / "settings.json").is_file())
+        self.assertEqual((copy / ".gitignore").read_text(encoding="utf-8"), "mine")
+        self.assertEqual((copy / "out" / "app-before" / "style.css").read_text(encoding="utf-8"), "old")
+        self.assertFalse(tool.update(copy, pack))
+        with zipfile.ZipFile(pack, "w") as z:
+            z.writestr("main/tools/tree.py", "")
+        with self.assertRaises(SystemExit):
+            tool.update(copy, pack)
+        self.assertTrue(tool.untouched(copy / "app"))
+
+
 class Unlisted(Case):
     """Descendants who are only named on a card."""
 

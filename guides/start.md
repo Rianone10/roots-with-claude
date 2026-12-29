@@ -12,7 +12,7 @@ Find out what you can do here.
 
 If you downloaded the repository, disconnect it from the public one, so that nothing private can be sent there: delete the folder `.git` of the copy (check first that it is the copy you have just made). If they ask for history, start a new one on their computer, with no remote, and take `tree/` out of `.gitignore`.
 
-Check `python3 --version`. If it is missing or older than 3.9, continue with the questions and help them install it later.
+Check `python3 --version`; on Windows try also `python` and `py -3`, and use that name in every command. If there is none, or it is older than 3.9, install it now if you may (`winget install Python.Python.3.12` on Windows, `xcode-select --install` or python.org on a Mac), or run the tool in a cloud session. Until it works there is no page: go on with the questions, and **do not write a page in its place**.
 
 ## 1. Set up: their page, before any question
 
@@ -20,7 +20,8 @@ In silence, and at once:
 
 1. `python3 tools/tree.py start --language es` (their language).
 2. `python3 tools/tree.py build --single`.
-3. Publish `out/tree.html` as a private artifact and keep its link, as [`publish.md`](publish.md) says. Do not write a page of your own.
+3. `python3 tools/tree.py same out/tree.html` must say "it is the page of this project".
+4. Publish that file, from its path and without touching it, as a private artifact, and keep its link: [`publish.md`](publish.md). There is nothing to design: load no design skill, template or artifact type.
 
 Then your first message: the link, how to pin it, and the first round of questions. Nothing else. Something like:
 
@@ -65,7 +66,7 @@ How to ask:
 - If an answer is incomplete, ask once for what is missing, and only if it opens an archive: above all **the town** and an approximate year. Then go on.
 - If they want to stop the questions and search, do it, and take up the next round later.
 
-**After each round**, before asking the next: write the cards ([`cards.md`](cards.md)), `check`, `build --single` and publish again at the same link. In the message, one line about what is new on the page, and the next round. From round 1 the tree has people in it: what matters is that they see it grow. For languages other than the four of the page, use English and offer to translate `app/words/`.
+**After each round**, before asking the next: write the cards ([`cards.md`](cards.md)), `check`, `build --single`, `same` and publish again at the same link. In the message, one line about what is new on the page, and the next round. From round 1 the tree has people in it: what matters is that they see it grow. For languages other than the four of the page, use English and offer to translate `app/words/`.
 
 What the family says about people they knew is `"parents": "family"`. Approximate years take `~`. Write down the dates of the living too: they stay in the cards and help the search, but the page shows only their name, family and birthplace. Say it once, when they first see it, so that they do not think it was lost.
 

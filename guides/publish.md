@@ -5,15 +5,41 @@ The person sees their tree on a private page of their Claude account, always at 
 ## Publish
 
 1. `python3 tools/tree.py build --single` writes `out/tree.html`. It works with an empty tree too: it shows the places that the answers will fill.
-2. Publish **that file, as it is**, with the tool you have for artifacts: `Artifact` in Claude Code and the desktop app, or the one that publishes from files. Title: the one of the tree. Icon: `tree`.
-3. Ask for the `downloads` capability in the same step, or right after it. Without it, the buttons "Save image" and "Save PDF" do not work.
-4. Write the link in `tree/settings.json`, as `"page"`.
+2. `python3 tools/tree.py same out/tree.html` must answer "it is the page of this project".
+3. Publish **that file, as it is, from its path**. Title: the one of the tree. Icon: `tree`. Which tool:
 
-**Never write a page of your own**, not even a provisional one, a summary or a nicer version. The design is already made: home with the selector, tree, fan, timeline, map, constellation, the drawing of the whole family, image and PDF. It all comes out of `build`. If something is missing on the page, it is missing on the cards. The file is long because it carries the outline of the countries and the texts in four languages; what changes from one time to the next is only the data.
+   | You have | Do this |
+   |---|---|
+   | `Artifact` (Claude Code, the desktop app) | give it the path of `out/tree.html` |
+   | `publish_files`, or another that takes files | `out/tree.html`, served as `index.html` |
+   | a chat that runs code and hands over files | copy `out/tree.html` with a command to the folder of the files for the person, and hand it over |
+   | only one that wants the text of the page (`publish_version`, or an artifact written in the chat) | **do not use it**: the page is too long to write and would come out different. See "If it cannot be published" |
+
+   Some of these tools ask you to read a design guide, or to choose a type or a template first. That is for new pages. This one is finished.
+4. Ask for the `downloads` capability in the same step, or right after it. Without it, the buttons "Save image" and "Save PDF" do not work.
+5. Write the link in `tree/settings.json`, as `"page"`.
+
+6. Look at it, if you can open it, next to `docs/screenshots/en-home.webp` (or `es`, `fr`, `it`).
+
+**Never write a page of your own**, not even a provisional one, a summary or a nicer version. All of it comes out of `build`. What changes from one family to another is only the data.
+
+## How to know that it is the right one
+
+- Cream background and a light bar at the top: the name of the family next to a small ring of colours, and in this order home, tree, fan, everybody, timeline, map and records; then "Seen by" and the person, the search and the language. The page that is open has a black pill. On a phone they are at the bottom, with everybody and the map under "More".
+- Home, on the left: a selector with the name of a person, a large title, a sentence with how many people and generations there are, a box with where the person comes from, and up to six figures. On the right, the constellation, on a light background, with a colour for each surname. Below, the list of surnames and the drawing with bubbles.
+- The tree has three views (by generations, by surname, tree) and a brown button for the image. By surname, there is a button for each surname of the great-grandparents, and below one couple in each generation, joined by a line that goes down to the chosen person: the one of that line in a solid colour, and the partner in white.
+
+If anything of this is missing, or there are things that are not here, it is not this page: the copy is old, or somebody wrote another one. Update, build, and publish at the same link.
 
 ## Update
 
 Build and publish again **at the link of `page`**, never as a new artifact: the person has it pinned. If another session published in between, read which version is live and publish over it, as the cards are what counts. In a new session, without the link in sight, it is in `settings.json`.
+
+In every new session run `python3 tools/tree.py update` first: the page gets better, and a copy downloaded days ago makes the page of that day. It replaces `app/`, `tools/` and the guides, never `tree/` or `out/`.
+
+### An old copy
+
+If the copy does not know `update`, or the page was written by hand: download the project again to a new folder, move the folder `tree/` of the old one into it, and go on from there with `check`, `build --single`, `same` and publish **at the same link**. If there are no cards in `tree/`, because the data were only on a page or in the conversation, write them first ([`cards.md`](cards.md)). Do not delete the old folder until the person has seen the new page.
 
 ## Tell them how to pin it
 

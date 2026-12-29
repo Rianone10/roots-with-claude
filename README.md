@@ -12,7 +12,7 @@ Copy these two lines and give them to your Claude:
 
 ```
 https://github.com/Rianone10/roots-with-claude
-Build my family tree with me using this public page. You only need to read it: no GitHub account needed.
+Build my family tree with me using this public page. You only need to read it: no GitHub account needed. The tree's page is already made there: use it exactly as it is, do not design another.
 ```
 
 That is all, and **you do not need a GitHub account**. If Claude still asks you to connect one, say no and tell it: "it is public, just read it".
@@ -22,6 +22,8 @@ First Claude gives you **your page**, private and always at the same link, and e
 It works best in the [Claude desktop app](https://claude.com/download) or in Claude Code, because Claude can keep the tree on your computer and use your browser. In a plain chat it can ask, look things up and keep notes, but not show you the page of the tree.
 
 Behind Claude there is a team that it calls when needed, without you asking: one finds the archives of each town, others follow the branches, one reads old handwriting, one checks that no branch is wrong, and others prepare the talks with relatives, look after the page and watch over privacy.
+
+**If you had already started**, tell your Claude: "Update the Roots with Claude tool from its repository, keep my tree/ folder with all my data, build the page again and publish it at the same link."
 
 <img src="docs/screenshots/en-home.webp" alt="Home" width="100%">
 
@@ -45,6 +47,10 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 **The tree by generations**
 
 <img src="docs/screenshots/en-tree.webp" alt="The tree by generations" width="100%">
+
+**The line of each surname**
+
+<img src="docs/screenshots/en-names.webp" alt="The line of each surname" width="100%">
 
 **The whole family, with the branches that meet**
 

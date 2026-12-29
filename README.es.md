@@ -12,7 +12,7 @@ Copia estas dos líneas y pásaselas a tu Claude:
 
 ```
 https://github.com/Rianone10/roots-with-claude/blob/main/README.es.md
-Monta mi árbol genealógico conmigo con esta página pública. Solo tienes que leerla: no hace falta cuenta de GitHub.
+Monta mi árbol genealógico conmigo con esta página pública. Solo tienes que leerla: no hace falta cuenta de GitHub. La web del árbol ya está hecha ahí: úsala tal cual, no diseñes otra.
 ```
 
 Nada más, y **no necesitas cuenta de GitHub**. Si aun así Claude te pide conectar una, dile que no: «es público, solo tienes que leerlo».
@@ -22,6 +22,8 @@ Lo primero que te da Claude es **tu página**, privada y siempre en el mismo enl
 Funciona mejor en la [app de Claude para ordenador](https://claude.com/download) o en Claude Code, porque Claude puede guardar el árbol en tu ordenador y usar tu navegador. En un chat normal puede preguntar, buscar y tomar notas, pero no enseñarte la página del árbol.
 
 Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pidas: uno encuentra los archivos de cada pueblo, otros siguen las ramas, uno lee la letra antigua, otro audita que no haya ramas equivocadas, y otros preparan las charlas con los familiares, cuidan la página y vigilan la privacidad.
+
+**Si ya habías empezado**, dile a tu Claude: «Actualiza la herramienta Roots with Claude desde su repositorio, conserva mi carpeta tree/ con todos mis datos, vuelve a generar la página y publícala en el mismo enlace».
 
 <img src="docs/screenshots/es-home.webp" alt="Inicio" width="100%">
 
@@ -45,6 +47,10 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 **El árbol por generaciones**
 
 <img src="docs/screenshots/es-tree.webp" alt="El árbol por generaciones" width="100%">
+
+**La línea de cada apellido**
+
+<img src="docs/screenshots/es-names.webp" alt="La línea de cada apellido" width="100%">
 
 **Toda la familia, con las ramas que se unen**
 

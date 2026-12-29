@@ -12,7 +12,7 @@ Copiez ces deux lignes et donnez-les à votre Claude :
 
 ```
 https://github.com/Rianone10/roots-with-claude/blob/main/README.fr.md
-Construis mon arbre généalogique avec moi à partir de cette page publique. Il suffit de la lire : pas besoin de compte GitHub.
+Construis mon arbre généalogique avec moi à partir de cette page publique. Il suffit de la lire : pas besoin de compte GitHub. La page de l'arbre y est déjà faite : utilise-la telle quelle, n'en crée pas une autre.
 ```
 
 C'est tout, et **vous n'avez pas besoin de compte GitHub**. Si Claude vous demande quand même d'en connecter un, refusez et dites-lui : « c'est public, il suffit de le lire ».
@@ -22,6 +22,8 @@ Claude vous donne d'abord **votre page**, privée et toujours au même lien, et 
 Le mieux est d'utiliser l'[application Claude pour ordinateur](https://claude.com/download) ou Claude Code : Claude peut garder l'arbre sur votre ordinateur et utiliser votre navigateur. Dans une simple conversation, il peut poser des questions, chercher et prendre des notes, mais pas vous montrer la page de l'arbre.
 
 Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le demandiez : l'un trouve les archives de chaque commune, d'autres suivent les branches, un autre lit les écritures anciennes, un autre vérifie qu'aucune branche n'est fausse, et d'autres préparent les entretiens avec la famille, s'occupent de la page et veillent à la vie privée.
+
+**Si vous aviez déjà commencé**, dites à votre Claude : « Mets à jour l'outil Roots with Claude depuis son dépôt, garde mon dossier tree/ avec toutes mes données, refais la page et publie-la au même lien. »
 
 <img src="docs/screenshots/fr-home.webp" alt="Accueil" width="100%">
 
@@ -45,6 +47,10 @@ Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le d
 **L'arbre par générations**
 
 <img src="docs/screenshots/fr-tree.webp" alt="L'arbre par générations" width="100%">
+
+**La lignée de chaque nom**
+
+<img src="docs/screenshots/fr-names.webp" alt="La lignée de chaque nom" width="100%">
 
 **Toute la famille, avec les branches qui se rejoignent**
 

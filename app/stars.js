@@ -1,4 +1,4 @@
-/* The family of the chosen person as a constellation: each person is a star, joined to parents and partner. The chosen one is in the middle.
+/* The family of the chosen person as a constellation: each person is a dot, joined to parents and partner. The chosen one is in the middle.
    First everybody gets a place around that person, each branch in its own slice; then some rounds of pushing and pulling. */
 
 const starPlaces = memo(from => {
@@ -43,15 +43,11 @@ function starSky(from, w, h) {
   const { spots, ties } = starPlaces(from), all = [...spots.values()], xs = all.map(p => p.x), ys = all.map(p => p.y), edge = Math.min(70, w * 0.13);
   const fit = (list, size) => { const low = Math.min(...list), high = Math.max(...list), k = Math.min((size - 2 * edge) / (high - low || 1), 4); return v => size / 2 + (v - (low + high) / 2) * k; };
   const X = fit(xs, w), Y = fit(ys, h), direct = ancestorsOf(from), at = id => { const p = spots.get(id); return [X(p.x), Y(p.y)]; };
-  const bright = id => direct.has(id), color = id => `color-mix(in srgb, ${colorOf(id, from)} 48%, white)`;
+  const bright = id => direct.has(id), color = id => colorOf(id);
   const out = [];
-  // Far stars, always in the same place
-  let seed = 7;
-  const chance = () => (seed = seed * 16807 % 2147483647) / 2147483647;
-  for (let i = 0; i < w * h / 5200; i++) out.push(`<circle cx="${(chance() * w).toFixed(1)}" cy="${(chance() * h).toFixed(1)}" r="${(0.4 + chance() * 0.7).toFixed(1)}" fill="#fff" opacity="${(0.12 + chance() * 0.3).toFixed(2)}"/>`);
   for (const { a, b, couple } of ties) {
     const [x1, y1] = at(a), [x2, y2] = at(b), strong = bright(a) && bright(b);
-    out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" style="stroke:${couple ? '#ffe3a3' : color(b)}" stroke-width="${strong ? 1.5 : 1}" opacity="${strong ? 0.65 : 0.35}"${couple ? ' stroke-dasharray="2 4"' : ''}/>`);
+    out.push(`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#c9bba6" stroke-width="${strong ? 1.5 : 1}"${couple ? ' stroke-dasharray="3 3"' : ''}/>`);
   }
   const order = [...spots.keys()].sort((a, b) => (b === from) - (a === from) || bright(b) - bright(a) || (direct.get(a)?.up ?? 99) - (direct.get(b)?.up ?? 99));
   const size = id => (id === from ? 9 : bright(id) ? Math.max(3.6, 7 - direct.get(id).up * 0.6) : 3.2), taken = order.map(id => { const [x, y] = at(id), r = size(id) + 1; return [x - r, y - r, x + r, y + r]; });
@@ -61,22 +57,31 @@ function starSky(from, w, h) {
     const places = [[x, y + r + font.size + 1, 'middle', x - long / 2], [x, y - r - 5, 'middle', x - long / 2], [x + r + 5, y + 4, 'start', x + r + 5], [x - r - 5, y + 4, 'end', x - r - 5 - long]];
     const free = places.find(([, ty, , left]) => left > 4 && left + long < w - 4 && ty < h - 4 && ty > font.size && !taken.some(t => t[0] < left + long + 3 && t[2] > left - 3 && t[1] < ty + 3 && t[3] > ty - font.size));
     if (free) taken.push([free[3], free[1] - font.size, free[3] + long, free[1] + 3]);
-    out.push(`<a href="${escapeXml(address({ card: id }))}" aria-label="${escapeXml(fullName(id))}"><title>${escapeXml([fullName(id), lifeText(id)].filter(Boolean).join(' · '))}</title>`
-      + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${Math.max(12, r * 2.6).toFixed(1)}" style="fill:${color(id)}" opacity="${bright(id) ? 0.17 : 0.05}"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" style="fill:${id === from ? '#fff' : color(id)}" opacity="${bright(id) ? 1 : 0.75}"/>`
-      + (free ? `<text x="${free[0].toFixed(1)}" y="${free[1].toFixed(1)}" text-anchor="${free[2]}" font-size="${font.size}"${font.bold ? ' font-weight="700"' : ''} fill="#fff" opacity="${bright(id) ? 0.95 : 0.65}">${escapeXml(name)}</text>` : '') + '</a>');
+    out.push(`<a href="${escapeXml(address({ card: id }))}" aria-label="${escapeXml(fullName(id))}"${id === from ? ' class="me"' : ''}><title>${escapeXml([fullName(id), lifeText(id)].filter(Boolean).join(' · '))}</title>`
+      + `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="13" fill="transparent"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${color(id)}" stroke="${id === from ? '#2a2521' : '#fff'}" stroke-width="${id === from ? 3 : 1}" opacity="${bright(id) ? 1 : 0.8}"/>`
+      + (free || id === from ? `<text x="${(free ?? places[0])[0].toFixed(1)}" y="${(free ?? places[0])[1].toFixed(1)}" text-anchor="${(free ?? places[0])[2]}" font-size="${font.size}"${font.bold ? ' font-weight="700"' : ''}>${escapeXml(name)}</text>` : '') + '</a>');
   }
   return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="group" aria-label="${escapeXml(t('stars'))}">${out.join('')}</svg>`;
 }
 
+/** The drawing inside `stage`, that can be dragged and enlarged. The names come out with the mouse, or when it is enlarged */
+function starStage(id, stage, inPage) {
+  const mover = movable(stage, { most: 6, inPage, onmove: ({ scale }) => stage.classList.toggle('named-stars', scale > 1.45) });
+  new ResizeObserver((_, watch) => {
+    const w = stage.clientWidth, h = stage.clientHeight;
+    if (!w || !h) return;
+    watch.disconnect();
+    stage.replaceChildren(el('div.sheet', { style: { width: w + 'px', height: h + 'px' }, html: starSky(id, w, h) }));
+    mover.content(w, h);
+    mover.show(w / 2, h / 2, 1);
+  }).observe(stage);
+  return mover;
+}
 function starsBox(id) {
-  const w = Math.min(innerWidth, 1180) - (isPhone() ? 26 : 46), h = isPhone() ? Math.round(w * 1.15) : 600;
-  return el('section.stars', {}, el('div.starhead', {}, el('h2', {}, t('stars')), el('button.chip', { type: 'button', onclick: () => openStars(id) }, t('enlarge'))),
-    el('div', { html: starSky(id, w, h) }), el('p', {}, t('starsNote')));
+  const stage = el('div.stage.sky.in-page'), mover = starStage(id, stage, true);
+  return el('section.stars', { 'aria-label': t('stars') }, el('div.skybox', {}, stage, zoomButtons(mover, el('button.round', { type: 'button', 'aria-label': t('enlarge'), title: t('enlarge'), onclick: () => openStars(id) }, icon('fit')))), el('p', {}, t('starsNote')));
 }
 function openStars(id) {
-  const k = Math.max(1, Math.sqrt(starPlaces(id).spots.size / 60)), f = isPhone() ? 2 : 1, w = Math.round(innerWidth * f * k), h = Math.round(innerHeight * f * k);
-  const stage = el('div.stage', {}, el('div.sheet', { style: { width: w + 'px', height: h + 'px' }, html: starSky(id, w, h) })), mover = movable(stage, { most: 4 });
-  mover.content(w, h);
-  showOver(el('div.viewer.night', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('stars') }, stage, zoomButtons(mover), el('button.round.close', { type: 'button', 'aria-label': t('close'), onclick: closeOver }, '×')));
-  if (isPhone()) mover.show(w / 2, h / 2, 1); else mover.fit();
+  const stage = el('div.stage.sky'), mover = starStage(id, stage);
+  showOver(el('div.viewer.crowded', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('stars') }, stage, zoomButtons(mover), el('button.round.close', { type: 'button', 'aria-label': t('close'), onclick: closeOver }, '×')));
 }

@@ -113,26 +113,34 @@ function generations(focus, side) {
   }
 }
 
-/** Which of the four grandparents of `focus` each ancestor comes through: 0 to 3; the parents take that of their father */
-const linesOf = memo(focus => {
-  const lines = new Map([[focus, 0]]);
-  const climb = (id, line, depth) => {
-    if (!PEOPLE.has(id) || lines.has(id)) return;
-    lines.set(id, line);
-    climb(person(id).father, line, depth + 1);
-    climb(person(id).mother, depth === 1 ? line + 1 : line, depth + 1);
-  };
-  climb(person(focus).father, 0, 1);
-  climb(person(focus).mother, 2, 1);
-  return lines;
+/** The first known of the house of someone: up by the father or, if he is not known, by a mother with the same surname */
+const rootOf = memo(id => {
+  const { father, mother, surname } = person(id);
+  if (PEOPLE.has(father)) return rootOf(father);
+  return PEOPLE.has(mother) && surname && simple(person(mother).surname ?? '') === simple(surname) ? rootOf(mother) : id;
 });
-const LINE_COLORS = ['#2563a8', '#0f7b6c', '#b4491f', '#7b3f8c'], OTHER_COLOR = '#69736d';
-/** The color of someone, seen from `focus`: that of the line where they or a brother or sister are */
-function colorOf(id, focus) {
-  const lines = linesOf(focus);
-  const near = [id, ...siblingsOf(id), ...ancestorsOf(id).keys()].find(x => lines.has(x) && (x !== focus || id === focus));
-  return near === undefined ? OTHER_COLOR : LINE_COLORS[lines.get(near)];
-}
+const HOUSE_COLORS = ['#2470cc', '#c04e1a', '#11797f', '#66751a', '#a03f86', '#157a4c', '#8a6100', '#7a55c7', '#c2386f', '#97492b', '#3f62a8', '#4b7a33', '#7e4a9c', '#a8431f', '#2f7a93', '#7d6a2c'], OTHER_COLOR = '#857d73';
+/** The houses with a color of their own: first those of the ancestors of the owner of the tree, from the closest, and then the largest.
+    Map of the first one of each house to {color, name}. Whoever is alone in theirs shares the grey one */
+const houses = memo(() => {
+  const members = new Map();
+  for (const id of PEOPLE.keys()) members.set(rootOf(id), [...(members.get(rootOf(id)) ?? []), id]);
+  const main = PEOPLE.has(DATA.settings.main) ? DATA.settings.main : PEOPLE.keys().next().value;
+  const order = [...ancestorsOf(main).keys()].map(rootOf);
+  order.push(...[...members].filter(([, all]) => all.length > 1 || childrenOf(all[0]).length).sort((a, b) => b[1].length - a[1].length).map(([root]) => root));
+  // The surname of the first one, with its spellings. In Spain each generation changes the second surname: the shared words are the name
+  const name = root => {
+    const all = members.get(root).map(x => (person(x).surname ?? '').split(' ')).filter(words => words[0]);
+    const own = (person(root).surname ?? '').split(' ').filter(Boolean);
+    let same = 0;
+    while (same < own.length && all.every(words => words[same] && simple(words[same]) === simple(own[same]))) same++;
+    return [(same ? own.slice(0, same) : own).join(' ') || t('noSurname'), ...spellingsOf(root)].join(' / ');
+  };
+  const roots = [...new Set(order)], names = roots.map(name), first = i => (names.indexOf(names[i]) === names.lastIndexOf(names[i]) ? names[i] : `${names[i]} (${firstName(roots[i])})`);
+  return new Map(roots.map((root, i) => [root, { name: first(i), color: HOUSE_COLORS[i] ?? `hsl(${Math.round(i * 137.5 % 360)} 42% 37%)` }]));
+});
+const colorOf = id => houses().get(rootOf(id))?.color ?? OTHER_COLOR;
+const houseName = id => houses().get(rootOf(id))?.name ?? (person(id).surname || t('noSurname'));
 
 /* --- Origins: each parent counts for half; a line counts for the oldest birthplace known in it */
 const regionOf = place => DATA.places[place]?.region;

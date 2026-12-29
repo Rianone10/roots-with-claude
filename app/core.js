@@ -58,7 +58,7 @@ const simple = text => String(text).normalize('NFD').replace(/[\u0300-\u036f]/g,
 const isPhone = () => matchMedia('(max-width: 720px)').matches;
 
 /* --- Where we are: #view/person, and /card when the card of someone (or of a record) is open */
-const VIEWS = ['home', 'tree', 'fan', 'records', 'time', 'map'];
+const VIEWS = ['home', 'tree', 'fan', 'everybody', 'time', 'map', 'records'];
 const state = { view: 'home', focus: null, card: null };
 function readAddress() {
   const [view, focus, card] = decodeURIComponent(location.hash.slice(1)).split('/');
@@ -71,6 +71,7 @@ const address = change => { const s = { ...state, card: null, ...change }; retur
 const go = change => { location.hash = address(change); };
 
 const ICONS = {
+  everybody: 'M8 13a5 5 0 100-10 5 5 0 000 10zM17.5 14a3 3 0 100-6 3 3 0 000 6zM14 21.5a2.5 2.5 0 100-5 2.5 2.5 0 000 5z', more: 'M5 12h.01M12 12h.01M19 12h.01',
   home: 'M4 11l8-7 8 7v9h-5v-6H9v6H4z', tree: 'M9 3h6v5H9zM3 16h6v5H3zM15 16h6v5h-6zM12 8v4M6 16v-4h12v4',
   fan: 'M3 18a9 9 0 0118 0zM8 18a4 4 0 018 0M12 9v5', time: 'M3 6h10M7 12h12M5 18h8', map: 'M12 21s7-6.2 7-11.5a7 7 0 00-14 0C5 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
   here: 'M12 3v4M12 17v4M3 12h4M17 12h4M12 16a4 4 0 100-8 4 4 0 000 8z', fit: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5',

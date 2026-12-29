@@ -6,6 +6,8 @@
   python3 tools/tree.py build --single           out/tree.html, the page of the family, with the images inside
   python3 tools/tree.py build                    the same in out/page/, with the images in img/, if they are many
   python3 tools/tree.py build --private          with the dates of the living and the notes too, only for its owner
+  python3 tools/tree.py same FILE                is that page the one of this project, or one that somebody wrote?
+  python3 tools/tree.py update                   bring the latest version of the tool; tree/ and out/ are not touched
   python3 tools/tree.py web                      out/web.zip, the page with a password, for a website of the family
   python3 tools/tree.py serve                    see out/page in the browser
   python3 tools/tree.py find TEXT                people and records that mention a text
@@ -22,13 +24,16 @@ import datetime
 import functools
 import hashlib
 import http.server
+import io
 import json
 import mimetypes
 import re
 import secrets
 import shutil
 import sys
+import tempfile
 import unicodedata
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -453,33 +458,37 @@ def shared_leaks(tree, data, living, left_out, hidden_files):
     return out
 
 
+def page_parts(app):
+    """What is the same on the page of every family."""
+    words = {lang: json.loads((app / "words" / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGUAGES}
+    return {
+        "style": (app / "style.css").read_text(encoding="utf-8"),
+        "words": safe(words),
+        "world": (app / "world.json").read_text(encoding="utf-8"),
+        "script": "\n".join((app / name).read_text(encoding="utf-8") for name in SCRIPTS),
+    }
+
+
+def safe(value):
+    return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+
+
 def page(data, file_url):
     """app/ and the data, in one HTML file."""
     app = HOME / "app"
     html = (app / "index.html").read_text(encoding="utf-8")
-    script = "\n".join((app / name).read_text(encoding="utf-8") for name in SCRIPTS)
     files = {n for s in data["sources"].values() for n in s.get("files") or []}
     files |= {p["photo"] for p in data["people"].values() if p.get("photo")}
     data = dict(data, files={name: file_url(name) for name in sorted(files)})
-    words = {lang: json.loads((app / "words" / f"{lang}.json").read_text(encoding="utf-8")) for lang in LANGUAGES}
-
-    def safe(value):
-        return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
-
-    title = data["settings"].get("title") or words[data["settings"].get("language", "en")]["title"]
-    parts = {
-        "language": data["settings"].get("language", "en"),
-        "title": title.replace("&", "&amp;").replace("<", "&lt;"),
-        "style": (app / "style.css").read_text(encoding="utf-8"),
-        "data": safe(data), "words": safe(words),
-        "world": (app / "world.json").read_text(encoding="utf-8"),
-        "script": script,
-    }
+    fixed = page_parts(app)
+    language = data["settings"].get("language", "en")
+    title = data["settings"].get("title") or json.loads(fixed["words"])[language]["title"]
+    parts = {**fixed, "language": language, "data": safe(data), "title": title.replace("&", "&amp;").replace("<", "&lt;")}
     return re.sub(r"\{\{(\w+)\}\}", lambda m: parts[m.group(1)], html)
 
 
 SINGLE_MOST = 15_000_000  # an artifact in one file can have 16 MiB
-SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "stars.js", "everyone.js", "main.js")
+SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "lines.js", "stars.js", "everyone.js", "main.js")
 
 
 def data_uri(path):
@@ -542,6 +551,61 @@ def web(tree, out, renew=False):
         for path in files:
             pack.write(path, path.relative_to(index.parent).as_posix())
     return target, key["password"], left_out
+
+
+# ---------------------------------------------------------------- the same page for everybody
+PROJECT = "roots-with-claude"
+LATEST = f"https://github.com/Rianone10/{PROJECT}/archive/refs/heads/main.zip"
+SEAL = "seal.txt"  # in app/: what its files add up to, to notice that somebody changed them
+
+
+def seal(app):
+    total = hashlib.sha256()
+    for path in sorted(p for p in app.rglob("*") if p.is_file() and p.name != SEAL and not p.name.startswith(".")):
+        total.update(path.relative_to(app).as_posix().encode() + b"\0" + path.read_bytes().replace(b"\r\n", b"\n") + b"\0")
+    return total.hexdigest()
+
+
+def untouched(app):
+    path = app / SEAL
+    return path.is_file() and path.read_text(encoding="utf-8").strip() == seal(app)
+
+
+def not_the_same(text):
+    """The parts of the page of this project that a finished page does not have, letter by letter."""
+    text = text.replace("\r\n", "\n")
+    return [name for name, part in page_parts(HOME / "app").items() if part.strip() not in text]
+
+
+def update(home, source=None):
+    """Everything new from the project, except what belongs to the family. Says whether the page changes."""
+    config = home / ".git" / "config"
+    if config.is_file() and re.search(rf"{PROJECT}|family-tree-starter", config.read_text(encoding="utf-8")):
+        raise SystemExit("this copy is still joined to the public repository: use git pull")
+    try:
+        raw = Path(source).read_bytes() if source else urllib.request.urlopen(LATEST, timeout=60).read()
+    except OSError as error:
+        raise SystemExit(f"it cannot be downloaded ({error}). Get {LATEST} in another way and run: update --file main.zip")
+    before = seal(home / "app")
+    with tempfile.TemporaryDirectory() as folder:
+        with zipfile.ZipFile(io.BytesIO(raw)) as pack:
+            pack.extractall(folder)
+        new = next((path.parent.parent for path in Path(folder).glob("*/tools/tree.py")), None)
+        if not new or not untouched(new / "app"):
+            raise SystemExit("that file is not a whole copy of the project: nothing was changed")
+        if not untouched(home / "app"):
+            shutil.copytree(home / "app", home / "out" / "app-before", dirs_exist_ok=True)
+        for path in new.iterdir():
+            target = home / path.name
+            if path.name in ("tree", "out") or path.name == ".gitignore" and target.exists():
+                continue
+            if path.is_file():
+                shutil.copyfile(path, target)
+                continue
+            if path.name != ".claude":  # there may be other things of theirs in it
+                shutil.rmtree(target, ignore_errors=True)
+            shutil.copytree(path, target, dirs_exist_ok=True)
+    return before != seal(home / "app")
 
 
 # ---------------------------------------------------------------- what to look for
@@ -779,6 +843,9 @@ def report(tree):
 
 
 def main(argv=None):
+    for stream in (sys.stdout, sys.stderr):  # a Windows console may not have every letter
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--tree", default=str(HOME / "tree"))
     parser.add_argument("--out", default=str(HOME / "out"))
@@ -788,6 +855,9 @@ def main(argv=None):
     making = commands.add_parser("build")
     making.add_argument("--single", action="store_true", help="one file, with the images inside")
     making.add_argument("--private", action="store_true", help="with the living and the notes: never to be shared")
+    commands.add_parser("same").add_argument("file")
+    commands.add_parser("update").add_argument("--file", help="the ZIP of the project, if it is already downloaded")
+    commands.add_parser("seal")
     commands.add_parser("web").add_argument("--new-password", action="store_true", help="everybody will have to type it again")
     commands.add_parser("serve").add_argument("--port", type=int, default=8800)
     commands.add_parser("find").add_argument("text")
@@ -802,6 +872,17 @@ def main(argv=None):
         start(folder, args.language)
         print(f"created {folder}")
         return 0
+    if args.command == "seal":
+        (HOME / "app" / SEAL).write_text(seal(HOME / "app") + "\n", encoding="utf-8")
+        return 0
+    if args.command == "update":
+        print("updated: build and publish the page again at its link" if update(HOME, args.file) else "updated: the page is the same as before")
+        return 0
+    if args.command == "same":
+        different = not_the_same(Path(args.file).read_text(encoding="utf-8", errors="replace"))
+        print(f"NOT the page of this project, different: {', '.join(different)}. Do not publish it: publish what build makes, as it is"
+              if different else "it is the page of this project")
+        return 1 if different else 0
     if args.command == "serve":
         if not (out / "page" / "index.html").is_file():
             raise SystemExit("There is no page yet: run build first")
@@ -819,6 +900,8 @@ def main(argv=None):
         target, left_out = build(tree, out, args.single, args.private)
         for sid, why in sorted(left_out.items()):
             print(f"not on the page: sources/{sid} ({why})")
+        if not untouched(HOME / "app"):
+            print("warning: app/ was changed, so this page is not like everybody's. If the person did not ask for it, run update and build again")
         print(target)
         if args.private:
             print("it has the dates of the living: only for its owner, not to be published")

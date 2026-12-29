@@ -149,14 +149,14 @@ function compose(focus, { side, reach, doubtsOnly, poster } = {}) {
   const X = x => gutter + CARD.margin + shift + (x - plan.left) * (CARD.w + CARD.gapX), Y = up => head + (plan.top - up) * CARD.row + 38;
   const mid = x => X(x) + CARD.w / 2;
   const box = (x, y, bw, bh, o) => shapes.push({ kind: 'box', x, y, w: bw, h: bh, ...o });
-  const line = (points, o = {}) => shapes.push({ kind: 'line', points, color: '#7d8a83', width: 2, ...o });
-  const text = (value, x, y, o) => shapes.push({ kind: 'text', text: value, x, y, size: 13, color: '#1c2622', ...o });
+  const line = (points, o = {}) => shapes.push({ kind: 'line', points, color: '#8d8375', width: 2, ...o });
+  const text = (value, x, y, o) => shapes.push({ kind: 'text', text: value, x, y, size: 13, color: '#2a2521', ...o });
   const known = new Map(coverage(focus, side).map(r => [r.up, r]));
 
   if (poster) box(0, 0, w, h, { fill: '#ffffff' });
   for (let up = plan.top; up >= plan.bottom; up--) {
     const y = head + (plan.top - up) * CARD.row;
-    if ((plan.top - up) % 2 === 0) box(0, y, w, CARD.row, { fill: '#eef2ec' });
+    if ((plan.top - up) % 2 === 0) box(poster ? 0 : -4000, y, poster ? w : w + 8000, CARD.row, { fill: '#f3eee6' });
   }
   for (const l of plan.lines) {
     const y = Y(l.up);
@@ -169,8 +169,8 @@ function compose(focus, { side, reach, doubtsOnly, poster } = {}) {
   }
   for (const item of plan.items) {
     const p = person(item.id), x = X(item.x), y = Y(item.up), color = colorOf(item.id, focus), doubts = doubtsOf(item.id);
-    const solid = item.role === 'line' || item.role === 'focus', ink = solid ? '#ffffff' : '#1c2622', faded = doubtsOnly && !doubts.length ? 0.22 : undefined;
-    if (item.role === 'focus') box(x - 6, y - 6, CARD.w + 12, CARD.h + 12, { r: 15, stroke: '#1c2622', width: 3, fill: '#ffffff' });
+    const solid = item.role === 'line' || item.role === 'focus', ink = solid ? '#ffffff' : '#2a2521', faded = doubtsOnly && !doubts.length ? 0.22 : undefined;
+    if (item.role === 'focus') box(x - 6, y - 6, CARD.w + 12, CARD.h + 12, { r: 15, stroke: '#2a2521', width: 3, fill: '#ffffff' });
     box(x, y, CARD.w, CARD.h, { r: 10, fill: solid ? color : '#ffffff', stroke: color, width: 2.5, opacity: faded });
     const max = CARD.w - 16, content = [];
     const put = (value, style, most) => wrap(value, style, max, most).forEach((s, i) => content.push({ s, style, step: style.size * (i ? 1.15 : 1.32) }));
@@ -217,14 +217,14 @@ function compose(focus, { side, reach, doubtsOnly, poster } = {}) {
     for (const l of labels) {
       const lines = wrap(l.name, { size: 18, serif: true, bold: true }, gutter - CARD.margin - 20, 3);
       lines.forEach((s, i) => text(s, CARD.margin, l.y + 62 + i * 22, { size: 18, serif: true, bold: true }));
-      l.known.split('\n').forEach((s, i) => text(s, CARD.margin, l.y + 62 + lines.length * 22 + i * 17, { size: 12.5, color: '#51605a' }));
+      l.known.split('\n').forEach((s, i) => text(s, CARD.margin, l.y + 62 + lines.length * 22 + i * 17, { size: 12.5, color: '#5f574d' }));
     }
     const title = t(side ? 'poster.' + side : 'poster.title', { name: fullName(focus) }), style = { size: 58 * k, serif: true, bold: true };
     text(title, w / 2, 92 * k, { ...style, size: Math.min(style.size, style.size * (w - 80) / widthOf(title, style)), anchor: 'middle' });
     const first = Math.min(...plan.items.map(i => birthYear(i.id)).filter(Boolean));
     text(t('poster.sub', { n: new Set(plan.items.map(i => i.id)).size, g: rows }) + (Number.isFinite(first) ? ' · ' + t('poster.since', { year: first }) : ''),
-      w / 2, 138 * k, { size: 24 * k, color: '#51605a', anchor: 'middle' });
-    text(t('poster.legend') + ' · ' + new Date().toLocaleDateString(language, { dateStyle: 'long' }), w / 2, h - 36 * k, { size: 17 * k, color: '#51605a', anchor: 'middle' });
+      w / 2, 138 * k, { size: 24 * k, color: '#5f574d', anchor: 'middle' });
+    text(t('poster.legend') + ' · ' + new Date().toLocaleDateString(language, { dateStyle: 'long' }), w / 2, h - 36 * k, { size: 17 * k, color: '#5f574d', anchor: 'middle' });
   }
   return { w, h, shapes, cards, labels };
 }
