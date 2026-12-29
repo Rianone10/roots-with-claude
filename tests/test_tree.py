@@ -166,6 +166,21 @@ class Unlisted(Case):
         self.change("people/louise-lefevre", unlisted_children=["Anna", {"name": "Zoe", "partner": "Luca", "children": ["Sara"]}])
         self.assertEqual(self.run_tool("check")[0], 0)
 
+    def test_a_partner_without_a_card(self):
+        for wrong in ("", ["Inés"], {"name": "Inés"}):
+            with self.subTest(wrong=wrong):
+                self.change("people/hugo-montero", unlisted_partner=wrong)
+                self.assertEqual(self.run_tool("check")[0], 1)
+        self.change("people/hugo-montero", unlisted_partner="Inés Roca")
+        self.assertEqual(self.run_tool("build", "--single")[0], 0)
+        self.assertEqual(self.data("tree.html")["people"]["hugo-montero"]["unlisted_partner"], "Inés Roca")
+        if shutil.which("node"):
+            done = subprocess.run(["node", str(HOME / "tests/layout.js"), str(self.folder / "out/tree.html"), "count"], capture_output=True, text=True)
+            self.assertIn("55 people", done.stdout)
+            self.assertEqual(done.returncode, 0, done.stdout)
+        self.change("people/pietro-ferrando", unlisted_partner="Teresa Giraudo")   # she has a card
+        self.assertEqual(self.run_tool("check")[0], 1)
+
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_everybody_is_counted_once(self):
         self.run_tool("build", "--single")

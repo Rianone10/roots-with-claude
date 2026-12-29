@@ -22,7 +22,15 @@ const wholeTree = memo(() => {
     }
     add(item.children ?? [], card, [key, ...me.partners]);
   });
-  for (const [id, p] of PEOPLE) add(p.unlisted_children ?? [], id, [id, ...(partnersOf(id).length === 1 ? partnersOf(id) : [])]);
+  for (const [id, p] of PEOPLE) {
+    const mates = [...partnersOf(id)];
+    if (p.unlisted_partner) {
+      mates.push(id + '+');
+      all.get(id).partners.push(id + '+');
+      all.set(id + '+', { name: p.unlisted_partner, card: id, named: true, parents: [], partners: [id] });
+    }
+    add(p.unlisted_children ?? [], id, [id, ...(mates.length === 1 ? mates : [])]);
+  }
   // A couple whose two families name them is written on both cards
   for (const { me, name, card } of elsewhere) {
     const other = elsewhere.find(x => x.me.card === card && x.me.name === name && x.name === me.name && x.card === me.card);
@@ -37,6 +45,7 @@ const everybody = memo(who => {
   if (!who) return all;
   const kin = relativesOf(who), blood = new Set([...kin].filter(([, link]) => !link.through).map(([id]) => id)), family = new Set(kin.keys());
   for (const [key, one] of all) if (one.named && one.parents.some(p => blood.has(p))) { blood.add(key); family.add(key); one.partners.forEach(p => family.add(p)); }
+  for (const id of blood) if (all.has(id + '+')) family.add(id + '+');
   const inside = list => list.filter(k => family.has(k));
   return new Map([...all].filter(([key]) => family.has(key)).map(([key, one]) => [key, { ...one, parents: inside(one.parents), partners: inside(one.partners) }]));
 });

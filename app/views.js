@@ -434,7 +434,7 @@ function personCard(id) {
     DATA.mode !== 'private' && p.living && el('p.note', {}, t('living')),
     p.life?.length > 0 && el('section', {}, el('h3', {}, t('life')), el('ul.story', {}, p.life.map(x => el('li', {}, x.text, ' ', recordLinks(x.sources))))),
     group(t('parents'), parentsOf(id)), parentsOf(id).length > 0 && p.parents && el('p.note', {}, t('parents.' + p.parents)),
-    group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), group(t('children'), childrenOf(id), lifeText), namedFamily(id), group(t('siblings'), siblingsOf(id), lifeText),
+    group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), p.unlisted_partner && [!partnersOf(id).length && el('h3', {}, t('partners')), el('ul.named', {}, el('li', {}, p.unlisted_partner))], group(t('children'), childrenOf(id), lifeText), namedFamily(id), group(t('siblings'), siblingsOf(id), lifeText),
     parentsOf(id).length > 0 && el('section', {}, el('h3', {}, t('originsShort')), originsBox(id)),
     p.sources?.length > 0 && el('section', {}, el('h3', {}, `${t('records')} (${p.sources.length})`), el('ul.people', {}, p.sources.filter(x => SOURCES.has(x)).map(x => el('li', {}, el('a.who', { href: address({ card: 'record:' + x }) }, el('span', {}, SOURCES.get(x).title, el('small', {}, dateText(SOURCES.get(x).date)))))))),
     p.notes && el('section', {}, el('h3', {}, t('notes')), paragraphs(p.notes)),

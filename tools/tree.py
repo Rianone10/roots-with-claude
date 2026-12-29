@@ -46,7 +46,7 @@ DOUBTS = ("link", "name", "surname", "date", "place", "record")
 KINDS = ("birth", "baptism", "marriage", "death", "census", "military", "travel", "press", "photo", "interview", "other")
 READINGS = ("sure", "doubtful", "index")
 PERSON_KEYS = {"name", "surname", "nickname", "sex", "birth", "death", "living", "father", "mother", "parents", "partners",
-               "work", "photo", "doubts", "life", "sources", "notes", "audited", "unlisted_children"}
+               "work", "photo", "doubts", "life", "sources", "notes", "audited", "unlisted_children", "unlisted_partner"}
 SOURCE_KEYS = {"private", "title", "kind", "date", "place", "archive", "link", "files", "text", "reading", "note"}
 DATE = re.compile(r"^([~<>]?)(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$")
 ID = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
@@ -265,6 +265,11 @@ def check(tree):
             if not reason:
                 errors.append(f"{where}: the doubt «{kind}» needs its reason")
         unlisted(where, card.get("unlisted_children", []))
+        mate = card.get("unlisted_partner")
+        if mate is not None and not (isinstance(mate, str) and mate.strip()):
+            errors.append(f"{where}: unlisted_partner is a name")
+        elif mate and any(pid in pair and plain(full_name(tree.people[other])) == plain(mate) for pair in tree.couples for other in pair if other != pid and other in tree.people):
+            errors.append(f"{where}: {mate} already has a card: take unlisted_partner away")
         for item in card.get("life") or []:
             if not isinstance(item, dict) or not item.get("text"):
                 errors.append(f"{where}: each item of life has a text")
@@ -369,7 +374,7 @@ def shared_data(tree):
             card.pop(key, None)
         if pid in living:
             place = (card.get("birth") or {}).get("place")
-            kept = {k: card[k] for k in ("name", "surname", "sex", "father", "mother", "parents", "unlisted_children") if card.get(k)}
+            kept = {k: card[k] for k in ("name", "surname", "sex", "father", "mother", "parents", "unlisted_children", "unlisted_partner") if card.get(k)}
             if place and tree.settings.get("livingPlaces", True):
                 kept["birth"] = {"place": place}
             card.clear()
@@ -438,13 +443,13 @@ def private_records(tree, living):
 def shared_leaks(tree, data, living, left_out, hidden_files):
     """A second look at the finished data, without trusting how it was made."""
     out = []
-    allowed = {"name", "surname", "sex", "father", "mother", "parents", "living", "birth", "unlisted_children"}
+    allowed = {"name", "surname", "sex", "father", "mother", "parents", "living", "birth", "unlisted_children", "unlisted_partner"}
     for pid in living:
         out += [f"{pid}: {key}" for key in sorted(set(data["people"][pid]) - allowed)]
         if set(data["people"][pid].get("birth") or {}) - {"place"}:
             out.append(f"{pid}: birth date")
     out += [f"wedding of {' and '.join(c['pair'])}" for c in data["couples"] if living & set(c["pair"]) and set(c) - {"pair"}]
-    told = json.dumps([[{k: v for k, v in c.items() if k not in ("name", "surname", "father", "mother", "unlisted_children")} for c in data["people"].values()],
+    told = json.dumps([[{k: v for k, v in c.items() if k not in ("name", "surname", "father", "mother", "unlisted_children", "unlisted_partner")} for c in data["people"].values()],
                        list(data["sources"].values())], ensure_ascii=False)
     out += [f"{pid}: named in a text" for pid in names_in(tree, living, told)]
     texts = json.dumps([[c.get("life"), c.get("doubts")] for c in data["people"].values()]

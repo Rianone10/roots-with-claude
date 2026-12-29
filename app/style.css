@@ -140,3 +140,4 @@ dl { margin: 18px 0 0; } dl div { display: grid; grid-template-columns: 96px 1fr
 .legend .kin { height: 0; width: 24px; border: 0; border-top: 3px dashed #c22f2f; border-radius: 0; } .relatives { margin-top: 12px; padding-left: 14px; border-left: 3px solid #c22f2f; } .relatives li { padding: 3px 0; } .relatives small { display: block; }
 @media (max-width: 720px) { .stars .sky { height: 118vw; min-height: 0; max-height: 72dvh; } }
 @media (min-width: 721px) { .treepage .stage { height: calc(100vh - 385px); } .everyone .board .stage { height: calc(100vh - 260px); } .home .everyone .board .stage { height: min(640px, 74vh); } }
+#card .origins ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } .legend .join, .legend .again, .legend .kin { background: none; }
