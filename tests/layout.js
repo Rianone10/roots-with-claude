@@ -4,7 +4,7 @@ const html = fs.readFileSync(process.argv[2], 'utf8');
 const text = id => new RegExp(`<script[^>]*id="${id}"[^>]*>([^]*?)</script>`).exec(html)[1];
 const code = ['core.js', 'family.js', 'drawing.js', 'everyone.js'].map(f => fs.readFileSync(path.join(__dirname, '../app', f), 'utf8')).join('\n');
 const page = { getElementById: id => ({ textContent: text(id) }), createElement: () => ({ getContext: () => null }) };
-const { arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf, generations, everybody, everyoneMap } = vm.runInNewContext(code + '\n;({ arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf, generations, everybody, everyoneMap })', { document: page, localStorage: { getItem: () => null }, console });
+const { arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf, generations, everybody, everyoneMap, relatedCouples } = vm.runInNewContext(code + '\n;({ arrange, PEOPLE, relativesOf, ancestorsOf, childrenOf, partnersOf, generations, everybody, everyoneMap, relatedCouples })', { document: page, localStorage: { getItem: () => null }, console });
 const wrong = [];
 for (const id of PEOPLE.keys()) {
   const cards = arrange(id).items, drawn = new Set(cards.map(c => c.id));
@@ -47,6 +47,7 @@ for (const id of PEOPLE.keys()) {
 const map = everyoneMap(1.5), dots = [...map.at.values()];
 if (map.at.size !== everybody().size || map.homes.reduce((sum, h) => sum + h.people.length, 0) !== everybody().size) wrong.push('the whole family lacks somebody, or has them twice');
 dots.forEach((a, i) => { if (dots.slice(i + 1).some(b => Math.hypot(a.x - b.x, a.y - b.y) < 9)) wrong.push('two dots are in one place in the whole family'); });
+for (const c of relatedCouples()) if (c.path[0] !== c.a || c.path.at(-1) !== c.b || c.path.length !== c.up + c.down + 1) wrong.push(`the way between ${c.a} and ${c.b} is not right`);
 console.log(wrong.slice(0, 20).join('\n'));
-if (process.argv[3] === 'count') console.log(`${everybody().size} people`);
+if (process.argv[3] === 'count') console.log(`${everybody().size} people, ${relatedCouples().map(c => `${everybody().get(c.a).name} + ${everybody().get(c.b).name} ${c.up}-${c.down}`).join()}`);
 process.exit(wrong.length ? 1 : 0);

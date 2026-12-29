@@ -242,5 +242,15 @@
  "laterOnes": "Later descendants",
  "childrenOf": "Children of {name}",
  "namedNote": "In grey, relatives without a card of their own.",
- "legendDirect": "Ancestors of {name}"
+ "legendDirect": "Ancestors of {name}",
+ "stars": "The family constellation",
+ "starsNote": "Each star is a person: the brightest are ancestors, and each colour is a branch. Dotted lines join couples. Touch one to open it.",
+ "legendKin": "Couples who were relatives",
+ "kinCousins2": "first cousins",
+ "kinCousins3": "second cousins",
+ "kinCousins4": "third cousins",
+ "kinFar": "distant relatives",
+ "kinCommon": "In common: {names}. Generations: {a} above {x}, {b} above {y}",
+ "kinProbable": "probable, to be confirmed",
+ "and": "and"
 }

@@ -66,6 +66,27 @@ const families = memo(() => {
   return homes;
 });
 
+/** Couples who had an ancestor in common: {a, b, up, down, tops, path, probable}. `path` goes from one up to that ancestor and down to the other */
+const relatedCouples = memo(() => {
+  const all = everybody(), found = [];
+  const above = key => {
+    const steps = new Map([[key, { up: 0, from: null }]]);
+    for (const [k, { up }] of steps) for (const p of all.get(k).parents) if (!steps.has(p)) steps.set(p, { up: up + 1, from: k });
+    return steps;
+  };
+  for (const [a, one] of all) if (one.parents.length) for (const b of one.partners) if (a < b && all.get(b).parents.length) {
+    const mine = above(a), theirs = above(b), common = [...mine.keys()].filter(k => theirs.has(k)).sort((x, y) => mine.get(x).up + theirs.get(x).up - mine.get(y).up - theirs.get(y).up);
+    if (!common.length) continue;
+    const top = common[0], up = mine.get(top).up, down = theirs.get(top).up, climb = steps => { const way = []; for (let k = top; k !== null; k = steps.get(k).from) way.push(k); return way; };
+    const path = [...climb(mine).reverse(), ...climb(theirs).slice(1)];
+    found.push({ a, b, up, down, path, tops: common.filter(k => mine.get(k).up === up && theirs.get(k).up === down && (k === top || all.get(top).partners.includes(k))),
+      probable: path.some(k => k !== top && PEOPLE.has(k) && person(k).parents === 'probable') });
+  }
+  return found;
+});
+/** Who they were to each other before the wedding */
+const kinOfCouple = c => t(c.up === c.down && c.up >= 2 && c.up <= 4 ? 'kinCousins' + c.up : 'kinFar') + (c.probable ? ` (${t('kinProbable')})` : '');
+
 /** Where each family goes, and the marriages between families. The marriages of the ancestors
     of the owner of the tree count first, then those of people with a card: one is `again` if its two families were already joined */
 const everyoneMap = memo(wide => {
@@ -127,6 +148,7 @@ function everyoneSvg(map, from) {
     line(up, key, `stroke="${color(key)}" stroke-opacity="${strong ? 0.75 : 0.4}" stroke-width="${strong ? 1.6 : 1}"${mate ? ' stroke-dasharray="2 3"' : ''}`);
   }
   for (const j of map.joins) line(j.a, j.b, j.again ? 'stroke="#d99a00" stroke-width="3"' : `stroke="#4d5a54" stroke-opacity="${direct.has(j.a) && direct.has(j.b) ? 0.85 : 0.45}" stroke-width="1.6"`);
+  for (const c of relatedCouples()) out.push(`<path d="M${c.path.map(k => `${n(at(k).x)} ${n(at(k).y)}`).join('L')}" fill="none" stroke="#c22f2f" stroke-width="2.6" stroke-dasharray="7 4"/>`);
   for (const [key, one] of all) {
     const r = key === from ? 7.5 : direct.has(key) ? 5.6 : one.named ? 3.4 : 4.2;
     out.push(`<circle cx="${n(at(key).x)}" cy="${n(at(key).y)}" r="${r}" fill="${direct.has(key) || one.named ? color(key) : '#fff'}" stroke="${key === from ? '#1c2622' : one.named ? '#fff' : color(key)}" stroke-width="${key === from ? 3 : one.named ? 0.8 : 1.8}"/>`);
@@ -159,6 +181,7 @@ function everyoneStage(from, stage, free) {
       + `<circle cx="${n1(here.x)}" cy="${n1(here.y)}" r="9.5" fill="none" stroke="#1c2622" stroke-width="3"/>`;
     const more = one.named ? t('namedOn', { name: fullName(one.card) }) : [relationText(key, from), lifeText(key)].filter(Boolean).join(' · ');
     tip.replaceChildren(el('strong', {}, one.name), ...(more ? [el('span', {}, more)] : []), ...(one.partners.length ? [el('span', {}, '⚭ ' + one.partners.map(k => all.get(k).name).join(', '))] : []),
+      ...relatedCouples().filter(c => c.a === key || c.b === key).map(c => el('span', {}, `${firstWord(c.a)} ${t('and')} ${firstWord(c.b)}: ${kinOfCouple(c)}`)),
       el('a', { href: address({ card: one.card }), onclick: () => { if (!document.getElementById('over').hidden) closeOver(); } }, t('openCard')));
     locate();
   };
@@ -185,16 +208,19 @@ function everyoneStage(from, stage, free) {
   if (free) { mover.content(map.w, map.h); requestAnimationFrame(fit); } else new ResizeObserver(fit).observe(stage);
   return { mover, map };
 }
+const firstWord = key => (PEOPLE.has(key) ? firstName(key) : everybody().get(key).name.split(' ')[0]);
 const n1 = v => v.toFixed(1);
 
 function everyoneBox(id) {
-  const stage = el('div.stage.crowd.still'), all = everybody(), key = (mark, words) => el('li', {}, el('i.' + mark), words);
+  const stage = el('div.stage.crowd.still'), all = everybody(), related = relatedCouples(), key = (mark, words) => el('li', {}, el('i.' + mark), words);
   const { map } = everyoneStage(id, stage);
   if (isPhone()) stage.style.height = Math.min(innerHeight * 0.62, map.h / map.w * innerWidth + 20) + 'px';
   return el('section.panel.everyone', {}, el('div.starhead', {}, el('h2', {}, t('everyoneTitle')), el('button.chip', { type: 'button', onclick: () => openEveryone(id) }, t('enlarge'))),
     el('p.note', {}, t('everyoneNote')), el('div.board', {}, stage),
     el('ul.legend', {}, key('direct', t('legendDirect', { name: firstName(id) })), key('rest', t('legendRest')), [...all.values()].some(x => x.named) && key('named', t('legendNamed')),
-      map.joins.length > 0 && key('join', t('legendJoin')), map.joins.some(j => j.again) && key('again', t('legendAgain'))));
+      map.joins.length > 0 && key('join', t('legendJoin')), map.joins.some(j => j.again) && key('again', t('legendAgain')), related.length > 0 && key('kin', t('legendKin'))),
+    related.length > 0 && el('ul.relatives', {}, related.map(c => el('li', {}, el('strong', {}, `${all.get(c.a).name} ${t('and')} ${all.get(c.b).name}`), `: ${kinOfCouple(c)}`,
+      el('small', {}, t('kinCommon', { names: c.tops.map(k => all.get(k).name).join(` ${t('and')} `), a: c.up, b: c.down, x: firstWord(c.a), y: firstWord(c.b) }))))));
 }
 function openEveryone(id) {
   const stage = el('div.stage.crowd'), { mover } = everyoneStage(id, stage, true);

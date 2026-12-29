@@ -479,7 +479,7 @@ def page(data, file_url):
 
 
 SINGLE_MOST = 15_000_000  # an artifact in one file can have 16 MiB
-SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "everyone.js", "main.js")
+SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "stars.js", "everyone.js", "main.js")
 
 
 def data_uri(path):

@@ -242,5 +242,15 @@
  "laterOnes": "Descendants suivants",
  "childrenOf": "Enfants de {name}",
  "namedNote": "En gris, des proches sans fiche propre.",
- "legendDirect": "Ancêtres de {name}"
+ "legendDirect": "Ancêtres de {name}",
+ "stars": "La constellation de la famille",
+ "starsNote": "Chaque étoile est une personne : les plus brillantes sont des ancêtres et chaque couleur est une branche. Les pointillés relient les couples. Touchez-en une pour l’ouvrir.",
+ "legendKin": "Couples qui étaient parents",
+ "kinCousins2": "cousins germains",
+ "kinCousins3": "cousins issus de germains",
+ "kinCousins4": "cousins au troisième degré",
+ "kinFar": "parents éloignés",
+ "kinCommon": "En commun : {names}. Générations : {a} au-dessus de {x}, {b} au-dessus de {y}",
+ "kinProbable": "probable, à confirmer",
+ "and": "et"
 }

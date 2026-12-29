@@ -242,5 +242,15 @@
  "laterOnes": "Discendenti successivi",
  "childrenOf": "Figli di {name}",
  "namedNote": "In grigio, parenti senza scheda propria.",
- "legendDirect": "Antenati di {name}"
+ "legendDirect": "Antenati di {name}",
+ "stars": "La costellazione della famiglia",
+ "starsNote": "Ogni stella è una persona: le più luminose sono antenati e ogni colore è un ramo. La linea a puntini unisce le coppie. Toccane una per aprirla.",
+ "legendKin": "Coppie che erano parenti",
+ "kinCousins2": "primi cugini",
+ "kinCousins3": "secondi cugini",
+ "kinCousins4": "terzi cugini",
+ "kinFar": "parenti lontani",
+ "kinCommon": "In comune: {names}. Generazioni: {a} sopra {x}, {b} sopra {y}",
+ "kinProbable": "probabile, da confermare",
+ "and": "e"
 }

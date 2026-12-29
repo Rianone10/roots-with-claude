@@ -122,7 +122,7 @@ class Unlisted(Case):
     def test_everybody_is_counted_once(self):
         self.run_tool("build", "--single")
         done = subprocess.run(["node", str(HOME / "tests/layout.js"), str(self.folder / "out/tree.html"), "count"], capture_output=True, text=True)
-        self.assertIn("54 people", done.stdout)   # 44 cards and 10 more; the couple named on two cards counts once
+        self.assertRegex(done.stdout, "54 people, .*Rueda [+] .*Rueda 2-2")   # 44 cards and 10 more; the couple named on two cards counts once
 
 
 class Web(Case):

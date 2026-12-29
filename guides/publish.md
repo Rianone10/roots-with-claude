@@ -9,7 +9,7 @@ The person sees their tree on a private page of their Claude account, always at 
 3. Ask for the `downloads` capability in the same step, or right after it. Without it, the buttons "Save image" and "Save PDF" do not work.
 4. Write the link in `tree/settings.json`, as `"page"`.
 
-**Never write a page of your own**, not even a provisional one, a summary or a nicer version. The design is already made: home with the selector, tree, fan, timeline, map, the drawing of the whole family, image and PDF. It all comes out of `build`. If something is missing on the page, it is missing on the cards. The file is long because it carries the outline of the countries and the texts in four languages; what changes from one time to the next is only the data.
+**Never write a page of your own**, not even a provisional one, a summary or a nicer version. The design is already made: home with the selector, tree, fan, timeline, map, constellation, the drawing of the whole family, image and PDF. It all comes out of `build`. If something is missing on the page, it is missing on the cards. The file is long because it carries the outline of the countries and the texts in four languages; what changes from one time to the next is only the data.
 
 ## Update
 

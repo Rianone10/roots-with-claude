@@ -50,6 +50,10 @@ Derrière Claude, il y a une équipe qu'il appelle au besoin, sans que vous le d
 
 <img src="docs/screenshots/fr-everyone.webp" alt="Toute la famille, avec les branches qui se rejoignent" width="100%">
 
+**La constellation de la famille**
+
+<img src="docs/screenshots/fr-stars.webp" alt="La constellation de la famille" width="100%">
+
 <table>
 <tr><td width="50%"><img src="docs/screenshots/fr-fan.webp" alt="L'éventail, avec les places encore vides" width="100%"><br><b>L'éventail, avec les places encore vides</b></td>
 <td width="50%"><img src="docs/screenshots/fr-time.webp" alt="La chronologie, face à l'histoire" width="100%"><br><b>La chronologie, face à l'histoire</b></td></tr>

@@ -50,6 +50,10 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 
 <img src="docs/screenshots/en-everyone.webp" alt="The whole family, with the branches that meet" width="100%">
 
+**The family constellation**
+
+<img src="docs/screenshots/en-stars.webp" alt="The family constellation" width="100%">
+
 <table>
 <tr><td width="50%"><img src="docs/screenshots/en-fan.webp" alt="The fan, with the gaps still to fill" width="100%"><br><b>The fan, with the gaps still to fill</b></td>
 <td width="50%"><img src="docs/screenshots/en-time.webp" alt="The timeline, next to history" width="100%"><br><b>The timeline, next to history</b></td></tr>

@@ -50,6 +50,10 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 
 <img src="docs/screenshots/es-everyone.webp" alt="Toda la familia, con las ramas que se unen" width="100%">
 
+**La constelación de la familia**
+
+<img src="docs/screenshots/es-stars.webp" alt="La constelación de la familia" width="100%">
+
 <table>
 <tr><td width="50%"><img src="docs/screenshots/es-fan.webp" alt="El abanico, con los huecos por llenar" width="100%"><br><b>El abanico, con los huecos por llenar</b></td>
 <td width="50%"><img src="docs/screenshots/es-time.webp" alt="La cronología, junto a la historia" width="100%"><br><b>La cronología, junto a la historia</b></td></tr>

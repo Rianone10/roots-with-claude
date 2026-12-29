@@ -19,7 +19,11 @@
       "partner": "Diego Ferrando",
       "partnerFrom": "raul-ferrando",
       "children": [
-        "Lola Ferrando Rueda",
+        {
+          "name": "Lola Ferrando Rueda",
+          "partner": "Pablo Marín Rueda",
+          "partnerFrom": "milagros-montero"
+        },
         "Tomás Ferrando Rueda"
       ]
     },
@@ -34,7 +38,11 @@
             "Leo Haddad Marín"
           ]
         },
-        "Pablo Marín Rueda"
+        {
+          "name": "Pablo Marín Rueda",
+          "partner": "Lola Ferrando Rueda",
+          "partnerFrom": "milagros-montero"
+        }
       ]
     }
   ]
