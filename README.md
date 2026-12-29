@@ -46,9 +46,9 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 
 <img src="docs/screenshots/en-tree.webp" alt="The tree by generations" width="100%">
 
-**The family constellation**
+**The whole family, with the branches that meet**
 
-<img src="docs/screenshots/en-stars.webp" alt="The family constellation" width="100%">
+<img src="docs/screenshots/en-everyone.webp" alt="The whole family, with the branches that meet" width="100%">
 
 <table>
 <tr><td width="50%"><img src="docs/screenshots/en-fan.webp" alt="The fan, with the gaps still to fill" width="100%"><br><b>The fan, with the gaps still to fill</b></td>
@@ -63,7 +63,7 @@ Behind Claude there is a team that it calls when needed, without you asking: one
 
 **And on the phone**
 
-<p><img src="docs/screenshots/en-phone-home.webp" alt="Home" width="24%"> <img src="docs/screenshots/en-phone-tree.webp" alt="Generations" width="24%"> <img src="docs/screenshots/en-phone-person.webp" alt="A person" width="24%"> <img src="docs/screenshots/en-phone-stars.webp" alt="Constellation" width="24%"></p>
+<p><img src="docs/screenshots/en-phone-home.webp" alt="Home" width="24%"> <img src="docs/screenshots/en-phone-tree.webp" alt="Generations" width="24%"> <img src="docs/screenshots/en-phone-person.webp" alt="A person" width="24%"> <img src="docs/screenshots/en-phone-everyone.webp" alt="The whole family" width="24%"></p>
 
 *All the people here are invented.*
 

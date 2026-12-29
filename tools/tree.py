@@ -170,6 +170,16 @@ def good_date(value):
     return True
 
 
+def named(items):
+    """All the descendants without a card of a list, of any generation, as {name, partner, partnerFrom, children}."""
+    for item in items if isinstance(items, list) else []:
+        if isinstance(item, dict):
+            yield item
+            yield from named(item.get("children"))
+        else:
+            yield {"name": item}
+
+
 def check(tree):
     """(errors, warnings) of a tree."""
     errors, warnings = list(tree.problems), []
@@ -202,6 +212,23 @@ def check(tree):
             if sid not in tree.sources:
                 errors.append(f"{where}: there is no record «{sid}»")
 
+    def unlisted(where, items):
+        """Descendants without a card: names, or {name, partner, partnerFrom, children}."""
+        if not isinstance(items, list):
+            errors.append(f"{where}: unlisted_children is a list")
+            return
+        for item in items:
+            card = {"name": item} if isinstance(item, str) else item
+            if not isinstance(card, dict) or set(card) - {"name", "partner", "partnerFrom", "children"} \
+                    or not all(isinstance(card.get(k, "x"), str) and card.get(k, "x").strip() for k in ("name", "partner", "partnerFrom")) or "name" not in card:
+                errors.append(f"{where}: unlisted_children has names, or {{name, partner, partnerFrom, children}}: {item}")
+                continue
+            other = card.get("partnerFrom")
+            if other and not any(d.get("name") == card.get("partner") and d.get("partner") == card["name"] and f"people/{d.get('partnerFrom')}" == where
+                                 for d in named(tree.people.get(other, {}).get("unlisted_children"))):
+                errors.append(f"{where}: people/{other} does not name {card.get('partner')} with {card['name']} and \"partnerFrom\": \"{where[7:]}\"")
+            unlisted(where, card.get("children", []))
+
     for pid, card in tree.people.items():
         where = f"people/{pid}"
         if not ID.match(pid):
@@ -231,9 +258,7 @@ def check(tree):
                 errors.append(f"{where}: unknown doubt «{kind}» ({', '.join(DOUBTS)})")
             if not reason:
                 errors.append(f"{where}: the doubt «{kind}» needs its reason")
-        names = card.get("unlisted_children", [])
-        if not isinstance(names, list) or not all(isinstance(n, str) and n.strip() for n in names):
-            errors.append(f"{where}: unlisted_children is a list of names")
+        unlisted(where, card.get("unlisted_children", []))
         for item in card.get("life") or []:
             if not isinstance(item, dict) or not item.get("text"):
                 errors.append(f"{where}: each item of life has a text")
@@ -413,7 +438,7 @@ def shared_leaks(tree, data, living, left_out, hidden_files):
         if set(data["people"][pid].get("birth") or {}) - {"place"}:
             out.append(f"{pid}: birth date")
     out += [f"wedding of {' and '.join(c['pair'])}" for c in data["couples"] if living & set(c["pair"]) and set(c) - {"pair"}]
-    told = json.dumps([[{k: v for k, v in c.items() if k not in ("name", "surname", "father", "mother")} for c in data["people"].values()],
+    told = json.dumps([[{k: v for k, v in c.items() if k not in ("name", "surname", "father", "mother", "unlisted_children")} for c in data["people"].values()],
                        list(data["sources"].values())], ensure_ascii=False)
     out += [f"{pid}: named in a text" for pid in names_in(tree, living, told)]
     texts = json.dumps([[c.get("life"), c.get("doubts")] for c in data["people"].values()]
@@ -454,7 +479,7 @@ def page(data, file_url):
 
 
 SINGLE_MOST = 15_000_000  # an artifact in one file can have 16 MiB
-SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "stars.js", "main.js")
+SCRIPTS = ("core.js", "family.js", "drawing.js", "export.js", "views.js", "everyone.js", "main.js")
 
 
 def data_uri(path):

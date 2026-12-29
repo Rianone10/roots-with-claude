@@ -106,6 +106,25 @@ class Pages(Case):
         self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
 
 
+class Unlisted(Case):
+    """Descendants who are only named on a card."""
+
+    def test_mistakes(self):
+        for wrong in ("Anna", [{"partner": "Luca"}], [{"name": "Anna", "born": "1990"}], [{"name": "Anna", "children": [""]}],
+                      [{"name": "Anna", "partner": "Luca", "partnerFrom": "marta-ferrando"}]):
+            with self.subTest(wrong=wrong):
+                self.change("people/louise-lefevre", unlisted_children=wrong)
+                self.assertEqual(self.run_tool("check")[0], 1)
+        self.change("people/louise-lefevre", unlisted_children=["Anna", {"name": "Zoe", "partner": "Luca", "children": ["Sara"]}])
+        self.assertEqual(self.run_tool("check")[0], 0)
+
+    @unittest.skipUnless(shutil.which("node"), "needs node")
+    def test_everybody_is_counted_once(self):
+        self.run_tool("build", "--single")
+        done = subprocess.run(["node", str(HOME / "tests/layout.js"), str(self.folder / "out/tree.html"), "count"], capture_output=True, text=True)
+        self.assertIn("54 people", done.stdout)   # 44 cards and 10 more; the couple named on two cards counts once
+
+
 class Web(Case):
     """The website of the family: the same page as always, and nothing of it without the password."""
 

@@ -46,9 +46,9 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 
 <img src="docs/screenshots/es-tree.webp" alt="El árbol por generaciones" width="100%">
 
-**La constelación de la familia**
+**Toda la familia, con las ramas que se unen**
 
-<img src="docs/screenshots/es-stars.webp" alt="La constelación de la familia" width="100%">
+<img src="docs/screenshots/es-everyone.webp" alt="Toda la familia, con las ramas que se unen" width="100%">
 
 <table>
 <tr><td width="50%"><img src="docs/screenshots/es-fan.webp" alt="El abanico, con los huecos por llenar" width="100%"><br><b>El abanico, con los huecos por llenar</b></td>
@@ -63,7 +63,7 @@ Detrás de Claude hay un equipo al que llama cuando hace falta, sin que se lo pi
 
 **Y en el móvil**
 
-<p><img src="docs/screenshots/es-phone-home.webp" alt="Inicio" width="24%"> <img src="docs/screenshots/es-phone-tree.webp" alt="Generaciones" width="24%"> <img src="docs/screenshots/es-phone-person.webp" alt="Una persona" width="24%"> <img src="docs/screenshots/es-phone-stars.webp" alt="Constelación" width="24%"></p>
+<p><img src="docs/screenshots/es-phone-home.webp" alt="Inicio" width="24%"> <img src="docs/screenshots/es-phone-tree.webp" alt="Generaciones" width="24%"> <img src="docs/screenshots/es-phone-person.webp" alt="Una persona" width="24%"> <img src="docs/screenshots/es-phone-everyone.webp" alt="Toda la familia" width="24%"></p>
 
 *Todas las personas que aparecen son inventadas.*
 

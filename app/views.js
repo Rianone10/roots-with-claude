@@ -96,7 +96,7 @@ function homePage() {
   const doubtful = [id, ...known.map(([x]) => x)].filter(x => doubtsOf(x).length);
   return el('div.home', {},
     picker(),
-    el('div.figures', {}, figure(PEOPLE.size, t('peopleInTree', { n: PEOPLE.size })),
+    el('div.figures', {}, figure(everybody().size, t('peopleInTree', { n: everybody().size })),
       known.length > 0 && figure(known.length, t('directOf', { n: known.length, name: firstName(id) }), t('overGenerations', { n: rows.length }))),
     (!known.length || oldest) && el('p.lead', {}, known.length ? t('oldest', { name: fullName(oldest), date: dateText(person(oldest).birth.date) }) : t('homeNone')),
     el('div.panels', {},
@@ -108,7 +108,7 @@ function homePage() {
       el('section.panel', {}, el('h2', {}, t('toConfirm')), doubtful.length
         ? el('ul.people', {}, doubtful.slice(0, 8).map(x => el('li', {}, personLink(x), doubtsOf(x).map(doubtTag))), doubtful.length > 8 && el('li', {}, t('andMore', { n: doubtful.length - 8 })))
         : el('p.note', {}, t('allSure')))),
-    PEOPLE.size > 1 && starsBox(id));
+    PEOPLE.size > 1 && everyoneBox(id));
 }
 
 /* --- Tree */
@@ -395,9 +395,22 @@ function recordsPage() {
 /* --- Cards */
 const recordLinks = ids => (ids ?? []).filter(x => SOURCES.has(x)).map(x => el('a.cite', { href: address({ card: 'record:' + x }), title: SOURCES.get(x).title }, t('record.' + (SOURCES.get(x).kind ?? 'other'))));
 const paragraphs = text => String(text).split(/\n\s*\n/).map(p => el('p', {}, p.split('\n').flatMap((s, i) => (i ? [el('br'), s] : [s]))));
+/** Descendants without a card, by generation: grey, and they open nothing */
+function namedFamily(id) {
+  const chips = list => el('ul.named', {}, list.map(x => el('li', {}, x.name, x.partner && el('small', {}, '⚭ ' + x.partner)))), whole = x => (typeof x === 'string' ? { name: x } : x);
+  const parts = [];
+  let level = [{ list: namedBy(id) }];
+  for (let down = 1; level.some(g => g.list.length); down++) {
+    const has = level.filter(g => g.list.length);
+    if (down > 1 || !childrenOf(id).length) parts.push(el('h3', {}, down < 4 ? t(['children', 'grandchildren', 'greatGrandchildren'][down - 1]) : t('laterOnes')));
+    has.forEach(g => parts.push(g.of && el('p.note', {}, t('childrenOf', { name: g.of })), chips(g.list)));
+    level = has.flatMap(g => g.list.map(x => ({ of: [x.name, x.partner].filter(Boolean).join(' ⚭ '), list: (x.children ?? []).map(whole) })));
+  }
+  return parts.length > 0 && el('section', {}, parts, el('p.note', {}, t('namedNote')));
+}
 function personCard(id) {
   const p = person(id), fact = (label, value) => value && el('div', {}, el('dt', {}, label), el('dd', {}, value));
-  const when = e => [dateText(e?.date), e?.place].filter(Boolean).join(', '), doubts = doubtsOf(id), group = (label, ids, more, names = []) => ids.length + names.length > 0 && el('section', {}, el('h3', {}, label), el('ul.people', {}, ids.map(x => el('li', {}, personLink(x, more?.(x)))), names.map(x => el('li', {}, el('span.who', {}, x)))));
+  const when = e => [dateText(e?.date), e?.place].filter(Boolean).join(', '), doubts = doubtsOf(id), group = (label, ids, more) => ids.length > 0 && el('section', {}, el('h3', {}, label), el('ul.people', {}, ids.map(x => el('li', {}, personLink(x, more?.(x))))));
   const photo = p.photo && DATA.files[p.photo], relation = relationText(id, state.focus);
   return [
     el('header', {}, photo ? el('img.face', { src: photo, alt: '' }) : el('span.face', { style: { '--c': colorOf(id, state.focus) } }, (p.name || p.surname || '?').charAt(0)),
@@ -407,7 +420,7 @@ function personCard(id) {
     DATA.mode !== 'private' && p.living && el('p.note', {}, t('living')),
     p.life?.length > 0 && el('section', {}, el('h3', {}, t('life')), el('ul.story', {}, p.life.map(x => el('li', {}, x.text, ' ', recordLinks(x.sources))))),
     group(t('parents'), parentsOf(id)), parentsOf(id).length > 0 && p.parents && el('p.note', {}, t('parents.' + p.parents)),
-    group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), group(t('children'), childrenOf(id), lifeText, p.unlisted_children), group(t('siblings'), siblingsOf(id), lifeText),
+    group(t('partners'), partnersOf(id), x => when(coupleOf(id, x))), group(t('children'), childrenOf(id), lifeText), namedFamily(id), group(t('siblings'), siblingsOf(id), lifeText),
     parentsOf(id).length > 0 && el('section', {}, el('h3', {}, t('originsShort')), originsBox(id)),
     p.sources?.length > 0 && el('section', {}, el('h3', {}, `${t('records')} (${p.sources.length})`), el('ul.people', {}, p.sources.filter(x => SOURCES.has(x)).map(x => el('li', {}, el('a.who', { href: address({ card: 'record:' + x }) }, el('span', {}, SOURCES.get(x).title, el('small', {}, dateText(SOURCES.get(x).date)))))))),
     p.notes && el('section', {}, el('h3', {}, t('notes')), paragraphs(p.notes)),

@@ -13,5 +13,12 @@
   "father": "stefano-ferrando",
   "mother": "dolores-acosta",
   "parents": "family",
-  "work": "Tango violinist"
+  "work": "Tango violinist",
+  "unlisted_children": [
+    {
+      "name": "Diego Ferrando",
+      "partner": "Nuria Rueda Montero",
+      "partnerFrom": "milagros-montero"
+    }
+  ]
 }

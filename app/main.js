@@ -13,7 +13,9 @@ function openSearch() {
   const input = el('input', { type: 'search', placeholder: t('search'), 'aria-label': t('search'), oninput: () => {
     const words = simple(input.value).split(/\s+/).filter(Boolean);
     const found = words.length ? [...PEOPLE.keys()].filter(x => { const s = simple([fullName(x), ...spellingsOf(x), person(x).nickname, person(x).birth?.place].join(' ')); return words.every(w => s.includes(w)); }).sort(byAge) : [];
-    list.replaceChildren(...found.slice(0, 40).map(x => el('li', { onclick: closeOver }, personLink(x, [lifeText(x), person(x).birth?.place].filter(Boolean).join(' · ')))), ...(words.length && !found.length ? [el('li.note', {}, t('nobody'))] : []));
+    const named = words.length ? [...everybody().values()].filter(x => x.named && words.every(w => simple(x.name).includes(w))) : [];
+    list.replaceChildren(...found.slice(0, 40).map(x => el('li', { onclick: closeOver }, personLink(x, [lifeText(x), person(x).birth?.place].filter(Boolean).join(' · ')))), ...named.slice(0, 40).map(x => el('li', { onclick: closeOver }, el('a.who', { href: address({ card: x.card }) }, el('i.dot', { style: { '--c': '#8b958f' } }), el('span', {}, x.name, el('small', {}, t('namedOn', { name: fullName(x.card) })))))),
+      ...(words.length && !found.length && !named.length ? [el('li.note', {}, t('nobody'))] : []));
   } });
   showOver(el('div.searchbox', { role: 'dialog', 'aria-modal': 'true', 'aria-label': t('search') }, el('div', {}, input, el('button.round.close', { type: 'button', 'aria-label': t('close'), onclick: closeOver }, '×')), list));
   input.focus();
