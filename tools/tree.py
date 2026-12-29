@@ -30,6 +30,7 @@ import mimetypes
 import re
 import secrets
 import shutil
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -473,13 +474,13 @@ def safe(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
-def page(data, file_url):
+def page(data, file_url, small=None):
     """app/ and the data, in one HTML file."""
     app = HOME / "app"
     html = (app / "index.html").read_text(encoding="utf-8")
     files = {n for s in data["sources"].values() for n in s.get("files") or []}
     files |= {p["photo"] for p in data["people"].values() if p.get("photo")}
-    data = dict(data, files={name: file_url(name) for name in sorted(files)})
+    data = dict(data, files={name: file_url(name) for name in sorted(files)}, **({"small": small} if small else {}))
     fixed = page_parts(app)
     language = data["settings"].get("language", "en")
     title = data["settings"].get("title") or json.loads(fixed["words"])[language]["title"]
@@ -496,6 +497,31 @@ def data_uri(path):
     return f"data:{kind};base64," + base64.b64encode(path.read_bytes()).decode()
 
 
+PICTURES = (".jpg", ".jpeg", ".png", ".webp", ".gif")
+
+
+def shrink(source, target):
+    """A small JPEG of a picture for the list of records, with what the computer has: Pillow, or the tool of a Mac. False if it cannot."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        from PIL import Image, ImageOps
+        with Image.open(source) as picture:
+            picture.draft("RGB", (640, 640))
+            picture = ImageOps.exif_transpose(picture)
+            picture.thumbnail((480, 640))
+            picture.convert("RGB").save(target, "JPEG", quality=72)
+    except ImportError:
+        if not shutil.which("sips"):
+            return False
+        subprocess.run(["sips", "-s", "format", "jpeg", "-s", "formatOptions", "70", "-Z", "640", str(source), "--out", str(target)], capture_output=True)
+    except Exception:  # a picture that cannot be read: the page shows the whole one
+        target.unlink(missing_ok=True)
+    if target.is_file() and target.stat().st_size < source.stat().st_size:
+        return True
+    target.unlink(missing_ok=True)
+    return False
+
+
 def build(tree, out, single=False, private=False):
     """(file, records left out). One page for everybody; `private` also has the living and the notes, for its owner only."""
     data, left_out = (private_data(tree), {}) if private else shared_data(tree)
@@ -508,8 +534,12 @@ def build(tree, out, single=False, private=False):
     folder = out / ("private" if private else "page")
     shutil.rmtree(folder / "img", ignore_errors=True)
     folder.mkdir(parents=True, exist_ok=True)
-    used = []
-    html = page(data, lambda n: used.append(n) or f"img/{n}")
+    used, small = [], {}
+    for card in data["sources"].values():
+        name = next((n for n in card.get("files") or [] if n.lower().endswith(PICTURES)), None)
+        if name and name not in small and shrink(files / name, folder / "img" / "t" / f"{name}.jpg"):
+            small[name] = f"img/t/{name}.jpg"
+    html = page(data, lambda n: used.append(n) or f"img/{n}", small)
     for name in used:
         (folder / "img" / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(files / name, folder / "img" / name)
@@ -542,6 +572,8 @@ def web(tree, out, renew=False):
     }
     door = re.sub(r"\{\{(\w+)\}\}", lambda m: json.dumps(parts[m.group(1)], ensure_ascii=False), (HOME / "app" / "worker.js").read_text(encoding="utf-8"))
     files = [index] + [path for path in sorted((index.parent / "img").rglob("*")) if path.is_file()]
+    if len(files) >= WEB_FILES:  # the small pictures are the first to go: the page shows the whole ones in their place
+        files = [path for path in files if path.parent != index.parent / "img" / "t" and index.parent / "img" / "t" not in path.parents]
     large = [path.name for path in files if path.stat().st_size > WEB_MOST]
     if large or len(files) >= WEB_FILES:
         raise SystemExit(f"Cloudflare takes up to {WEB_FILES} files of 25 MiB: there are {len(files) + 1}. Too large: {', '.join(large) or 'none'}")

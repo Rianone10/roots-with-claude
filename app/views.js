@@ -372,11 +372,38 @@ function recordsPage() {
   const all = [...SOURCES].sort((a, b) => (yearOf(b[1].date) ?? 0) - (yearOf(a[1].date) ?? 0)), kinds = [...new Set(all.map(([, s]) => s.kind ?? 'other'))];
   const chip = (label, kind) => el('button.chip', { type: 'button', 'aria-pressed': String(archive.kind === kind), onclick: () => { archive.kind = kind; render(); } }, label);
   return el('div', {}, heading(t('records'), t('recordsLead')), kinds.length > 1 && el('div.chips', {}, chip(t('all'), null), kinds.map(k => chip(t('record.' + k), k))),
-    el('div.records', {}, all.filter(([, s]) => !archive.kind || (s.kind ?? 'other') === archive.kind).map(([id, s]) => {
-      const picture = (s.files ?? []).find(isImage);
-      return el('a.record', { href: address({ card: 'record:' + id }) }, picture ? el('img', { src: DATA.files[picture], alt: '', loading: 'lazy' }) : el('span.nopic', {}, icon('records')),
-        el('span', {}, el('small', {}, [t('record.' + (s.kind ?? 'other')), dateText(s.date)].filter(Boolean).join(' · ')), el('strong', {}, s.title)));
-    })));
+    recordCards(all.filter(([, s]) => !archive.kind || (s.kind ?? 'other') === archive.kind)));
+}
+/** The cards of the records, a few more each time that the end comes near. A picture is only there while its card is near the screen:
+    a phone runs out of memory with hundreds of them open, and closes the page */
+const CARDS_EACH_TIME = 24;
+function recordCards(list) {
+  const cards = el('div.records'), end = el('div', { 'aria-hidden': 'true' });
+  const pictures = new IntersectionObserver(seen => seen.forEach(({ target, isIntersecting }) => {
+    if (!isIntersecting) { target.replaceChildren(); return; }
+    const full = DATA.files[target.dataset.file], small = DATA.small?.[target.dataset.file];
+    if (!target.firstChild) target.append(el('img', { src: small ?? full, alt: '', decoding: 'async', onerror: e => { if (small && e.target.getAttribute('src') === small) e.target.src = full; } }));
+  }), { rootMargin: '500px' });
+  let shown = 0;
+  const more = () => {
+    for (const [id, s] of list.slice(shown, shown + CARDS_EACH_TIME)) {
+      const file = (s.files ?? []).find(isImage), picture = file ? el('span.pic', { 'data-file': file }) : el('span.nopic', {}, icon('records'));
+      cards.append(el('a.record', { href: address({ card: 'record:' + id }) }, picture,
+        el('span', {}, el('small', {}, [t('record.' + (s.kind ?? 'other')), dateText(s.date)].filter(Boolean).join(' · ')), el('strong', {}, s.title))));
+      if (file) pictures.observe(picture);
+    }
+    shown += CARDS_EACH_TIME;
+  };
+  const ending = new IntersectionObserver(seen => {
+    if (!seen.at(-1).isIntersecting) return;
+    more();
+    // Seen again from the new end: with a tall screen, more may be needed at once
+    ending.unobserve(end);
+    if (shown < list.length) ending.observe(end);
+  }, { rootMargin: '900px' });
+  more();
+  if (shown < list.length) ending.observe(end);
+  return [cards, end];
 }
 
 /* --- Cards */

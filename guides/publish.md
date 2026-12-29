@@ -64,7 +64,7 @@ In a plain chat, turn on file creation in Settings, Capabilities: then you can r
 
 `build --single` puts the images inside the file, and says so when it is too large. Then:
 
-1. `python3 tools/tree.py build` writes the folder `out/page/`: `index.html` and the images, loose, in `img/`. The page asks for each one only when its record is opened, so a phone does not download them all.
+1. `python3 tools/tree.py build` writes the folder `out/page/`: `index.html` and the images, loose, in `img/`. The page asks for each one only when its record is opened, so a phone does not download them all. In `img/t/` there are small copies for the list of records, if the computer can make them (with Pillow, or on a Mac): publish them too.
 2. Publish the folder with the tool that publishes from files, keeping the paths (`img/...`), at the same link. The limit is 256 files and 64 MiB per call: when updating, send first the new images and at the end `index.html`, so that the page never points to one that is not there yet. The ones already there are kept. A new artifact needs `index.html` in the first call.
 3. If your tool only publishes one file, make the largest images smaller, still readable, and go on with `--single`.
 

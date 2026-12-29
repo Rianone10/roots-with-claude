@@ -76,6 +76,15 @@ class Pages(Case):
         self.assertTrue((self.folder / "out/page/img/birth-pietro-ferrando.jpg").is_file())
         self.assertEqual(self.data("page/index.html")["mode"], "shared")
 
+    def test_small_pictures_for_the_list(self):
+        self.run_tool("build")
+        small = self.data("page/index.html").get("small", {})
+        for name, where in small.items():
+            self.assertLess((self.folder / "out/page" / where).stat().st_size, (self.folder / "tree/files" / name).stat().st_size)
+        (self.folder / "tree/files/birth-pietro-ferrando.jpg").write_bytes(b"not a picture")
+        self.assertEqual(self.run_tool("build")[0], 0)
+        self.assertNotIn("small", self.data("page/index.html"))
+
     def test_single_file_needs_nothing_else(self):
         self.run_tool("build", "--single")
         self.assertTrue(self.data("tree.html")["files"]["birth-pietro-ferrando.jpg"].startswith("data:image/jpeg"))
