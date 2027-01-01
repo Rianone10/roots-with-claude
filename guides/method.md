@@ -16,6 +16,7 @@ When a step is blocked:
 - **Go forward to go back**: a child's birth record shows where the couple lived, which tells you where to look for the marriage.
 - **Look for the yearly index**, often in the last pages of the register, sometimes the first, sometimes in a ten-year table. Without an index, read the names in the margin.
 - **Try every spelling**: joined or split particles, doubled letters, dialect forms, Latin or translated given names, second given names, handwriting confusions. If the family really appears with two forms, put them in `spellings` ([`cards.md`](cards.md)).
+- **Search the family's byname too**: where many families shared a surname, the records add a second name (*detto* in Italian, *dit* in French, *alias* or *apodado* in Spanish). Some clerks wrote only that one, so searching for it finds brothers, sisters and cousins that the surname hides.
 - **Look for a move** in the neighbouring parishes before deciding a record is lost.
 - **Draft and military lists** give birthplace and parents for almost every man.
 
